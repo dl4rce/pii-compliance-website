@@ -1,0 +1,121 @@
+[
+  {
+    "id": "healthcare",
+    "title": "Clinical handoff",
+    "text": "Patient Maria Garcia, SSN 123-45-6789, was discharged on Monday. Send the summary to maria.garcia@example.org or call +49 170 1234567. MRN: MRN-482910.",
+    "spans": [
+      {
+        "label": "PER",
+        "tier": 2,
+        "start": 8,
+        "end": 20,
+        "text": "Maria Garcia"
+      },
+      {
+        "label": "SSN",
+        "tier": 1,
+        "start": 26,
+        "end": 37,
+        "text": "123-45-6789"
+      },
+      {
+        "label": "EMAIL",
+        "tier": 1,
+        "start": 85,
+        "end": 109,
+        "text": "maria.garcia@example.org"
+      },
+      {
+        "label": "PHONE",
+        "tier": 1,
+        "start": 118,
+        "end": 133,
+        "text": "+49 170 1234567"
+      },
+      {
+        "label": "MRN",
+        "tier": 2,
+        "start": 140,
+        "end": 150,
+        "text": "MRN-482910"
+      }
+    ]
+  },
+  {
+    "id": "support",
+    "title": "Customer support",
+    "text": "Hi, this is John Smith from Berlin. My card 4111 1111 1111 1111 was charged twice. Please reply to john.smith@example.net or call +49 170 7654321.",
+    "spans": [
+      {
+        "label": "PER",
+        "tier": 2,
+        "start": 12,
+        "end": 22,
+        "text": "John Smith"
+      },
+      {
+        "label": "LOC",
+        "tier": 2,
+        "start": 28,
+        "end": 34,
+        "text": "Berlin"
+      },
+      {
+        "label": "CREDIT_CARD",
+        "tier": 1,
+        "start": 44,
+        "end": 63,
+        "text": "4111 1111 1111 1111"
+      },
+      {
+        "label": "EMAIL",
+        "tier": 1,
+        "start": 99,
+        "end": 121,
+        "text": "john.smith@example.net"
+      },
+      {
+        "label": "PHONE",
+        "tier": 1,
+        "start": 130,
+        "end": 145,
+        "text": "+49 170 7654321"
+      }
+    ]
+  },
+  {
+    "id": "finance",
+    "title": "Payment operations",
+    "text": "Transfer to IBAN DE89 3704 0044 0532 0130 00 was flagged from host 198.51.100.21. Account owner: Anna Weber, anna.weber@example.com.",
+    "spans": [
+      {
+        "label": "IBAN",
+        "tier": 1,
+        "start": 17,
+        "end": 44,
+        "text": "DE89 3704 0044 0532 0130 00"
+      },
+      {
+        "label": "IP_ADDRESS",
+        "tier": 1,
+        "start": 67,
+        "end": 80,
+        "text": "198.51.100.21"
+      },
+      {
+        "label": "PER",
+        "tier": 2,
+        "start": 97,
+        "end": 107,
+        "text": "Anna Weber"
+      },
+      {
+        "label": "EMAIL",
+        "tier": 1,
+        "start": 109,
+        "end": 131,
+        "text": "anna.weber@example.com"
+      }
+    ]
+  }
+]

@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081310">
+  <meta name="description" content="A fixed-function edge appliance that detects and redacts PII/PHI before sensitive data leaves your network. The silicon is the filter.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PII Compliance Appliance — The silicon is the filter">
+  <meta property="og:description" content="Detect and redact sensitive data at the edge. Designed for data-residency-sensitive architectures.">
+  <meta property="og:image" content="assets/og-image.svg">
+  <title>PII Compliance Appliance — The silicon is the filter</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="PII Compliance Appliance home">
+        <img src="assets/favicon.svg" alt="" width="32" height="32">
+        <span>PII<span class="brand-dot">·</span>FILTER</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="#demo">Live concept</a>
+        <a href="#inside">Inside</a>
+        <a href="#deploy">Deploy</a>
+        <a href="#energy">Energy</a>
+        <a href="#trust">Trust</a>
+      </nav>
+      <a class="header-cta" href="mailto:info@4rce.com?subject=PII%20compliance%20appliance%20design%20partner">Talk to us <span aria-hidden="true">↗</span></a>
+      <details class="mobile-nav">
+        <summary aria-label="Open navigation"><span></span><span></span></summary>
+        <nav aria-label="Mobile">
+          <a href="#demo">Live concept</a>
+          <a href="#inside">Inside</a>
+          <a href="#deploy">Deploy</a>
+          <a href="#energy">Energy</a>
+          <a href="#trust">Trust</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span> FIXED-FUNCTION PRIVACY · EDGE-NATIVE DESIGN</p>
+          <h1 id="hero-title">Sensitive data<br>stops <em>here.</em></h1>
+          <p class="hero-description">A fixed-function edge appliance that detects and redacts PII/PHI before it leaves your network. No cloud detection service. No general-purpose OS in the detection path.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#demo">See it redact <span aria-hidden="true">↓</span></a>
+            <a class="button button-secondary" href="#inside">Explore the architecture</a>
+          </div>
+          <ul class="hero-proof" aria-label="Product principles">
+            <li><strong>On-die</strong><span>detection fabric</span></li>
+            <li><strong>Edge</strong><span>or loopback</span></li>
+            <li><strong>Local</strong><span>by design</span></li>
+          </ul>
+        </div>
+        <div class="hero-visual" aria-label="Data enters the appliance and only redacted output leaves">
+          <div class="signal signal-in"><span>RAW</span><i></i></div>
+          <div class="filter-core">
+            <div class="filter-orbit" aria-hidden="true"></div>
+            <img src="assets/favicon.svg" alt="" width="76" height="76">
+            <span>FIXED-FUNCTION<br>PRIVACY FILTER</span>
+          </div>
+          <div class="signal signal-out"><span>REDACTED</span><i></i></div>
+          <p class="visual-caption">THE SILICON <strong>IS</strong> THE FILTER</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section demo-section" id="demo" aria-labelledby="demo-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">01 / INTERACTIVE CONCEPT</p>
+          <h2 id="demo-title">See what should never<br>leave the building.</h2>
+          <p>Choose an example and watch structured identifiers and detected entities disappear. This demonstration uses curated results and a small local pattern preview—not a live appliance.</p>
+        </div>
+        <div class="demo-shell">
+          <div class="demo-toolbar">
+            <div class="demo-status"><span class="status-dot"></span> BROWSER-ONLY DEMO</div>
+            <label for="example">Example
+              <select id="example">
+                <option value="healthcare">Clinical handoff</option>
+                <option value="support">Customer support</option>
+                <option value="finance">Payment operations</option>
+              </select>
+            </label>
+          </div>
+          <div class="demo-grid">
+            <div class="demo-pane">
+              <div class="pane-heading"><h3><span class="pane-index">A</span> Incoming text</h3><span id="mode-label" class="mode-label">Curated replay</span></div>
+              <textarea id="input" rows="11" aria-label="Incoming text" spellcheck="false"></textarea>
+              <div class="demo-actions">
+                <button class="button button-primary" id="redact" type="button">Redact locally</button>
+                <button class="button button-ghost" id="reset" type="button">Reset example</button>
+              </div>
+              <div class="filters" id="filters" aria-label="Entity filters"></div>
+            </div>
+            <div class="demo-pane output-pane">
+              <div class="pane-heading"><h3><span class="pane-index pane-index-safe">B</span> Redacted output</h3><button id="copy" class="copy-button" type="button">Copy</button></div>
+              <div class="output" id="output" aria-live="polite"></div>
+              <div class="demo-meta" id="stats" aria-live="polite"></div>
+              <div class="span-list" id="spans"></div>
+            </div>
+          </div>
+          <div class="demo-note">
+            <strong>Privacy by construction.</strong> Your text stays in this browser. Editing the example switches to a limited structured-pattern preview; the full detection stack is not simulated here.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section inside-section" id="inside" aria-labelledby="inside-title">
+      <div class="container">
+        <div class="section-heading split-heading">
+          <div><p class="eyebrow">02 / INSIDE THE APPLIANCE</p><h2 id="inside-title">A short path.<br>A hard boundary.</h2></div>
+          <p>Four functional layers keep inspection close to the data and the trusted computing base small. Select a layer to follow the journey.</p>
+        </div>
+        <div class="board-layout">
+          <div class="board-stage">
+            <object id="board-object" data="assets/board-exploded.svg" type="image/svg+xml" aria-label="Exploded illustration of the appliance architecture"></object>
+            <p class="board-caption">Illustrative architecture · Microchip PolarFire SoC platform · Not a board schematic</p>
+          </div>
+          <div class="layer-list" role="list">
+            <button class="layer active" type="button" data-layer="network" aria-pressed="true">
+              <span class="layer-number">01</span><span><strong>Network boundary</strong><small>Traffic enters and leaves through a controlled point.</small></span><span class="layer-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="layer" type="button" data-layer="control" aria-pressed="false">
+              <span class="layer-number">02</span><span><strong>Control plane</strong><small>Protocol and policy stay separate from detection logic.</small></span><span class="layer-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="layer" type="button" data-layer="detection" aria-pressed="false">
+              <span class="layer-number">03</span><span><strong>Detection fabric</strong><small>Pattern and neural detection run as fixed-function hardware.</small></span><span class="layer-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="layer" type="button" data-layer="evidence" aria-pressed="false">
+              <span class="layer-number">04</span><span><strong>On-chip evidence</strong><small>Redaction and audit evidence without a raw-text archive.</small></span><span class="layer-arrow" aria-hidden="true">↗</span>
+            </button>
+            <div class="layer-detail" id="layer-detail" aria-live="polite">
+              <p class="detail-kicker">NETWORK BOUNDARY</p>
+              <h3 id="layer-title">Inspection at the point of exposure.</h3>
+              <p id="layer-copy">Place the appliance where plaintext already exists lawfully: at an egress gateway, an application loopback, or a controlled network segment. The sensitive bytes do not need to make a round trip to an external detection service.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section deploy-section" id="deploy" aria-labelledby="deploy-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">03 / DEPLOYMENT</p>
+          <h2 id="deploy-title">Your data keeps<br>its postcode.</h2>
+          <p>Choose the boundary that fits your architecture. The common principle is simple: inspect locally, then release only what policy permits.</p>
+        </div>
+        <div class="deploy-grid">
+          <article class="deploy-card">
+            <span class="deploy-number">A</span>
+            <div class="deploy-diagram" aria-hidden="true"><span>APP</span><i>→</i><b>FILTER</b><i>→</i><span>EXTERNAL</span></div>
+            <h3>Edge egress</h3><p>Redact before approved output leaves your site. Sensitive source text does not become part of an external prompt or payload.</p>
+          </article>
+          <article class="deploy-card featured">
+            <span class="deploy-number">B</span>
+            <div class="deploy-diagram" aria-hidden="true"><span>APP</span><i>⇄</i><b>LOCAL</b><i>→</i><span>APPROVED</span></div>
+            <h3>Server loopback</h3><p>Keep detection beside the application through a local gateway or isolated service path—without a cloud detection dependency.</p>
+          </article>
+          <article class="deploy-card">
+            <span class="deploy-number">C</span>
+            <div class="deploy-diagram" aria-hidden="true"><span>OT / VLAN</span><i>→</i><b>LOCAL</b><i>→</i><span>POLICY</span></div>
+            <h3>Isolated environments</h3><p>Serve controlled, air-gapped and operational networks where installing another general-purpose software agent is not an option.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section energy-section" id="energy" aria-labelledby="energy-title">
+      <div class="container">
+        <div class="section-heading split-heading">
+          <div><p class="eyebrow">04 / ENERGY ENVELOPE</p><h2 id="energy-title">Small enough<br>for the edge.</h2></div>
+          <p>A privacy boundary should not require a server farm. Our public comparison separates measured software baselines from appliance design targets and modelled energy scenarios.</p>
+        </div>
+        <div class="energy-grid">
+          <div class="energy-table-wrap">
+            <table>
+              <caption class="sr-only">Energy comparison with claim status</caption>
+              <thead><tr><th>Configuration</th><th>System power</th><th>Throughput</th><th>Claim status</th></tr></thead>
+              <tbody>
+                <tr><td>Presidio · CPU</td><td>69.6 W</td><td>5,022 tok/s</td><td><span class="claim measured">Measured</span></td></tr>
+                <tr><td>Presidio · GPU</td><td>88.9 W</td><td>3,784 tok/s</td><td><span class="claim measured">Measured</span></td></tr>
+                <tr class="target-row"><td>PII appliance</td><td>≈2.5 W</td><td>Design dependent</td><td><span class="claim target">Design target</span></td></tr>
+              </tbody>
+            </table>
+            <p class="method-note">CPU/GPU baseline measured in June 2026 using the project whitepaper methodology. The appliance power figure remains a design target pending a wall-meter reading; current silicon and deployment results are reported separately. Throughput is not directly comparable across different model configurations.</p>
+          </div>
+          <div class="solar-card">
+            <p class="eyebrow">MODELLED SCENARIO</p>
+            <div class="solar-number">~400 <span>mW</span></div>
+            <h3>Average harvest from a 2 W panel.</h3>
+            <div class="solar-equation" aria-label="Two watts times twenty percent capacity factor equals four hundred milliwatts">
+              <span>2 W</span><i>×</i><span>20%</span><i>=</i><strong>~400 mW</strong>
+            </div>
+            <p>At a 5% inference duty cycle, the whitepaper models <strong>170–220 mW</strong> average appliance power. This illustrative harvest is about <strong>2.3× the modelled load</strong>.</p>
+            <p class="solar-foot">Solar and capacitor operation is an engineering concept, not a shipping-product claim. Assumptions and sensitivity must be published with any final calculator.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section trust-section" id="trust" aria-labelledby="trust-title">
+      <div class="container">
+        <div class="section-heading split-heading">
+          <div><p class="eyebrow">05 / TRUST BOUNDARY</p><h2 id="trust-title">Compliance is<br>an architecture.</h2></div>
+          <p>The appliance is designed to support data-residency-sensitive and GDPR/HIPAA-oriented systems. It does not make an entire organisation compliant by itself.</p>
+        </div>
+        <div class="trust-grid">
+          <article><span>01</span><h3>No cloud detection dependency</h3><p>Detection happens at the appliance, not in a third-party PII API.</p></article>
+          <article><span>02</span><h3>No raw-text evidence archive</h3><p>The evidence concept uses metadata and audit integrity rather than retaining matched source text.</p></article>
+          <article><span>03</span><h3>Explicit deployment assumptions</h3><p>Transport protection, lawful access, policy and operational controls remain part of the customer architecture.</p></article>
+          <article><span>04</span><h3>Evidence before superlatives</h3><p>Measured results, targets and modelled claims are labelled. Certifications are not implied.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section" aria-labelledby="cta-title">
+      <div class="container cta-inner">
+        <p class="eyebrow">DESIGN PARTNERS &amp; OEM CONVERSATIONS</p>
+        <h2 id="cta-title">Put privacy<br>on the wire.</h2>
+        <p>Explore an edge or embedded deployment with 4rce.com Digital Technologies GmbH.</p>
+        <a class="button button-primary" href="mailto:info@4rce.com?subject=PII%20compliance%20appliance%20design%20partner">Start a technical conversation <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div><a class="brand" href="#top"><img src="assets/favicon.svg" alt="" width="30" height="30"><span>PII<span class="brand-dot">·</span>FILTER</span></a><p>The silicon is the filter.<br>A project of 4rce.com Digital Technologies GmbH.</p></div>
+      <nav aria-label="Footer"><a href="#demo">Concept demo</a><a href="#inside">Architecture</a><a href="#energy">Energy</a><a href="imprint.html">Imprint</a><a href="privacy.html">Privacy</a></nav>
+    </div>
+    <div class="container footer-bottom"><span>© 2026 4rce.com Digital Technologies GmbH</span><span>Illustrative product concept · Specifications evolve with verification</span></div>
+  </footer>
+  <script src="site.js"></script>
+</body>
+</html>

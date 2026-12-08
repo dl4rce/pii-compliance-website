@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 620" role="img" aria-labelledby="title desc">
+  <title id="title">Exploded PII appliance architecture</title>
+  <desc id="desc">Four illustrative layers: network boundary, control plane, detection fabric and on-chip evidence.</desc>
+  <defs>
+    <linearGradient id="board" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#24543e"/><stop offset="1" stop-color="#10281d"/></linearGradient>
+    <linearGradient id="chip" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#243d32"/><stop offset="1" stop-color="#111c18"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#000" flood-opacity=".35"/></filter>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#77f2ae" stroke-opacity=".1"/></pattern>
+  </defs>
+  <g fill="none" stroke="#77f2ae" stroke-opacity=".18" stroke-dasharray="4 8">
+    <path d="M120 510V140M640 510V140M120 140l520 100M120 510l520-100"/>
+  </g>
+  <g filter="url(#shadow)">
+    <g transform="translate(110 404)">
+      <path d="M0 75 280 0l280 125-280 116Z" fill="url(#board)" stroke="#77f2ae" stroke-opacity=".55"/>
+      <path d="m0 91 280 116 280-116v24L280 347 0 197Z" fill="#0a1712" stroke="#244037"/>
+      <path d="m40 88 240-70 240 107-240 98Z" fill="url(#grid)"/>
+      <g fill="#77f2ae"><circle cx="70" cy="96" r="4"/><circle cx="493" cy="102" r="4"/><circle cx="280" cy="195" r="4"/></g>
+      <g transform="translate(220 55)"><path d="M0 38 74 6l72 35-72 36Z" fill="#18382a" stroke="#77f2ae" stroke-opacity=".45"/><path d="M14 49v28l60 31 60-31V47l-60 34Z" fill="#10251b"/></g>
+      <text x="280" y="255" fill="#77f2ae" font-family="monospace" font-size="12" text-anchor="middle" letter-spacing="3">01 · NETWORK BOUNDARY</text>
+    </g>
+    <g transform="translate(110 288)">
+      <path d="M0 70 280 0l280 120-280 112Z" fill="#173729" stroke="#77f2ae" stroke-opacity=".48"/>
+      <path d="m0 86 280 112 280-112v22L280 332 0 192Z" fill="#0b1b14" stroke="#244037"/>
+      <g transform="translate(160 42)"><path d="M0 52 120 0l120 55-120 58Z" fill="url(#chip)" stroke="#77f2ae" stroke-opacity=".6"/><path d="M30 52 120 22l90 50-90 52Z" fill="#0a130f" stroke="#39644d"/></g>
+      <text x="280" y="250" fill="#77f2ae" font-family="monospace" font-size="12" text-anchor="middle" letter-spacing="3">02 · CONTROL PLANE</text>
+    </g>
+    <g transform="translate(110 172)">
+      <path d="M0 65 280 0l280 115-280 108Z" fill="#1c4331" stroke="#77f2ae" stroke-opacity=".6"/>
+      <path d="m0 81 280 108 280-108v22L280 316 0 187Z" fill="#0c2117" stroke="#244037"/>
+      <g transform="translate(140 30)"><path d="M0 60 140 0l140 60-140 65Z" fill="#10261b" stroke="#77f2ae"/><path d="m35 59 105-35 105 40-105 40Z" fill="url(#grid)" stroke="#77f2ae" stroke-opacity=".4"/></g>
+      <g fill="#77f2ae"><circle cx="200" cy="71" r="3"/><circle cx="240" cy="81" r="3"/><circle cx="280" cy="91" r="3"/><circle cx="320" cy="81" r="3"/><circle cx="360" cy="71" r="3"/></g>
+      <text x="280" y="247" fill="#77f2ae" font-family="monospace" font-size="12" text-anchor="middle" letter-spacing="3">03 · DETECTION FABRIC</text>
+    </g>
+    <g transform="translate(110 56)">
+      <path d="M0 60 280 0l280 110-280 103Z" fill="#23503a" stroke="#77f2ae" stroke-opacity=".7"/>
+      <path d="m0 76 280 103 280-103v20L280 300 0 180Z" fill="#0d2519" stroke="#244037"/>
+      <g transform="translate(190 28)"><path d="M0 42 90 3l90 42-90 44Z" fill="#163426" stroke="#77f2ae" stroke-opacity=".6"/><path d="m30 44 60-25 60 27-60 28Z" fill="#77f2ae" fill-opacity=".09" stroke="#77f2ae" stroke-opacity=".4"/></g>
+      <text x="280" y="237" fill="#77f2ae" font-family="monospace" font-size="12" text-anchor="middle" letter-spacing="3">04 · ON-CHIP EVIDENCE</text>
+    </g>
+  </g>
+  <g font-family="monospace" font-size="11" fill="#edf7f1">
+    <path d="M60 105h90" stroke="#77f2ae" stroke-opacity=".35"/><circle cx="60" cy="105" r="4" fill="#77f2ae"/><text x="25" y="82" fill="#9aafa4">AUDIT</text>
+    <path d="M610 220h85" stroke="#77f2ae" stroke-opacity=".35"/><circle cx="695" cy="220" r="4" fill="#77f2ae"/><text x="620" y="202" fill="#9aafa4">DETECT</text>
+    <path d="M610 340h85" stroke="#77f2ae" stroke-opacity=".35"/><circle cx="695" cy="340" r="4" fill="#77f2ae"/><text x="623" y="322" fill="#9aafa4">CONTROL</text>
+    <path d="M610 460h85" stroke="#77f2ae" stroke-opacity=".35"/><circle cx="695" cy="460" r="4" fill="#77f2ae"/><text x="620" y="442" fill="#9aafa4">NETWORK</text>
+  </g>
+</svg>

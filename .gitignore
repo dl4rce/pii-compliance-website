@@ -1,0 +1,28 @@
+# Shared github-rep conventions for static-site repositories.
+.DS_Store
+**/.DS_Store
+Thumbs.db
+*.swp
+*~.idea/
+.vscode/
+
+.env
+.env.*
+!.env.example
+
+*.log
+*.pre-*
+*.pre-lab-pass
+*.backup
+*.bak
+*.bak-*
+*.bak_*
+*.secops-backup/
+
+# Internal planning notes — never publish.
+PROJECT.md
+
+# Local test and preview output
+.tmp/
+__pycache__/
+*.pyc
