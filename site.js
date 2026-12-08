@@ -175,40 +175,110 @@
     }
   }
 
-  const layers = {
-    network: {
-      kicker: "NETWORK BOUNDARY",
-      title: "Inspection at the point of exposure.",
-      copy: "Place the appliance where plaintext already exists lawfully: at an egress gateway, an application loopback, or a controlled network segment. The sensitive bytes do not need to make a round trip to an external detection service."
+  const components = {
+    soc: {
+      kicker: "01 · POLARFIRE SoC",
+      title: "The FPGA is the filter.",
+      copy: "The MPFS095T combines a RISC-V microprocessor subsystem with flash-configured FPGA fabric. In the appliance concept, the fabric performs detection and redaction while the MSS provides the control plane."
     },
-    control: {
-      kicker: "CONTROL PLANE",
-      title: "Protocol and policy, not the detection workload.",
-      copy: "The control subsystem handles request framing and configuration. The detection datapath is designed as fixed-function fabric, keeping the general-purpose attack surface separate from the sensitive-data path."
+    ddr4: {
+      kicker: "02 · DDR4 APPLICATION MEMORY",
+      title: "External memory is not the detection fabric.",
+      copy: "The kit carries 1 GB of DDR4 (Micron MT40A512M16TB-062E, specified at 800 MHz). The appliance architecture places model weights and detection state in on-die FPGA memory after boot; DDR4 serves application and control functions."
     },
-    detection: {
-      kicker: "DETECTION FABRIC",
-      title: "Two engines, one local decision.",
-      copy: "Deterministic structured detection and a compact quantized neural stage work together inside the appliance. Public material describes the architecture without exposing implementation details or design source."
+    ethernet: {
+      kicker: "03 · GIGABIT ETHERNET",
+      title: "The network boundary is explicit.",
+      copy: "The VSC8221 10/100/1000BASE-T PHY connects to the MSS SGMII interface and the RJ45 jack. Traffic enters through this boundary; detection and redaction happen inside the appliance rather than in an external PII API."
     },
-    evidence: {
-      kicker: "ON-CHIP EVIDENCE",
-      title: "Show what happened without keeping the source text.",
-      copy: "The evidence concept records metadata and integrity information rather than building a raw-text archive. Audit scope and retention must be configured and verified as part of the complete deployment."
+    clocks: {
+      kicker: "04 · CLOCK GENERATORS",
+      title: "Two reference clocks, separate roles.",
+      copy: "A 50 MHz oscillator provides the fabric reference through pin R18. A 125 MHz differential oscillator provides the MSS reference clock. Actual appliance timing depends on the implemented design and place-and-route closure, not the oscillator numbers alone."
+    },
+    power: {
+      kicker: "05 · POWER + DEBUG",
+      title: "Development power is not a product power claim.",
+      copy: "The kit accepts USB-C 5 V/3 A or a 5 V DC input and includes onboard regulators and FlashPro5 USB-to-JTAG programming. The development board's power input tells us nothing definitive about a productized appliance's wall consumption."
+    },
+    storage: {
+      kicker: "06 · MICROSD STORAGE",
+      title: "Removable media for development payloads.",
+      copy: "The microSD connector interfaces to MSS bank 4 through voltage translation. It can hold removable software and payloads in the development setup; it is distinct from the on-die memory used by the detection fabric."
+    },
+    expansion: {
+      kicker: "07 · EXPANSION + USER I/O",
+      title: "A prototype platform, not the final enclosure.",
+      copy: "The kit exposes a 40-pin Raspberry Pi header, mikroBUS, MIPI RX, display connector, LEDs, buttons and DIP switches. A productized appliance would expose only the interfaces required by its deployment and threat model."
     }
   };
 
-  function selectLayer(button) {
-    document.querySelectorAll(".layer").forEach(item => {
-      const active = item === button;
+  const speedProfiles = {
+    t1: {
+      docs: 2251.467,
+      tokens: null,
+      batch: 16,
+      caption: "Recorded Tier-1 short gateway result at batch 16, 2026-12-07: 2,251.467 documents/s. Gateway fan-out is not native FPGA batch inference. The animation is a replay, not a live measurement."
+    },
+    t2: {
+      docs: 333.457,
+      tokens: 3334.57,
+      batch: 16,
+      caption: "Recorded Tier-2 10-token gateway result at batch 16, 2026-12-07: 333.457 documents/s and 3,334.57 tokens/s. Gateway fan-out is not native FPGA batch inference. The animation is a replay, not a live measurement."
+    }
+  };
+
+  let speedRunId = 0;
+
+  function selectComponent(name) {
+    const component = components[name];
+    if (!component) return;
+    document.querySelectorAll("[data-component]").forEach(item => {
+      const active = item.dataset.component === name;
       item.classList.toggle("active", active);
-      item.setAttribute("aria-pressed", String(active));
+      if (item.classList.contains("layer")) item.setAttribute("aria-pressed", String(active));
     });
-    const layer = layers[button.dataset.layer];
-    if (!layer) return;
-    document.querySelector(".detail-kicker").textContent = layer.kicker;
-    $("layer-title").textContent = layer.title;
-    $("layer-copy").textContent = layer.copy;
+    document.querySelector(".detail-kicker").textContent = component.kicker;
+    $("layer-title").textContent = component.title;
+    $("layer-copy").textContent = component.copy;
+  }
+
+  function formatNumber(value, digits) {
+    return value.toLocaleString("en-US", {
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits
+    });
+  }
+
+  function runSpeedTest() {
+    const profile = speedProfiles[$("speed-profile").value] || speedProfiles.t1;
+    const runId = ++speedRunId;
+    const button = $("speed-run");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const duration = reduceMotion ? 500 : 5000;
+    const start = performance.now();
+    button.disabled = true;
+    button.dataset.running = "true";
+    button.textContent = "Running replay…";
+    $("speed-caption").textContent = profile.caption;
+    $("speed-batch").textContent = String(profile.batch);
+
+    function frame(now) {
+      if (runId !== speedRunId) return;
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      $("speed-docs").textContent = formatNumber(profile.docs * eased, 3);
+      $("speed-tokens").textContent = profile.tokens ? formatNumber(profile.tokens * eased, 2) : "—";
+      $("speed-progress").style.width = `${progress * 100}%`;
+      if (progress < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        button.disabled = false;
+        button.dataset.running = "false";
+        button.textContent = "Replay recorded result";
+      }
+    }
+    requestAnimationFrame(frame);
   }
 
   async function init() {
@@ -227,8 +297,25 @@
       }
       render();
     });
-    document.querySelectorAll(".layer").forEach(button => {
-      button.addEventListener("click", () => selectLayer(button));
+    document.querySelectorAll("[data-component]").forEach(element => {
+      const activate = () => selectComponent(element.dataset.component);
+      element.addEventListener("click", activate);
+      element.addEventListener("mouseenter", activate);
+      element.addEventListener("focus", activate);
+    });
+    $("speed-test").addEventListener("click", () => {
+      $("speed-panel").hidden = false;
+      $("speed-panel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      runSpeedTest();
+    });
+    $("speed-run").addEventListener("click", runSpeedTest);
+    $("speed-profile").addEventListener("change", () => {
+      const profile = speedProfiles[$("speed-profile").value] || speedProfiles.t1;
+      $("speed-caption").textContent = profile.caption;
+      $("speed-batch").textContent = String(profile.batch);
+      $("speed-docs").textContent = "0";
+      $("speed-tokens").textContent = "—";
+      $("speed-progress").style.width = "0%";
     });
 
     try {

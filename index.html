@@ -98,7 +98,8 @@
               <textarea id="input" rows="11" aria-label="Incoming text" spellcheck="false"></textarea>
               <div class="demo-actions">
                 <button class="button button-primary" id="redact" type="button">Redact locally</button>
-                <button class="button button-ghost" id="reset" type="button">Reset example</button>
+                <button class="button button-ghost" id="speed-test" type="button">Run DEMO speed test</button>
+                <button class="button button-ghost" id="reset" type="button">Reset</button>
               </div>
               <div class="filters" id="filters" aria-label="Entity filters"></div>
             </div>
@@ -113,37 +114,77 @@
             <strong>Privacy by construction.</strong> Your text stays in this browser. Editing the example switches to a limited structured-pattern preview; the full detection stack is not simulated here.
           </div>
         </div>
+        <div class="speed-panel" id="speed-panel" hidden>
+          <div class="speed-heading">
+            <div><p class="eyebrow">DEMO PERFORMANCE REPLAY</p><h3>How fast can the filter go?</h3></div>
+            <span class="demo-badge">ILLUSTRATIVE REPLAY</span>
+          </div>
+          <div class="speed-controls">
+            <button class="button button-primary" id="speed-run" type="button">Start 5-second replay</button>
+            <label for="speed-profile">Workload
+              <select id="speed-profile">
+                <option value="t1">Structured detection · recorded result</option>
+                <option value="t2">Neural + structured · recorded result</option>
+              </select>
+            </label>
+          </div>
+          <div class="speed-metrics" aria-live="polite">
+            <div><strong id="speed-docs">0</strong><span>documents / second</span></div>
+            <div><strong id="speed-tokens">—</strong><span>tokens / second</span></div>
+            <div><strong id="speed-batch">16</strong><span>documents / batch</span></div>
+          </div>
+          <div class="speed-track" aria-hidden="true"><i id="speed-progress"></i></div>
+          <p class="speed-caption" id="speed-caption">Recorded appliance/gateway result. The animation replays a qualified result; it is not a live measurement of your browser, this website or the appliance.</p>
+        </div>
       </div>
     </section>
 
     <section class="section inside-section" id="inside" aria-labelledby="inside-title">
       <div class="container">
         <div class="section-heading split-heading">
-          <div><p class="eyebrow">02 / INSIDE THE APPLIANCE</p><h2 id="inside-title">A short path.<br>A hard boundary.</h2></div>
-          <p>Four functional layers keep inspection close to the data and the trusted computing base small. Select a layer to follow the journey.</p>
+          <div><p class="eyebrow">02 / REAL DEVELOPMENT HARDWARE</p><h2 id="inside-title">Open the box.<br>See the silicon.</h2></div>
+          <p>A guided, exploded view of the Microchip PolarFire SoC Discovery Kit architecture. Hover or focus a numbered part to see what it does—without exposing the supplied PCB or schematic files.</p>
         </div>
         <div class="board-layout">
           <div class="board-stage">
-            <object id="board-object" data="assets/board-exploded.svg" type="image/svg+xml" aria-label="Exploded illustration of the appliance architecture"></object>
-            <p class="board-caption">Illustrative architecture · Microchip PolarFire SoC platform · Not a board schematic</p>
+            <div class="hardware-canvas">
+              <img src="assets/hardware-exploded.svg" alt="Exploded illustration of the PolarFire SoC Discovery Kit hardware">
+              <button class="hotspot" style="left:50%;top:45%" data-component="soc" type="button" aria-label="1: PolarFire SoC FPGA">1</button>
+              <button class="hotspot" style="left:68.6%;top:34.2%" data-component="ddr4" type="button" aria-label="2: DDR4 memory">2</button>
+              <button class="hotspot" style="left:28.8%;top:42%" data-component="ethernet" type="button" aria-label="3: Gigabit Ethernet PHY">3</button>
+              <button class="hotspot" style="left:38.6%;top:22.6%" data-component="clocks" type="button" aria-label="4: Clock oscillators">4</button>
+              <button class="hotspot" style="left:71.7%;top:20.9%" data-component="power" type="button" aria-label="5: Power and debug">5</button>
+              <button class="hotspot" style="left:18.8%;top:62%" data-component="storage" type="button" aria-label="6: MicroSD storage">6</button>
+              <button class="hotspot" style="left:80%;top:62.3%" data-component="expansion" type="button" aria-label="7: Expansion connectors">7</button>
+            </div>
+            <p class="board-caption">Original illustration based on the Microchip Discovery Kit component inventory · Not a manufacturing drawing</p>
           </div>
-          <div class="layer-list" role="list">
-            <button class="layer active" type="button" data-layer="network" aria-pressed="true">
-              <span class="layer-number">01</span><span><strong>Network boundary</strong><small>Traffic enters and leaves through a controlled point.</small></span><span class="layer-arrow" aria-hidden="true">↗</span>
+          <div class="layer-list" role="list" aria-label="Hardware components">
+            <button class="layer active" type="button" data-component="soc" aria-pressed="true">
+              <span class="layer-number">01</span><span><strong>PolarFire SoC FPGA</strong><small>MPFS095T · RISC-V control + detection fabric.</small></span><span class="layer-arrow" aria-hidden="true">↗</span>
             </button>
-            <button class="layer" type="button" data-layer="control" aria-pressed="false">
-              <span class="layer-number">02</span><span><strong>Control plane</strong><small>Protocol and policy stay separate from detection logic.</small></span><span class="layer-arrow" aria-hidden="true">↗</span>
+            <button class="layer" type="button" data-component="ddr4" aria-pressed="false">
+              <span class="layer-number">02</span><span><strong>DDR4 · 1 GB</strong><small>Micron MT40A512M16TB · application memory.</small></span><span class="layer-arrow" aria-hidden="true">↗</span>
             </button>
-            <button class="layer" type="button" data-layer="detection" aria-pressed="false">
-              <span class="layer-number">03</span><span><strong>Detection fabric</strong><small>Pattern and neural detection run as fixed-function hardware.</small></span><span class="layer-arrow" aria-hidden="true">↗</span>
+            <button class="layer" type="button" data-component="ethernet" aria-pressed="false">
+              <span class="layer-number">03</span><span><strong>Gigabit Ethernet</strong><small>VSC8221 PHY + RJ45 magnetics.</small></span><span class="layer-arrow" aria-hidden="true">↗</span>
             </button>
-            <button class="layer" type="button" data-layer="evidence" aria-pressed="false">
-              <span class="layer-number">04</span><span><strong>On-chip evidence</strong><small>Redaction and audit evidence without a raw-text archive.</small></span><span class="layer-arrow" aria-hidden="true">↗</span>
+            <button class="layer" type="button" data-component="clocks" aria-pressed="false">
+              <span class="layer-number">04</span><span><strong>Clock generators</strong><small>50 MHz fabric and 125 MHz MSS references.</small></span><span class="layer-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="layer" type="button" data-component="power" aria-pressed="false">
+              <span class="layer-number">05</span><span><strong>Power + debug</strong><small>USB-C 5 V/3 A, regulators and FlashPro5.</small></span><span class="layer-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="layer" type="button" data-component="storage" aria-pressed="false">
+              <span class="layer-number">06</span><span><strong>microSD storage</strong><small>Removable media for board software and payloads.</small></span><span class="layer-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="layer" type="button" data-component="expansion" aria-pressed="false">
+              <span class="layer-number">07</span><span><strong>Expansion</strong><small>Raspberry Pi header, mikroBUS and display connectors.</small></span><span class="layer-arrow" aria-hidden="true">↗</span>
             </button>
             <div class="layer-detail" id="layer-detail" aria-live="polite">
-              <p class="detail-kicker">NETWORK BOUNDARY</p>
-              <h3 id="layer-title">Inspection at the point of exposure.</h3>
-              <p id="layer-copy">Place the appliance where plaintext already exists lawfully: at an egress gateway, an application loopback, or a controlled network segment. The sensitive bytes do not need to make a round trip to an external detection service.</p>
+              <p class="detail-kicker">01 · POLARFIRE SoC</p>
+              <h3 id="layer-title">The FPGA is the filter.</h3>
+              <p id="layer-copy">The MPFS095T combines a RISC-V microprocessor subsystem with flash-configured FPGA fabric. In the appliance concept, the fabric performs detection and redaction while the MSS provides the control plane.</p>
             </div>
           </div>
         </div>
@@ -155,22 +196,25 @@
         <div class="section-heading">
           <p class="eyebrow">03 / DEPLOYMENT</p>
           <h2 id="deploy-title">Your data keeps<br>its postcode.</h2>
-          <p>Choose the boundary that fits your architecture. The common principle is simple: inspect locally, then release only what policy permits.</p>
+          <p>Three explicit data flows. Amber is plaintext under your control; green is approved or redacted output. The appliance does not need an external detection API.</p>
+        </div>
+        <div class="deployment-visual">
+          <img src="assets/deployment-diagrams.svg" alt="Data flow diagrams for edge egress, server loopback and isolated deployment">
         </div>
         <div class="deploy-grid">
           <article class="deploy-card">
-            <span class="deploy-number">A</span>
-            <div class="deploy-diagram" aria-hidden="true"><span>APP</span><i>→</i><b>FILTER</b><i>→</i><span>EXTERNAL</span></div>
+            <span class="deploy-number">A · EGRESS</span>
+            <div class="flow-chip"><span>APP</span><i>→</i><b>FILTER</b><i>→</i><span>EXTERNAL</span></div>
             <h3>Edge egress</h3><p>Redact before approved output leaves your site. Sensitive source text does not become part of an external prompt or payload.</p>
           </article>
           <article class="deploy-card featured">
-            <span class="deploy-number">B</span>
-            <div class="deploy-diagram" aria-hidden="true"><span>APP</span><i>⇄</i><b>LOCAL</b><i>→</i><span>APPROVED</span></div>
-            <h3>Server loopback</h3><p>Keep detection beside the application through a local gateway or isolated service path—without a cloud detection dependency.</p>
+            <span class="deploy-number">B · LOOPBACK</span>
+            <div class="flow-chip"><span>APP</span><i>⇄</i><b>APPLIANCE</b><i>→</i><span>DOWNSTREAM</span></div>
+            <h3>Server loopback</h3><p>Your application sends plaintext to a local appliance and receives redacted output. Only the approved result continues to a model, API or database.</p>
           </article>
           <article class="deploy-card">
-            <span class="deploy-number">C</span>
-            <div class="deploy-diagram" aria-hidden="true"><span>OT / VLAN</span><i>→</i><b>LOCAL</b><i>→</i><span>POLICY</span></div>
+            <span class="deploy-number">C · ISOLATED</span>
+            <div class="flow-chip"><span>OT / VLAN</span><i>→</i><b>FILTER</b><i>→</i><span>POLICY</span></div>
             <h3>Isolated environments</h3><p>Serve controlled, air-gapped and operational networks where installing another general-purpose software agent is not an option.</p>
           </article>
         </div>
@@ -181,30 +225,34 @@
       <div class="container">
         <div class="section-heading split-heading">
           <div><p class="eyebrow">04 / ENERGY ENVELOPE</p><h2 id="energy-title">Small enough<br>for the edge.</h2></div>
-          <p>A privacy boundary should not require a server farm. Our public comparison separates measured software baselines from appliance design targets and modelled energy scenarios.</p>
+          <p>A privacy boundary should not require a server farm. We separate measured software baselines, unmeasured appliance targets and modelled energy scenarios.</p>
+        </div>
+        <div class="power-truth">
+          <strong>Does it run on 2.5 W?</strong>
+          <span>Not yet proven. The ~2.5 W figure is a whitepaper <em>design estimate</em> pending a wall-meter reading. It is not a measured consumption figure for the Discovery Kit or a productized appliance.</span>
         </div>
         <div class="energy-grid">
           <div class="energy-table-wrap">
             <table>
               <caption class="sr-only">Energy comparison with claim status</caption>
-              <thead><tr><th>Configuration</th><th>System power</th><th>Throughput</th><th>Claim status</th></tr></thead>
+              <thead><tr><th>Configuration</th><th>System power</th><th>Evidence</th></tr></thead>
               <tbody>
-                <tr><td>Presidio · CPU</td><td>69.6 W</td><td>5,022 tok/s</td><td><span class="claim measured">Measured</span></td></tr>
-                <tr><td>Presidio · GPU</td><td>88.9 W</td><td>3,784 tok/s</td><td><span class="claim measured">Measured</span></td></tr>
-                <tr class="target-row"><td>PII appliance</td><td>≈2.5 W</td><td>Design dependent</td><td><span class="claim target">Design target</span></td></tr>
+                <tr><td>Presidio · CPU <small>5,022 tok/s</small></td><td>69.6 W</td><td><span class="claim measured">Measured</span></td></tr>
+                <tr><td>Presidio · GPU <small>3,784 tok/s</small></td><td>88.9 W</td><td><span class="claim measured">Measured</span></td></tr>
+                <tr class="target-row"><td>PII appliance <small>wall power</small></td><td>≈2.5 W</td><td><span class="claim target">Unverified estimate</span></td></tr>
               </tbody>
             </table>
-            <p class="method-note">CPU/GPU baseline measured in June 2026 using the project whitepaper methodology. The appliance power figure remains a design target pending a wall-meter reading; current silicon and deployment results are reported separately. Throughput is not directly comparable across different model configurations.</p>
+            <p class="method-note">CPU/GPU baseline measured in June 2026 using the project whitepaper methodology. The appliance figure remains an estimate pending active/idle wall-meter measurements. Do not compare it as a measured result. Throughput and model configurations also differ.</p>
           </div>
           <div class="solar-card">
-            <p class="eyebrow">MODELLED SCENARIO</p>
+            <p class="eyebrow">MODELLED SCENARIO · NOT A PRODUCT CLAIM</p>
             <div class="solar-number">~400 <span>mW</span></div>
             <h3>Average harvest from a 2 W panel.</h3>
             <div class="solar-equation" aria-label="Two watts times twenty percent capacity factor equals four hundred milliwatts">
               <span>2 W</span><i>×</i><span>20%</span><i>=</i><strong>~400 mW</strong>
             </div>
-            <p>At a 5% inference duty cycle, the whitepaper models <strong>170–220 mW</strong> average appliance power. This illustrative harvest is about <strong>2.3× the modelled load</strong>.</p>
-            <p class="solar-foot">Solar and capacitor operation is an engineering concept, not a shipping-product claim. Assumptions and sensitivity must be published with any final calculator.</p>
+            <p>The whitepaper <strong>models</strong> 170–220 mW average appliance power at 5% inference duty. That model—not a wall measurement—gives about <strong>2.3× harvest/load</strong>.</p>
+            <p class="solar-foot">Solar and capacitor operation remains an engineering concept. It requires measured active/idle power, conversion losses, storage and environmental validation.</p>
           </div>
         </div>
       </div>

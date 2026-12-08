@@ -242,3 +242,55 @@ td { font-size: 13px; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* V1.1 — speed replay, hardware explorer, deployment flows, power caveat */
+.speed-panel { margin-top: 20px; border: 1px solid #47735e; border-radius: 14px; padding: 26px; background: linear-gradient(145deg, rgba(119,242,174,.07), #0b1815); }
+.speed-heading { display: flex; align-items: start; justify-content: space-between; gap: 20px; }
+.speed-heading .eyebrow { margin-bottom: 8px; }
+.speed-heading h3 { margin: 0; font-size: 25px; }
+.demo-badge { border: 1px solid #47735e; border-radius: 999px; color: var(--green); background: rgba(119,242,174,.06); padding: 6px 10px; font: 9px var(--mono); letter-spacing: .1em; white-space: nowrap; }
+.speed-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin: 22px 0; }
+.speed-controls label { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 12px; }
+.speed-controls select { background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 8px; }
+.speed-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.speed-metrics > div { display: grid; gap: 4px; background: #0b1815; padding: 19px; }
+.speed-metrics strong { color: var(--green); font: clamp(24px, 3vw, 36px) var(--mono); letter-spacing: -.04em; }
+.speed-metrics span { color: var(--muted); font-size: 11px; }
+.speed-track { height: 3px; margin-top: 18px; background: #1b3529; overflow: hidden; }
+.speed-track i { display: block; width: 0; height: 100%; background: var(--green); box-shadow: 0 0 12px var(--green); }
+.speed-caption { color: var(--muted); font-size: 11px; line-height: 1.65; margin: 14px 0 0; }
+
+.hardware-canvas { position: relative; width: 100%; }
+.hardware-canvas > img { width: 100%; min-height: 480px; object-fit: contain; }
+.hotspot { position: absolute; width: 34px; height: 34px; transform: translate(-50%,-50%); border: 2px solid #07110f; border-radius: 50%; background: var(--green); color: #07110f; font: 12px var(--mono); font-weight: 800; cursor: pointer; box-shadow: 0 0 0 5px rgba(119,242,174,.16); transition: transform .2s, box-shadow .2s; }
+.hotspot:hover, .hotspot:focus-visible, .hotspot.active { transform: translate(-50%,-50%) scale(1.18); box-shadow: 0 0 0 9px rgba(119,242,174,.2), 0 0 24px rgba(119,242,174,.35); }
+.board-stage object { display: none; }
+.board-stage { padding: 16px; }
+.layer-list .layer { padding: 13px; gap: 11px; }
+.layer-list .layer small { font-size: 10px; }
+
+.deployment-visual { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #0a1612; margin-bottom: 18px; }
+.deployment-visual img { width: 100%; }
+.flow-chip { min-height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 7px; margin-top: 24px; font: 9px var(--mono); color: var(--muted); }
+.flow-chip span, .flow-chip b { border: 1px solid var(--line); border-radius: 5px; padding: 8px 6px; white-space: nowrap; }
+.flow-chip b { color: var(--green); border-color: #47735e; }
+.flow-chip i { color: var(--green); font-style: normal; }
+
+.power-truth { display: grid; grid-template-columns: 220px 1fr; gap: 24px; border: 1px solid rgba(240,191,104,.45); border-radius: 10px; padding: 22px; margin-bottom: 20px; background: rgba(240,191,104,.055); }
+.power-truth strong { color: var(--amber); font-size: 16px; }
+.power-truth span { color: #c4b99f; font-size: 13px; }
+.power-truth em { color: var(--amber); font-style: normal; }
+.energy-table-wrap td small { display: block; color: var(--muted); font: 9px var(--mono); margin-top: 4px; }
+.energy-table-wrap td:first-child small { color: #81998d; }
+
+@media (max-width: 720px) {
+  .speed-panel { padding: 19px; }
+  .speed-heading { flex-direction: column; gap: 10px; }
+  .speed-controls { align-items: stretch; flex-direction: column; }
+  .speed-controls label { align-items: flex-start; flex-direction: column; }
+  .speed-metrics { grid-template-columns: 1fr; }
+  .hardware-canvas > img { min-height: 260px; }
+  .hotspot { width: 29px; height: 29px; font-size: 10px; }
+  .power-truth { grid-template-columns: 1fr; gap: 8px; }
+  .flow-chip { font-size: 8px; }
+}

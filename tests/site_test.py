@@ -67,7 +67,9 @@ def test_demo_spans_are_exact():
 
 def test_required_claim_and_privacy_language():
     index = (ROOT / "index.html").read_text()
-    assert "design target" in index.lower()
+    assert "design estimate" in index.lower()
+    assert "Not yet proven" in index
+    assert "Unverified estimate" in index
     assert "MODELLED SCENARIO" in index
     assert "does not make an entire organisation compliant" in index
     assert "Your text stays in this browser" in index
@@ -99,6 +101,22 @@ def test_no_external_subresource_urls():
     for path in (ROOT / "assets").glob("*.svg"):
         text = path.read_text()
         assert not re.search(r"(?:href|src)=[\"']https?://", text), f"external asset in {path}"
+
+
+def test_v11_hardware_and_speed_interactions():
+    index = (ROOT / "index.html").read_text()
+    js = (ROOT / "site.js").read_text()
+    assert "speed-test" in index and "DEMO PERFORMANCE REPLAY" in index
+    assert "Gateway fan-out is not native FPGA batch inference" in js
+    assert "docs: 2251.467" in js
+    assert "docs: 333.457" in js
+    assert "tokens: 3334.57" in js
+    for component in ("soc", "ddr4", "ethernet", "clocks", "power", "storage", "expansion"):
+        assert f'data-component="{component}"' in index
+    assert "assets/hardware-exploded.svg" in index
+    assert "assets/deployment-diagrams.svg" in index
+    assert "MT40A512M16TB" in js
+    assert "VSC8221" in js
 
 
 if __name__ == "__main__":

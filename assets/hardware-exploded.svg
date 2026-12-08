@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 690" role="img" aria-labelledby="title desc">
+  <title id="title">Exploded PolarFire SoC Discovery Kit hardware</title>
+  <desc id="desc">Original illustrative exploded board view. Hover or focus the numbered component markers to learn about the MPFS095T, DDR4, Ethernet, USB/JTAG, clocks, power, microSD and expansion.</desc>
+  <defs>
+    <linearGradient id="pcb" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#28513d"/><stop offset="1" stop-color="#10281c"/></linearGradient>
+    <linearGradient id="pcbSide" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1a3a2a"/><stop offset="1" stop-color="#091710"/></linearGradient>
+    <linearGradient id="chip" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#32483d"/><stop offset="1" stop-color="#111a16"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#000" flood-opacity=".4"/></filter>
+    <pattern id="traces" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#77f2ae" stroke-opacity=".1"/><circle cx="0" cy="0" r="1.5" fill="#77f2ae" fill-opacity=".18"/></pattern>
+  </defs>
+
+  <g stroke="#77f2ae" stroke-opacity=".2" stroke-dasharray="5 8" fill="none">
+    <path d="M160 550V165M760 550V165M160 165l600 100M160 550l600-100"/>
+  </g>
+
+  <g filter="url(#shadow)">
+    <!-- PCB base -->
+    <g>
+      <path d="M110 500 460 340l340 170-350 180Z" fill="url(#pcb)" stroke="#77f2ae" stroke-opacity=".55"/>
+      <path d="m110 500 350 190 340-180v28l-340 180-350-198Z" fill="url(#pcbSide)" stroke="#244037"/>
+      <path d="m140 493 320 164 280-140-320-164Z" fill="url(#traces)"/>
+      <g fill="none" stroke="#77f2ae" stroke-opacity=".28">
+        <path d="m180 488 260 132M230 462l260 132M300 426l260 132M380 387l230 116M690 503l-240-120"/>
+      </g>
+      <g fill="#77f2ae" fill-opacity=".55">
+        <circle cx="155" cy="492" r="5"/><circle cx="745" cy="511" r="5"/><circle cx="460" cy="652" r="5"/><circle cx="460" cy="366" r="5"/>
+      </g>
+      <text x="460" y="625" text-anchor="middle" fill="#77f2ae" font-family="monospace" font-size="12" letter-spacing="3">DISCOVERY KIT · ILLUSTRATIVE PCB</text>
+    </g>
+
+    <!-- Raised SoC / FPGA layer -->
+    <g>
+      <path d="M264 350 460 258l196 102-196 104Z" fill="#173426" stroke="#77f2ae" stroke-opacity=".65"/>
+      <path d="m264 350 196 104 196-104v25l-196 105-196-105Z" fill="#0b1a12" stroke="#244037"/>
+      <path d="m300 347 160-82 160 84-160 86Z" fill="url(#chip)" stroke="#77f2ae" stroke-opacity=".45"/>
+      <path d="m338 346 122-62 122 63-122 64Z" fill="#0a140f" stroke="#39644d"/>
+      <text x="460" y="350" text-anchor="middle" fill="#77f2ae" font-family="monospace" font-size="12">MPFS095T</text>
+      <text x="460" y="369" text-anchor="middle" fill="#9aafa4" font-family="monospace" font-size="9">POLARFIRE SoC</text>
+      <text x="460" y="450" text-anchor="middle" fill="#77f2ae" font-family="monospace" font-size="11" letter-spacing="2">01 · SoC + DETECTION FABRIC</text>
+    </g>
+
+    <!-- DDR4 -->
+    <g>
+      <path d="M540 235 666 176l90 50-126 63Z" fill="#1c382a" stroke="#77f2ae" stroke-opacity=".5"/>
+      <path d="m540 235 126 64 90-63v19l-90 62-126-63Z" fill="#0d2016" stroke="#244037"/>
+      <path d="m568 229 98-49 58 34-98 51Z" fill="#274a37" stroke="#77f2ae" stroke-opacity=".35"/>
+      <text x="633" y="240" text-anchor="middle" fill="#edf7f1" font-family="monospace" font-size="11">DDR4 · 1 GB</text>
+      <text x="640" y="320" text-anchor="middle" fill="#77f2ae" font-family="monospace" font-size="11" letter-spacing="2">02 · APPLICATION MEMORY</text>
+    </g>
+
+    <!-- Ethernet -->
+    <g>
+      <path d="M188 296 300 246l100 55-112 60Z" fill="#183426" stroke="#77f2ae" stroke-opacity=".5"/>
+      <path d="m188 296 112 60 100-55v20l-100 60-112-65Z" fill="#0d1c14" stroke="#244037"/>
+      <path d="m214 286 86-41 62 36-86 43Z" fill="#304d3c" stroke="#77f2ae" stroke-opacity=".4"/>
+      <path d="M238 275h54v33h-54z" fill="#0a130e" stroke="#77f2ae" stroke-opacity=".5"/>
+      <text x="250" y="345" text-anchor="middle" fill="#77f2ae" font-family="monospace" font-size="11" letter-spacing="2">03 · GbE + PHY</text>
+    </g>
+
+    <!-- Clocks / USB-JTAG -->
+    <g>
+      <path d="M280 148 390 98l80 45-110 54Z" fill="#152e21" stroke="#77f2ae" stroke-opacity=".45"/>
+      <path d="m280 148 110 55 80-45v18l-80 50-110-58Z" fill="#0a1811" stroke="#244037"/>
+      <text x="355" y="160" text-anchor="middle" fill="#edf7f1" font-family="monospace" font-size="10">50 / 125 MHz</text>
+      <text x="355" y="235" text-anchor="middle" fill="#77f2ae" font-family="monospace" font-size="11" letter-spacing="2">04 · CLOCKS</text>
+    </g>
+
+    <!-- Power / microSD small callouts -->
+    <g>
+      <path d="M600 86h125l50 29-125 66-50-29Z" fill="#142b20" stroke="#77f2ae" stroke-opacity=".4"/>
+      <path d="M600 144v22l50 29 125-66v-22l-125 66Z" fill="#0a1912" stroke="#244037"/>
+      <text x="663" y="128" text-anchor="middle" fill="#edf7f1" font-family="monospace" font-size="10">USB-C · 5V</text>
+      <text x="663" y="238" text-anchor="middle" fill="#77f2ae" font-family="monospace" font-size="11" letter-spacing="2">05 · POWER + DEBUG</text>
+    </g>
+  </g>
+
+  <!-- Interactive hotspot markers (HTML buttons overlay these positions) -->
+  <g font-family="monospace" font-size="12" fill="#07110f">
+    <g class="svg-marker" data-component="soc"><circle cx="460" cy="310" r="18" fill="#77f2ae"/><text x="460" y="315" text-anchor="middle">1</text></g>
+    <g class="svg-marker" data-component="ddr4"><circle cx="631" cy="236" r="18" fill="#77f2ae"/><text x="631" y="241" text-anchor="middle">2</text></g>
+    <g class="svg-marker" data-component="ethernet"><circle cx="265" cy="290" r="18" fill="#77f2ae"/><text x="265" y="295" text-anchor="middle">3</text></g>
+    <g class="svg-marker" data-component="clocks"><circle cx="355" cy="156" r="18" fill="#77f2ae"/><text x="355" y="161" text-anchor="middle">4</text></g>
+    <g class="svg-marker" data-component="power"><circle cx="660" cy="144" r="18" fill="#77f2ae"/><text x="660" y="149" text-anchor="middle">5</text></g>
+    <g class="svg-marker" data-component="storage"><circle cx="173" cy="427" r="18" fill="#77f2ae"/><text x="173" y="432" text-anchor="middle">6</text></g>
+    <g class="svg-marker" data-component="expansion"><circle cx="736" cy="430" r="18" fill="#77f2ae"/><text x="736" y="435" text-anchor="middle">7</text></g>
+  </g>
+</svg>

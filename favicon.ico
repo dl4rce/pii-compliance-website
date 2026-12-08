@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">PII Filter mark</title>
+  <rect width="64" height="64" rx="14" fill="#0b1815"/>
+  <path d="M14 20h36M14 32h36M14 44h36" stroke="#244037" stroke-width="2"/>
+  <path d="M18 16v32M46 16v32" stroke="#77f2ae" stroke-width="2"/>
+  <path d="m24 21 6 6-6 6m16-12-6 6 6 6M26 43h12" fill="none" stroke="#77f2ae" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

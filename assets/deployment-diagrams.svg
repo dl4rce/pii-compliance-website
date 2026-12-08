@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 440" role="img" aria-labelledby="title desc">
+  <title id="title">PII appliance deployment modes</title>
+  <desc id="desc">Edge egress, server loopback and isolated environment data flows. Raw text is shown in amber; approved or redacted output in green.</desc>
+  <defs>
+    <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 8 3 0 6Z" fill="#77f2ae"/></marker>
+    <marker id="arrow-amber" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 8 3 0 6Z" fill="#f0bf68"/></marker>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#77f2ae" stroke-opacity=".06"/></pattern>
+  </defs>
+  <rect width="1120" height="440" fill="#0a1612"/>
+  <rect width="1120" height="440" fill="url(#grid)"/>
+
+  <g transform="translate(20 24)">
+    <text x="0" y="20" fill="#77f2ae" font-family="monospace" font-size="12" letter-spacing="2">A · EDGE EGRESS</text>
+    <g transform="translate(0 48)">
+      <rect width="210" height="104" rx="12" fill="#12261f" stroke="#244037"/>
+      <text x="20" y="40" fill="#edf7f1" font-family="Arial" font-size="20" font-weight="600">Application</text>
+      <text x="20" y="68" fill="#9aafa4" font-family="monospace" font-size="11">PLAINTEXT REQUEST</text>
+      <path d="M225 52h105" stroke="#f0bf68" stroke-width="3" marker-end="url(#arrow-amber)"/>
+      <text x="248" y="38" fill="#f0bf68" font-family="monospace" font-size="10">RAW</text>
+      <rect x="345" y="-10" width="220" height="124" rx="12" fill="#193526" stroke="#77f2ae"/>
+      <text x="365" y="30" fill="#77f2ae" font-family="Arial" font-size="20" font-weight="600">PII appliance</text>
+      <text x="365" y="58" fill="#9aafa4" font-family="monospace" font-size="11">DETECT · DECIDE · REDACT</text>
+      <text x="365" y="86" fill="#edf7f1" font-family="monospace" font-size="10">AT THE SITE BOUNDARY</text>
+      <path d="M580 52h105" stroke="#77f2ae" stroke-width="3" marker-end="url(#arrow-green)"/>
+      <text x="598" y="38" fill="#77f2ae" font-family="monospace" font-size="10">APPROVED</text>
+      <rect x="700" y="0" width="210" height="104" rx="12" fill="#12261f" stroke="#244037"/>
+      <text x="720" y="40" fill="#edf7f1" font-family="Arial" font-size="20" font-weight="600">External service</text>
+      <text x="720" y="68" fill="#9aafa4" font-family="monospace" font-size="11">REDACTED PAYLOAD</text>
+      <text x="946" y="58" fill="#9aafa4" font-family="Arial" font-size="13">Sensitive source text does not</text>
+      <text x="946" y="80" fill="#9aafa4" font-family="Arial" font-size="13">become part of the outbound prompt.</text>
+    </g>
+  </g>
+
+  <g transform="translate(20 174)">
+    <text x="0" y="20" fill="#77f2ae" font-family="monospace" font-size="12" letter-spacing="2">B · SERVER LOOPBACK</text>
+    <g transform="translate(0 42)">
+      <rect width="260" height="120" rx="12" fill="#12261f" stroke="#244037"/>
+      <text x="20" y="40" fill="#edf7f1" font-family="Arial" font-size="20" font-weight="600">Application server</text>
+      <text x="20" y="68" fill="#9aafa4" font-family="monospace" font-size="11">YOUR APPLICATION · YOUR HOST</text>
+      <path d="M275 40h140" stroke="#f0bf68" stroke-width="3" marker-end="url(#arrow-amber)"/>
+      <text x="295" y="26" fill="#f0bf68" font-family="monospace" font-size="10">1 · PLAINTEXT REQUEST</text>
+      <rect x="430" y="-10" width="250" height="140" rx="12" fill="#193526" stroke="#77f2ae"/>
+      <text x="450" y="32" fill="#77f2ae" font-family="Arial" font-size="20" font-weight="600">Loopback appliance</text>
+      <text x="450" y="60" fill="#9aafa4" font-family="monospace" font-size="11">LOCAL / ISOLATED PATH</text>
+      <text x="450" y="88" fill="#edf7f1" font-family="monospace" font-size="10">DETECT · DECIDE · REDACT</text>
+      <path d="M670 94H425" stroke="#77f2ae" stroke-width="3" marker-end="url(#arrow-green)"/>
+      <text x="485" y="120" fill="#77f2ae" font-family="monospace" font-size="10">2 · REDACTED RESPONSE</text>
+      <path d="M700 50h125" stroke="#77f2ae" stroke-width="3" marker-end="url(#arrow-green)"/>
+      <text x="712" y="36" fill="#77f2ae" font-family="monospace" font-size="10">3 · APPROVED OUTPUT</text>
+      <rect x="840" y="0" width="260" height="120" rx="12" fill="#12261f" stroke="#244037"/>
+      <text x="860" y="40" fill="#edf7f1" font-family="Arial" font-size="20" font-weight="600">Downstream destination</text>
+      <text x="860" y="68" fill="#9aafa4" font-family="monospace" font-size="11">MODEL · API · DATABASE</text>
+    </g>
+  </g>
+
+  <g transform="translate(20 340)">
+    <text x="0" y="20" fill="#77f2ae" font-family="monospace" font-size="12" letter-spacing="2">C · ISOLATED ENVIRONMENT</text>
+    <g transform="translate(0 38)">
+      <rect width="280" height="52" rx="10" fill="#12261f" stroke="#244037"/>
+      <text x="18" y="32" fill="#edf7f1" font-family="Arial" font-size="17">Controlled / OT / air-gapped network</text>
+      <path d="M300 26h125" stroke="#f0bf68" stroke-width="3" marker-end="url(#arrow-amber)"/>
+      <rect x="440" y="-8" width="245" height="68" rx="10" fill="#193526" stroke="#77f2ae"/>
+      <text x="460" y="22" fill="#77f2ae" font-family="Arial" font-size="17">Local PII appliance</text>
+      <text x="460" y="44" fill="#9aafa4" font-family="monospace" font-size="10">NO EXTERNAL DETECTION CALL</text>
+      <path d="M700 26h125" stroke="#77f2ae" stroke-width="3" marker-end="url(#arrow-green)"/>
+      <rect x="840" y="0" width="260" height="52" rx="10" fill="#12261f" stroke="#244037"/>
+      <text x="860" y="32" fill="#edf7f1" font-family="Arial" font-size="17">Policy-controlled destination</text>
+    </g>
+  </g>
+</svg>
