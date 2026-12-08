@@ -26,3 +26,5 @@ PROJECT.md
 .tmp/
 __pycache__/
 *.pyc
+node_modules/
+test-results/

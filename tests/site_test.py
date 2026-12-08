@@ -67,8 +67,8 @@ def test_demo_spans_are_exact():
 
 def test_required_claim_and_privacy_language():
     index = (ROOT / "index.html").read_text()
-    assert "design estimate" in index.lower()
-    assert "Not yet proven" in index
+    assert 'class="power-truth"' not in index
+    assert "Does it run on 2.5 W?" not in index
     assert "Unverified estimate" in index
     assert "MODELLED SCENARIO" in index
     assert "does not make an entire organisation compliant" in index
@@ -106,7 +106,7 @@ def test_no_external_subresource_urls():
 def test_v11_hardware_and_speed_interactions():
     index = (ROOT / "index.html").read_text()
     js = (ROOT / "site.js").read_text()
-    assert "speed-test" in index and "DEMO PERFORMANCE REPLAY" in index
+    assert "speed-test" in index and "Not a live benchmark" in index
     assert "Gateway fan-out is not native FPGA batch inference" in js
     assert "docs: 2251.467" in js
     assert "docs: 333.457" in js
@@ -114,7 +114,8 @@ def test_v11_hardware_and_speed_interactions():
     for component in ("soc", "ddr4", "ethernet", "clocks", "power", "storage", "expansion"):
         assert f'data-component="{component}"' in index
     assert "assets/hardware-exploded.svg" in index
-    assert "assets/deployment-diagrams.svg" in index
+    for diagram in ("edge", "loopback", "isolated"):
+        assert f"assets/deployment-{diagram}.svg" in index
     assert "MT40A512M16TB" in js
     assert "VSC8221" in js
 

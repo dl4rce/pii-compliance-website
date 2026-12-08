@@ -1,0 +1,13 @@
+{
+  "name": "pii-compliance-website",
+  "version": "0.1.2",
+  "private": true,
+  "description": "Static product website; dependencies are for development tests only.",
+  "scripts": {
+    "test": "node --test tests/demo_engine.test.cjs && python3 tests/site_test.py",
+    "test:browser": "node tests/browser_test.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.58.2"
+  }
+}

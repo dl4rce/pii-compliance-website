@@ -12,7 +12,7 @@
   <meta property="og:image" content="assets/og-image.svg">
   <title>PII Compliance Appliance — The silicon is the filter</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="site.css?v=20261208-3">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -97,10 +97,10 @@
               <div class="pane-heading"><h3><span class="pane-index">A</span> Incoming text</h3><span id="mode-label" class="mode-label">Curated replay</span></div>
               <textarea id="input" rows="11" aria-label="Incoming text" spellcheck="false"></textarea>
               <div class="demo-actions">
-                <button class="button button-primary" id="redact" type="button">Redact locally</button>
-                <button class="button button-ghost" id="speed-test" type="button">Run DEMO speed test</button>
-                <button class="button button-ghost" id="reset" type="button">Reset</button>
+                <button class="button button-primary" id="redact" type="button">Redact locally <span aria-hidden="true">→</span></button>
+                <button class="button button-ghost" id="reset" type="button">Reset example</button>
               </div>
+              <p class="input-hint" id="input-hint">Curated example · includes names and structured identifiers.</p>
               <div class="filters" id="filters" aria-label="Entity filters"></div>
             </div>
             <div class="demo-pane output-pane">
@@ -114,28 +114,36 @@
             <strong>Privacy by construction.</strong> Your text stays in this browser. Editing the example switches to a limited structured-pattern preview; the full detection stack is not simulated here.
           </div>
         </div>
-        <div class="speed-panel" id="speed-panel" hidden>
+        <section class="speed-panel" id="speed-panel" aria-labelledby="speed-title">
           <div class="speed-heading">
-            <div><p class="eyebrow">DEMO PERFORMANCE REPLAY</p><h3>How fast can the filter go?</h3></div>
-            <span class="demo-badge">ILLUSTRATIVE REPLAY</span>
+            <div><p class="eyebrow">DEMO / RECORDED PERFORMANCE</p><h3 id="speed-title">Watch a workload move.</h3><p>A five-second visual replay of a recorded short-text benchmark.</p></div>
+            <span class="demo-badge">Not a live benchmark</span>
           </div>
           <div class="speed-controls">
-            <button class="button button-primary" id="speed-run" type="button">Start 5-second replay</button>
-            <label for="speed-profile">Workload
+            <label for="speed-profile">Recorded workload
               <select id="speed-profile">
-                <option value="t1">Structured detection · recorded result</option>
-                <option value="t2">Neural + structured · recorded result</option>
+                <option value="t1">Structured identifiers · Tier 1</option>
+                <option value="t2">Neural stage · 10-token texts</option>
               </select>
             </label>
+            <div class="speed-buttons">
+              <button class="button button-primary" id="speed-test" type="button">Run DEMO test <span aria-hidden="true">▶</span></button>
+              <button class="button button-ghost" id="speed-stop" type="button" disabled>Stop</button>
+            </div>
           </div>
-          <div class="speed-metrics" aria-live="polite">
-            <div><strong id="speed-docs">0</strong><span>documents / second</span></div>
-            <div><strong id="speed-tokens">—</strong><span>tokens / second</span></div>
-            <div><strong id="speed-batch">16</strong><span>documents / batch</span></div>
+          <div class="speed-metrics">
+            <div><strong id="speed-docs">2,251.467</strong><span>recorded documents / second</span></div>
+            <div><strong id="speed-processed">0</strong><span>documents represented in replay</span></div>
+            <div><strong id="speed-tokens">—</strong><span>recorded tokens / second</span></div>
           </div>
-          <div class="speed-track" aria-hidden="true"><i id="speed-progress"></i></div>
-          <p class="speed-caption" id="speed-caption">Recorded appliance/gateway result. The animation replays a qualified result; it is not a live measurement of your browser, this website or the appliance.</p>
-        </div>
+          <div class="replay-stream" aria-hidden="true">
+            <div class="stream-heading"><span>INCOMING DOCUMENT</span><span>REDACTED OUTPUT</span></div>
+            <div class="stream-row"><span id="stream-input">Reference: 123-45-6789</span><span aria-hidden="true">→</span><strong id="stream-output">Reference: [SSN]</strong></div>
+          </div>
+          <div class="replay-progress"><progress id="speed-progress" max="100" value="0" aria-label="DEMO replay progress"></progress><span id="speed-elapsed">0.0 / 5.0 s</span></div>
+          <p class="speed-status" id="speed-status" role="status">Ready · select a workload, then run the DEMO test.</p>
+          <p class="speed-caption" id="speed-caption">Recorded 7 December 2026 · short Tier-1 inputs · 16 documents per gateway request · 2,251.467 documents/s. Gateway fan-out is not native FPGA batch inference. This is a visual replay, not a live measurement; document sizes and workloads matter.</p>
+        </section>
       </div>
     </section>
 
@@ -146,45 +154,48 @@
           <p>A guided, exploded view of the Microchip PolarFire SoC Discovery Kit architecture. Hover or focus a numbered part to see what it does—without exposing the supplied PCB or schematic files.</p>
         </div>
         <div class="board-layout">
-          <div class="board-stage">
+          <figure class="board-stage">
+            <div class="board-stage-heading"><span>MPFS-DISCO-KIT</span><span>Hover · tap · keyboard</span></div>
             <div class="hardware-canvas">
-              <img src="assets/hardware-exploded.svg" alt="Exploded illustration of the PolarFire SoC Discovery Kit hardware">
-              <button class="hotspot" style="left:50%;top:45%" data-component="soc" type="button" aria-label="1: PolarFire SoC FPGA">1</button>
-              <button class="hotspot" style="left:68.6%;top:34.2%" data-component="ddr4" type="button" aria-label="2: DDR4 memory">2</button>
-              <button class="hotspot" style="left:28.8%;top:42%" data-component="ethernet" type="button" aria-label="3: Gigabit Ethernet PHY">3</button>
-              <button class="hotspot" style="left:38.6%;top:22.6%" data-component="clocks" type="button" aria-label="4: Clock oscillators">4</button>
-              <button class="hotspot" style="left:71.7%;top:20.9%" data-component="power" type="button" aria-label="5: Power and debug">5</button>
-              <button class="hotspot" style="left:18.8%;top:62%" data-component="storage" type="button" aria-label="6: MicroSD storage">6</button>
-              <button class="hotspot" style="left:80%;top:62.3%" data-component="expansion" type="button" aria-label="7: Expansion connectors">7</button>
+              <img src="assets/hardware-exploded.svg?v=20261208-3" alt="Exploded illustration of the PolarFire SoC Discovery Kit hardware">
+              <button class="hotspot" style="left:50%;top:42%" data-component="soc" type="button" aria-label="1: PolarFire SoC FPGA">1</button>
+              <button class="hotspot" style="left:77.7%;top:41%" data-component="ddr4" type="button" aria-label="2: DDR4 memory">2</button>
+              <button class="hotspot" style="left:22.3%;top:41%" data-component="ethernet" type="button" aria-label="3: Gigabit Ethernet PHY">3</button>
+              <button class="hotspot" style="left:28.3%;top:19%" data-component="clocks" type="button" aria-label="4: Clock oscillators">4</button>
+              <button class="hotspot" style="left:71.7%;top:19%" data-component="power" type="button" aria-label="5: Power and debug">5</button>
+              <button class="hotspot" style="left:27.2%;top:70%" data-component="storage" type="button" aria-label="6: MicroSD storage">6</button>
+              <button class="hotspot" style="left:73.9%;top:70%" data-component="expansion" type="button" aria-label="7: Expansion connectors">7</button>
             </div>
-            <p class="board-caption">Original illustration based on the Microchip Discovery Kit component inventory · Not a manufacturing drawing</p>
-          </div>
-          <div class="layer-list" role="list" aria-label="Hardware components">
-            <button class="layer active" type="button" data-component="soc" aria-pressed="true">
-              <span class="layer-number">01</span><span><strong>PolarFire SoC FPGA</strong><small>MPFS095T · RISC-V control + detection fabric.</small></span><span class="layer-arrow" aria-hidden="true">↗</span>
-            </button>
-            <button class="layer" type="button" data-component="ddr4" aria-pressed="false">
-              <span class="layer-number">02</span><span><strong>DDR4 · 1 GB</strong><small>Micron MT40A512M16TB · application memory.</small></span><span class="layer-arrow" aria-hidden="true">↗</span>
-            </button>
-            <button class="layer" type="button" data-component="ethernet" aria-pressed="false">
-              <span class="layer-number">03</span><span><strong>Gigabit Ethernet</strong><small>VSC8221 PHY + RJ45 magnetics.</small></span><span class="layer-arrow" aria-hidden="true">↗</span>
-            </button>
-            <button class="layer" type="button" data-component="clocks" aria-pressed="false">
-              <span class="layer-number">04</span><span><strong>Clock generators</strong><small>50 MHz fabric and 125 MHz MSS references.</small></span><span class="layer-arrow" aria-hidden="true">↗</span>
-            </button>
-            <button class="layer" type="button" data-component="power" aria-pressed="false">
-              <span class="layer-number">05</span><span><strong>Power + debug</strong><small>USB-C 5 V/3 A, regulators and FlashPro5.</small></span><span class="layer-arrow" aria-hidden="true">↗</span>
-            </button>
-            <button class="layer" type="button" data-component="storage" aria-pressed="false">
-              <span class="layer-number">06</span><span><strong>microSD storage</strong><small>Removable media for board software and payloads.</small></span><span class="layer-arrow" aria-hidden="true">↗</span>
-            </button>
-            <button class="layer" type="button" data-component="expansion" aria-pressed="false">
-              <span class="layer-number">07</span><span><strong>Expansion</strong><small>Raspberry Pi header, mikroBUS and display connectors.</small></span><span class="layer-arrow" aria-hidden="true">↗</span>
-            </button>
+            <figcaption class="board-caption">Exploded component illustration, not to scale. SRAM is <strong>inside the SoC</strong>; the separate memory package is DDR4.</figcaption>
+          </figure>
+          <div class="hardware-controls">
+            <div class="layer-list" role="group" aria-label="Hardware components">
+              <button class="layer active" type="button" data-component="soc" aria-pressed="true">
+                <span class="layer-number">01</span><span><strong>PolarFire SoC FPGA</strong><small>MPFS095T · RISC-V control + detection fabric.</small></span><span class="layer-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="layer" type="button" data-component="ddr4" aria-pressed="false">
+                <span class="layer-number">02</span><span><strong>DDR4 · 1 GB</strong><small>Micron MT40A512M16TB · application memory.</small></span><span class="layer-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="layer" type="button" data-component="ethernet" aria-pressed="false">
+                <span class="layer-number">03</span><span><strong>Gigabit Ethernet</strong><small>VSC8221 PHY + RJ45 magnetics.</small></span><span class="layer-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="layer" type="button" data-component="clocks" aria-pressed="false">
+                <span class="layer-number">04</span><span><strong>Clock generators</strong><small>50 MHz fabric and 125 MHz MSS references.</small></span><span class="layer-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="layer" type="button" data-component="power" aria-pressed="false">
+                <span class="layer-number">05</span><span><strong>Power + debug</strong><small>USB-C 5 V/3 A, regulators and FlashPro5.</small></span><span class="layer-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="layer" type="button" data-component="storage" aria-pressed="false">
+                <span class="layer-number">06</span><span><strong>microSD storage</strong><small>Removable media for board software and payloads.</small></span><span class="layer-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="layer" type="button" data-component="expansion" aria-pressed="false">
+                <span class="layer-number">07</span><span><strong>Expansion</strong><small>Raspberry Pi header, mikroBUS and display connectors.</small></span><span class="layer-arrow" aria-hidden="true">↗</span>
+              </button>
+            </div>
             <div class="layer-detail" id="layer-detail" aria-live="polite">
               <p class="detail-kicker">01 · POLARFIRE SoC</p>
               <h3 id="layer-title">The FPGA is the filter.</h3>
-              <p id="layer-copy">The MPFS095T combines a RISC-V microprocessor subsystem with flash-configured FPGA fabric. In the appliance concept, the fabric performs detection and redaction while the MSS provides the control plane.</p>
+              <p id="layer-copy">The MPFS095T combines FPGA logic, on-die SRAM and RISC-V control cores. The SRAM is inside this package—not a separate external chip.</p>
             </div>
           </div>
         </div>
@@ -198,24 +209,28 @@
           <h2 id="deploy-title">Your data keeps<br>its postcode.</h2>
           <p>Three explicit data flows. Amber is plaintext under your control; green is approved or redacted output. The appliance does not need an external detection API.</p>
         </div>
-        <div class="deployment-visual">
-          <img src="assets/deployment-diagrams.svg" alt="Data flow diagrams for edge egress, server loopback and isolated deployment">
-        </div>
+        <div class="flow-legend"><span><i class="legend-raw"></i> Plaintext inside your boundary</span><span><i class="legend-safe"></i> Redacted / policy-approved result</span></div>
         <div class="deploy-grid">
           <article class="deploy-card">
-            <span class="deploy-number">A · EGRESS</span>
-            <div class="flow-chip"><span>APP</span><i>→</i><b>FILTER</b><i>→</i><span>EXTERNAL</span></div>
-            <h3>Edge egress</h3><p>Redact before approved output leaves your site. Sensitive source text does not become part of an external prompt or payload.</p>
-          </article>
-          <article class="deploy-card featured">
-            <span class="deploy-number">B · LOOPBACK</span>
-            <div class="flow-chip"><span>APP</span><i>⇄</i><b>APPLIANCE</b><i>→</i><span>DOWNSTREAM</span></div>
-            <h3>Server loopback</h3><p>Your application sends plaintext to a local appliance and receives redacted output. Only the approved result continues to a model, API or database.</p>
+            <span class="deploy-number">A / BEFORE EGRESS</span>
+            <h3>Edge egress</h3>
+            <p>Inspect at a gateway you control. Forward the approved result—not the unfiltered source—to an external service.</p>
+            <img class="deployment-diagram" src="assets/deployment-edge.svg" alt="Application sends plaintext to the filter; approved output continues to the external service.">
+            <p class="deploy-footnote">Conceptual integration · inspect where plaintext already exists lawfully.</p>
           </article>
           <article class="deploy-card">
-            <span class="deploy-number">C · ISOLATED</span>
-            <div class="flow-chip"><span>OT / VLAN</span><i>→</i><b>FILTER</b><i>→</i><span>POLICY</span></div>
-            <h3>Isolated environments</h3><p>Serve controlled, air-gapped and operational networks where installing another general-purpose software agent is not an option.</p>
+            <span class="deploy-number">B / BESIDE YOUR SERVER</span>
+            <h3>Server loopback</h3>
+            <p>Send text to the local appliance. It returns redacted text to your application; your server controls the onward request.</p>
+            <img class="deployment-diagram" src="assets/deployment-loopback.svg" alt="Server sends plaintext to a local appliance and receives redacted text back. The server—not the appliance—then calls the downstream service.">
+            <p class="deploy-footnote">One local request/response path · no transparent two-port bridge implied.</p>
+          </article>
+          <article class="deploy-card">
+            <span class="deploy-number">C / WITHIN YOUR NETWORK</span>
+            <h3>Isolated processing</h3>
+            <p>Keep inspection and the approved destination inside your controlled network. No external detection API is required.</p>
+            <img class="deployment-diagram" src="assets/deployment-isolated.svg" alt="An isolated source sends plaintext to a local filter and approved output reaches a local destination, all within the same network boundary.">
+            <p class="deploy-footnote">Transport security and fail-closed routing remain deployment responsibilities.</p>
           </article>
         </div>
       </div>
@@ -226,10 +241,6 @@
         <div class="section-heading split-heading">
           <div><p class="eyebrow">04 / ENERGY ENVELOPE</p><h2 id="energy-title">Small enough<br>for the edge.</h2></div>
           <p>A privacy boundary should not require a server farm. We separate measured software baselines, unmeasured appliance targets and modelled energy scenarios.</p>
-        </div>
-        <div class="power-truth">
-          <strong>Does it run on 2.5 W?</strong>
-          <span>Not yet proven. The ~2.5 W figure is a whitepaper <em>design estimate</em> pending a wall-meter reading. It is not a measured consumption figure for the Discovery Kit or a productized appliance.</span>
         </div>
         <div class="energy-grid">
           <div class="energy-table-wrap">
@@ -290,6 +301,7 @@
     </div>
     <div class="container footer-bottom"><span>© 2026 4rce.com Digital Technologies GmbH</span><span>Illustrative product concept · Specifications evolve with verification</span></div>
   </footer>
-  <script src="site.js"></script>
+  <script src="demo-engine.js?v=20261208-3"></script>
+  <script src="site.js?v=20261208-3"></script>
 </body>
 </html>
