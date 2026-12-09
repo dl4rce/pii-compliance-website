@@ -28,3 +28,6 @@ __pycache__/
 *.pyc
 node_modules/
 test-results/
+
+# Allowlisted Pages build output
+dist/

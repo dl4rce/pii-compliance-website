@@ -5,12 +5,19 @@ const path = require('node:path');
 const { chromium } = require('playwright-core');
 
 const root = path.resolve(__dirname, '..');
+const siteRoot = process.env.SITE_ROOT ? path.resolve(process.env.SITE_ROOT) : root;
+const basePath = '/pii-compliance-website/';
 const screenshotDir = process.env.SCREENSHOT_DIR;
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.ico': 'image/x-icon' };
 const server = http.createServer((request, response) => {
   const url = new URL(request.url, 'http://localhost');
-  const file = path.resolve(root, '.' + (url.pathname === '/' ? '/index.html' : decodeURIComponent(url.pathname)));
-  if (!file.startsWith(root + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
+  if (!url.pathname.startsWith(basePath)) {
+    response.writeHead(404).end();
+    return;
+  }
+  const relative = decodeURIComponent(url.pathname.slice(basePath.length)) || 'index.html';
+  const file = path.resolve(siteRoot, relative);
+  if (!file.startsWith(siteRoot + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
     response.writeHead(404).end();
     return;
   }
@@ -20,7 +27,7 @@ const server = http.createServer((request, response) => {
 
 (async () => {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
-  const url = `http://127.0.0.1:${server.address().port}/`;
+  const url = `http://127.0.0.1:${server.address().port}${basePath}`;
   const options = { headless: true, args: ['--enable-unsafe-swiftshader'] };
   if (process.env.BROWSER_EXECUTABLE) options.executablePath = process.env.BROWSER_EXECUTABLE;
   else options.channel = 'chrome';

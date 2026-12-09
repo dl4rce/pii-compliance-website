@@ -23,8 +23,9 @@ jobs:
       - run: npm run build:board
       - run: git diff --exit-code -- assets/board-viewer.js
       - run: npm test
+      - run: npm run build:pages
       - run: npx playwright-core install --with-deps chromium
       - name: Browser regressions
         run: |
           export BROWSER_EXECUTABLE="$(node -e "process.stdout.write(require('playwright-core').chromium.executablePath())")"
-          npm run test:browser
+          SITE_ROOT=dist npm run test:browser

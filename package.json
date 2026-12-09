@@ -6,8 +6,9 @@
   "scripts": {
     "generate:documents": "node scripts/generate-documents.cjs",
     "build:board": "esbuild src/board-viewer.js --bundle --minify --format=iife --target=es2020 --outfile=assets/board-viewer.js --legal-comments=eof",
-    "test": "node --test tests/demo_engine.test.cjs tests/board_layout.test.cjs tests/document_examples.test.cjs && python3 tests/site_test.py",
-    "test:browser": "node tests/browser_test.cjs"
+    "test": "node --test tests/demo_engine.test.cjs tests/board_layout.test.cjs tests/document_examples.test.cjs tests/pages_build.test.cjs && python3 tests/site_test.py",
+    "test:browser": "node tests/browser_test.cjs",
+    "build:pages": "node scripts/build-pages.cjs"
   },
   "dependencies": {
     "three": "0.187.0"
