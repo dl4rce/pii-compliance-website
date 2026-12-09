@@ -57,6 +57,7 @@ const server = http.createServer((request, response) => {
     await page.locator('#reset').click();
     assert.ok((await page.locator('#output').innerText()).includes('[PER]'));
 
+    await page.locator('#page-speed').fill('1');
     await page.locator('#page-output mark').first().waitFor();
     const sourcePage = await page.locator('#page-input').innerText();
     const maskedPage = await page.locator('#page-output').innerText();
@@ -84,7 +85,14 @@ const server = http.createServer((request, response) => {
     // The test freezes clock progression, not the application implementation.
     await page.clock.install({ time: new Date('2026-12-09T00:00:00Z') });
     await page.clock.pauseAt(new Date('2026-12-09T00:00:01Z'));
+    await page.locator('#page-recorded-rate').click();
+    assert.equal(await page.locator('#document-pages').isVisible(), false, 'High-speed preview still shows readable pages');
+    assert.equal(await page.locator('#throughput-stream').isVisible(), true);
     await page.locator('#speed-test').click();
+    assert.equal(await page.locator('#document-visual').getAttribute('data-speed-mode'), 'stream');
+    const flowing = await page.locator('.stream-lane i').first().evaluate(element => getComputedStyle(element).animationPlayState);
+    assert.equal(flowing, 'running');
+    const initialFlowDuration = await page.locator('.stream-lane i').first().evaluate(element => parseFloat(getComputedStyle(element).animationDuration));
     await page.clock.runFor(1200);
     const countValue = async () => Number((await page.locator('#speed-processed').innerText()).replaceAll(',', ''));
     assert.equal(await page.locator('#speed-docs').innerText(), '302.58');
@@ -92,6 +100,8 @@ const server = http.createServer((request, response) => {
     await page.locator('#page-speed').fill('0');
     assert.equal(await page.locator('#speed-test').getAttribute('data-running'), 'false');
     assert.equal(await page.locator('#page-speed-value').innerText(), 'Paused');
+    assert.equal(await page.locator('#document-pages').isVisible(), true);
+    assert.equal(await page.locator('#throughput-stream').isVisible(), false);
     const beforePause = await page.locator('#page-reference').innerText();
     const pausedCount = await countValue();
     await page.clock.runFor(1800);
@@ -100,6 +110,8 @@ const server = http.createServer((request, response) => {
     await page.locator('#page-speed').fill('1');
     assert.equal(await page.locator('#speed-selected').innerText(), '1');
     await page.locator('#speed-test').click();
+    assert.equal(await page.locator('#document-visual').getAttribute('data-speed-mode'), 'readable');
+    assert.equal(await page.locator('.a4-paper').first().evaluate(element => getComputedStyle(element).filter), 'none');
     await page.clock.runFor(1100);
     assert.equal(await countValue(), pausedCount + 1);
     assert.equal(await page.locator('#speed-docs').innerText(), '302.58', 'Slider altered recorded reference');
@@ -108,16 +120,24 @@ const server = http.createServer((request, response) => {
     assert.equal(await page.locator('#page-speed').inputValue(), '1000');
     assert.equal(await page.locator('#speed-selected').innerText(), '3,000');
     assert.ok((await page.locator('#page-sampling').innerText()).includes('Above this workload'));
+    assert.equal(await page.locator('#document-pages').isVisible(), false);
+    assert.equal(await page.locator('#stream-rate').innerText(), '3,000');
+    const fastFlowDuration = await page.locator('.stream-lane i').first().evaluate(element => parseFloat(getComputedStyle(element).animationDuration));
+    assert.ok(fastFlowDuration < initialFlowDuration, 'Stream did not accelerate with the slider');
     const highStart = await countValue();
     await page.clock.runFor(1000);
     await page.locator('#speed-stop').click();
     assert.ok(Math.abs((await countValue()) - highStart - 3000) <= 1, `High-speed count mismatch: start ${highStart}, end ${await countValue()}`);
+    assert.equal(await page.locator('#document-pages').isVisible(), true, 'Pause did not restore inspection pages');
     await page.locator('#page-recorded-rate').click();
     assert.equal(await page.locator('#speed-selected').innerText(), '302.58');
     assert.equal(await page.locator('#speed-docs').innerText(), '302.58');
     await page.selectOption('#speed-profile', 'mixed');
     assert.equal(await page.locator('#speed-selected').innerText(), '10.38');
     await page.locator('#speed-test').click();
+    assert.equal(await page.locator('#document-visual').getAttribute('data-speed-mode'), 'rushing');
+    const rushFilter = await page.locator('.a4-paper').first().evaluate(element => getComputedStyle(element).filter);
+    assert.ok(rushFilter.includes('blur(') && rushFilter !== 'blur(0px)', 'Medium speed did not blur rushing pages');
     await page.clock.runFor(5100);
     assert.equal(await countValue(), 51);
     assert.equal(await page.locator('#speed-docs').innerText(), '10.38');
@@ -189,6 +209,15 @@ const server = http.createServer((request, response) => {
         assert.ok(Math.max(...measurements.cards.map(c => c.height)) - Math.min(...measurements.cards.map(c => c.height)) < 1);
         assert.ok(Math.max(...measurements.cards.map(c => c.y)) - Math.min(...measurements.cards.map(c => c.y)) < 1);
       }
+      await page.locator('#page-speed').fill('1000');
+      assert.equal(await page.locator('#document-pages').isVisible(), false);
+      assert.equal(await page.locator('#throughput-stream').isVisible(), true);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false, `Stream overflow at ${width}px`);
+      if (screenshotDir && [1440, 390].includes(width)) {
+        await page.locator('#throughput-stream').screenshot({ path: path.join(screenshotDir, `fast-stream-${width}.png`) });
+      }
+      await page.locator('#page-next').click();
+      assert.equal(await page.locator('#document-pages').isVisible(), true);
       if (screenshotDir && [1440, 390].includes(width)) {
         for (const [selector, name] of [['.document-stage', 'document-pages'], ['.board-layout', 'hardware'], ['.deploy-grid', 'deployments']]) {
           await page.locator(selector).evaluate(element => {
@@ -201,6 +230,13 @@ const server = http.createServer((request, response) => {
     }
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.locator('#speed-test').click();
+    assert.equal(await page.locator('#throughput-stream').isVisible(), true);
+    assert.equal(await page.locator('.stream-lane i').first().evaluate(element => getComputedStyle(element).animationName), 'none');
+    await page.locator('#speed-stop').click();
+    await page.selectOption('#speed-profile', 'mixed');
+    await page.locator('#speed-test').click();
+    const reducedPage = await page.locator('.a4-paper').first().evaluate(element => ({ filter: getComputedStyle(element).filter, animation: getComputedStyle(element).animationName }));
+    assert.deepEqual(reducedPage, { filter: 'none', animation: 'none' });
     await page.clock.runFor(5100);
     assert.equal(await page.locator('#speed-test').getAttribute('data-running'), 'false');
     for (const legal of ['imprint.html', 'privacy.html']) await page.goto(url + legal, { waitUntil: 'networkidle' });

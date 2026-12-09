@@ -12,7 +12,7 @@
   <meta property="og:image" content="assets/og-image.svg">
   <title>PII Compliance Appliance — The silicon is the filter</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="site.css?v=20261209-2">
+  <link rel="stylesheet" href="site.css?v=20261209-3">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -138,8 +138,8 @@
             <label for="page-speed">Simulated document rate <output id="page-speed-value" for="page-speed">302.58 documents / second</output></label>
             <input id="page-speed" type="range" min="0" max="1000" step="1" value="713" aria-valuetext="302.58 documents per second" aria-describedby="page-speed-note">
             <div class="page-speed-scale" aria-hidden="true"><span>1</span><span>10</span><span>100</span><span>1,000</span><span>3,000</span></div>
-            <p id="page-speed-note">Logarithmic control · 1–3,000 documents/s. The counter follows this selected rate. At high speed, page pairs are sampled so the browser stays readable.</p>
-            <div class="page-rate-actions"><button class="copy-button" id="page-recorded-rate" type="button">Use recorded rate</button><span id="page-sampling">Page pairs sampled at up to 10/s · all simulated documents count.</span></div>
+            <p id="page-speed-note">Logarithmic control · 1–3,000 documents/s. Turn it up: readable pages become a rushing document stream. Pause to inspect a page; the counter still follows the selected rate.</p>
+            <div class="page-rate-actions"><button class="copy-button" id="page-recorded-rate" type="button">Use recorded rate</button><span id="page-sampling">The stream is illustrative; all simulated documents count.</span></div>
             <label class="page-ner-toggle"><input id="page-ner" type="checkbox" checked> Show curated names &amp; places (Tier 2)</label>
           </div>
           <div class="speed-metrics">
@@ -147,7 +147,8 @@
             <div><strong id="speed-processed">0</strong><span id="speed-count-label">simulated documents · accumulated during playback</span></div>
             <div class="recorded-metric"><strong id="speed-docs">302.58</strong><span id="speed-reference-label">recorded Tier-1 3 KB documents / second</span></div>
           </div>
-          <div class="document-stage" aria-label="Original and redacted A4 document comparison">
+          <div class="document-visual" id="document-visual" data-speed-mode="readable">
+          <div class="document-stage" id="document-pages" aria-label="Original and redacted A4 document comparison">
             <article class="document-column">
               <div class="document-label"><h4><span class="pane-index">A</span> Original document</h4><span>INPUT</span></div>
               <div class="paper-frame"><div class="a4-paper" tabindex="0" aria-label="Original example page"><header class="paper-masthead"><strong>PII·FILTER / DEMO</strong><span>FICTIONAL DOCUMENT</span></header><div class="paper-body" id="page-input"></div><footer class="paper-footer"><span>Synthetic data · browser only</span><span>01 / 01</span></footer></div></div>
@@ -158,6 +159,18 @@
               <div class="paper-frame"><div class="a4-paper paper-safe" tabindex="0" aria-label="Redacted example page"><header class="paper-masthead"><strong>PII·FILTER / DEMO</strong><span>REDACTED COPY</span></header><div class="paper-body" id="page-output"></div><footer class="paper-footer"><span>Curated redaction · not live inference</span><span>01 / 01</span></footer></div></div>
             </article>
           </div>
+          <div class="throughput-stream" id="throughput-stream" hidden aria-label="High-speed document stream illustration">
+            <div class="stream-labels"><span>ORIGINAL DOCUMENTS</span><span>REDACTED DOCUMENTS</span></div>
+            <div class="stream-scene" aria-hidden="true">
+              <div class="stream-lane stream-lane-in"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="stream-filter"><span>PII</span><strong>FILTER</strong></div>
+              <div class="stream-lane stream-lane-out"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="stream-caption"><span class="eyebrow">FASTER THAN YOU CAN READ</span><strong id="stream-rate">302.58</strong><span>simulated documents / second</span><p>Individual pages disappear into the flow.<br>Pause to inspect an original and its redacted copy.</p></div>
+            <p class="stream-disclaimer">Illustrative motion · not one animated sheet per document · not a live benchmark</p>
+          </div>
+          </div>
+          <p class="document-visual-note" id="document-visual-note">Slow playback: read both pages. Increase the rate to see the document flow.</p>
           <div class="page-summary"><span id="page-reference">Invoice / DEMO-1042</span><span id="page-entities">Loading fictional page…</span></div>
           <p class="page-legend"><span>Tier 1 · structured identifiers</span><span>Tier 2 · curated names / places</span> These A4-shaped examples are illustrative, not the recorded benchmark inputs.</p>
           <div class="replay-progress"><progress id="speed-progress" max="100" value="0" aria-label="DEMO replay progress"></progress><span id="speed-elapsed">0.0 / 5.0 s</span></div>
@@ -178,7 +191,7 @@
           <figure class="board-stage">
             <div class="board-stage-heading"><span>MPFS-DISCO-KIT</span><span>Hover · tap · keyboard</span></div>
             <div class="hardware-canvas">
-              <img src="assets/hardware-exploded.svg?v=20261209-2" alt="Exploded illustration of the PolarFire SoC Discovery Kit hardware">
+              <img src="assets/hardware-exploded.svg?v=20261209-3" alt="Exploded illustration of the PolarFire SoC Discovery Kit hardware">
               <button class="hotspot" style="left:50%;top:42%" data-component="soc" type="button" aria-label="1: PolarFire SoC FPGA">1</button>
               <button class="hotspot" style="left:77.7%;top:41%" data-component="ddr4" type="button" aria-label="2: DDR4 memory">2</button>
               <button class="hotspot" style="left:22.3%;top:41%" data-component="ethernet" type="button" aria-label="3: Gigabit Ethernet PHY">3</button>
@@ -322,7 +335,7 @@
     </div>
     <div class="container footer-bottom"><span>© 2026 4rce.com Digital Technologies GmbH</span><span>Illustrative product concept · Specifications evolve with verification</span></div>
   </footer>
-  <script src="demo-engine.js?v=20261209-2"></script>
-  <script src="site.js?v=20261209-2"></script>
+  <script src="demo-engine.js?v=20261209-3"></script>
+  <script src="site.js?v=20261209-3"></script>
 </body>
 </html>

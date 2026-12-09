@@ -212,6 +212,28 @@
   let renderedPage = -1;
   const replayDuration = 5000;
 
+  function updateDocumentVisual(inspect = false) {
+    const running = replayTimer !== null;
+    const mode = inspect || pageRate <= 3 ? "readable" : pageRate < 30 ? "rushing" : "stream";
+    const visual = $("document-visual");
+    const pages = $("document-pages");
+    const stream = $("throughput-stream");
+    if (mode === "stream" && pages.contains(document.activeElement)) $("page-speed").focus();
+    pages.hidden = mode === "stream";
+    stream.hidden = mode !== "stream";
+    visual.dataset.speedMode = mode;
+    visual.classList.toggle("is-flowing", running && !inspect);
+    const intensity = Math.min(1, Math.log10(Math.max(1, pageRate)) / Math.log10(3000));
+    visual.style.setProperty("--flow-duration", `${(1.6 - intensity * 1.25).toFixed(2)}s`);
+    visual.style.setProperty("--page-blur", `${Math.min(5, Math.max(0, Math.log2(Math.max(1, pageRate) / 3) * 1.4)).toFixed(1)}px`);
+    $("stream-rate").textContent = $("speed-selected").textContent;
+    $("document-visual-note").textContent = mode === "stream"
+      ? `${running ? "High-speed flow" : "High-speed preview · press Play"}: individual pages are no longer readable. Pause or use Next page to inspect. Motion is illustrative, not one sheet per document.`
+      : mode === "rushing"
+        ? "Pages are rushing past · reduce the rate or pause to read."
+        : "Inspection view · read both pages. Increase the rate and play to see the document flow.";
+  }
+
   function selectComponent(name) {
     const component = components[name];
     if (!component) return;
@@ -262,6 +284,7 @@
     $("speed-test").textContent = replayElapsed > 0 && replayElapsed < replayDuration ? "Resume replay ▶" : "Replay again ▶";
     $("speed-stop").disabled = true;
     $("speed-panel").classList.remove("is-running");
+    updateDocumentVisual(true);
     if (message) $("speed-status").textContent = message;
   }
 
@@ -275,7 +298,8 @@
     const reference = speedProfiles[$("speed-profile").value].docs;
     $("page-sampling").textContent = rate > reference
       ? "Above this workload’s recorded result · illustrative simulation, not demonstrated capacity."
-      : "Page pairs sampled at up to 10/s · all simulated documents count.";
+      : "The stream is illustrative; all simulated documents count. Pause to inspect.";
+    updateDocumentVisual();
   }
 
   function resetReplay() {
@@ -315,17 +339,21 @@
       sampledCount = count;
       sampleElapsed = 0;
       pagePosition += 1;
-      renderDocument();
+      if ($("document-visual").dataset.speedMode !== "stream") renderDocument();
     }
     $("speed-processed").textContent = formatNumber(count, 0);
     $("speed-progress").value = replayElapsed / replayDuration * 100;
     $("speed-elapsed").textContent = `${(replayElapsed / 1000).toFixed(1)} / 5.0 s`;
-    if (replayElapsed === replayDuration) stopReplay("Replay complete · count follows the selected simulation rate. The reference result above remains recorded, not live.");
+    if (replayElapsed === replayDuration) {
+      stopReplay("Replay complete · count follows the selected simulation rate. The reference result above remains recorded, not live.");
+      renderDocument();
+    }
   }
 
   function pauseReplay(message) {
     if (replayTimer !== null) updateReplay();
     stopReplay(message);
+    renderDocument();
   }
 
   function changePageRate() {
@@ -353,8 +381,9 @@
     $("speed-test").textContent = "Playing…";
     $("speed-stop").disabled = false;
     $("speed-panel").classList.add("is-running");
-    $("speed-status").textContent = "Playing · simulated count follows the selected rate; the browser samples page pairs at high throughput.";
+    $("speed-status").textContent = "Playing · turn up the rate to turn readable pages into a rushing document stream. Counts follow the selected rate.";
     replayTimer = setInterval(updateReplay, 60);
+    updateDocumentVisual();
   }
 
   async function init() {
@@ -378,6 +407,7 @@
       setPageRate(speedProfiles[$("speed-profile").value].docs);
     });
     $("page-next").addEventListener("click", () => {
+      pauseReplay("Inspection paused · original and redacted sample shown. Resume to return to the selected speed.");
       pagePosition = Math.floor(pagePosition) + 1;
       renderDocument();
     });
