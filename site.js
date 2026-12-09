@@ -285,7 +285,6 @@
     replayCount = 0;
     sampledCount = 0;
     sampleElapsed = 0;
-    pagePosition = 0;
     stopReplay();
     $("speed-docs").textContent = formatNumber(recordedReference.docs, 2);
     $("speed-reference-label").textContent = "recorded reference · documents / second";
@@ -401,7 +400,7 @@
       redactLocally();
     }
     try {
-      const response = await fetch("assets/document-examples.json");
+      const response = await fetch("assets/document-examples.json?v=20261209-5");
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       pageDocuments = await response.json();
       renderDocument(true);

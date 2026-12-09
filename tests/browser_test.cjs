@@ -64,7 +64,7 @@ const server = http.createServer((request, response) => {
     const maskedPage = await page.locator('#page-output').innerText();
     assert.ok(sourcePage.includes('Anna Weber'));
     assert.ok(maskedPage.includes('[PER]') && maskedPage.includes('[IBAN]'));
-    for (const sensitive of ['Anna Weber', 'anna.weber@example.com', '4111 1111 1111 1111']) {
+    for (const sensitive of ['Anna Weber', 'anna.weber.1001@example.com', '4111 1111 1111 1111']) {
       assert.ok(!maskedPage.includes(sensitive), `Curated page leaked ${sensitive}`);
     }
     assert.equal(await page.locator('#speed-profile').count(), 0, 'Technical workload menu remains');
@@ -76,14 +76,26 @@ const server = http.createServer((request, response) => {
     await page.locator('#page-next').click();
     assert.ok((await page.locator('#page-reference').innerText()).includes('Care summary'));
     assert.equal(await page.locator('#speed-processed').innerText(), '0');
+    assert.ok((await page.locator('#page-entities').innerText()).includes('/ 100'));
     const documentExamples = JSON.parse(fs.readFileSync(path.join(root, 'assets/document-examples.json'), 'utf8'));
+    const seenReferences = new Set();
+    const firstReference = await page.locator('#page-reference').innerText();
     for (let i = 0; i < documentExamples.length; i++) {
       const reference = await page.locator('#page-reference').innerText();
+      assert.ok(!seenReferences.has(reference), 'Document repeated before completing the corpus');
+      seenReferences.add(reference);
       const current = documentExamples.find(doc => doc.reference === reference);
       const output = await page.locator('#page-output').innerText();
       for (const span of current.spans) assert.ok(!output.includes(span.text), `Page ${current.id} leaked a curated span`);
+      if (screenshotDir && current.id === 'rechnung-1') {
+        fs.mkdirSync(screenshotDir, { recursive: true });
+        await page.locator('.document-stage').screenshot({ path: path.join(screenshotDir, 'german-page-example.png') });
+      }
       await page.locator('#page-next').click();
     }
+    assert.equal(seenReferences.size, 100);
+    assert.equal(await page.locator('#page-reference').innerText(), firstReference, 'Corpus wraparound lost its place');
+    assert.equal(await page.locator('#speed-processed').innerText(), '0', 'Manual inspection altered replay count');
 
     // The test freezes clock progression, not the application implementation.
     await page.clock.install({ time: new Date('2026-12-09T00:00:00Z') });
@@ -151,7 +163,9 @@ const server = http.createServer((request, response) => {
     await page.clock.runFor(5100);
     assert.equal(await page.locator('#speed-test').getAttribute('data-running'), 'false');
     assert.ok((await page.locator('#speed-status').innerText()).includes('Replay complete'));
+    const completedReference = await page.locator('#page-reference').innerText();
     await page.locator('#page-speed').fill('1');
+    assert.equal(await page.locator('#page-reference').innerText(), completedReference, 'Replay reset jumped back to the first sample');
     assert.equal(await countValue(), 0, 'Completed-run count survived a new speed setting');
     await page.locator('#speed-test').click();
     await page.clock.runFor(5100);

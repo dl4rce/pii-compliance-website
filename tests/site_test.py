@@ -67,7 +67,7 @@ def test_demo_spans_are_exact():
 
 def test_document_page_spans_and_pairs():
     examples = json.loads((ROOT / "assets/document-examples.json").read_text())
-    assert len(examples) >= 3
+    assert len(examples) == 100
     for example in examples:
         previous_end = 0
         assert len(example["text"]) > 1000
