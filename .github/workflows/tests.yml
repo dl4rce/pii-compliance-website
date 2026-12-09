@@ -20,6 +20,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: npm ci --ignore-scripts
+      - run: npm run build:board
+      - run: git diff --exit-code -- assets/board-viewer.js
       - run: npm test
       - run: npx playwright-core install --with-deps chromium
       - name: Browser regressions

@@ -2,12 +2,17 @@
   "name": "pii-compliance-website",
   "version": "0.1.2",
   "private": true,
-  "description": "Static product website; dependencies are for development tests only.",
+  "description": "Static product website with a self-hosted interactive board model.",
   "scripts": {
-    "test": "node --test tests/demo_engine.test.cjs && python3 tests/site_test.py",
+    "build:board": "esbuild src/board-viewer.js --bundle --minify --format=iife --target=es2020 --outfile=assets/board-viewer.js --legal-comments=eof",
+    "test": "node --test tests/demo_engine.test.cjs tests/board_layout.test.cjs && python3 tests/site_test.py",
     "test:browser": "node tests/browser_test.cjs"
   },
+  "dependencies": {
+    "three": "0.187.0"
+  },
   "devDependencies": {
+    "esbuild": "0.28.2",
     "playwright-core": "1.58.2"
   }
 }

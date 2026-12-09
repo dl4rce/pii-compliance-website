@@ -173,38 +173,13 @@
     }
   };
 
-  const speedProfiles = {
-    pages: {
-      docs: 302.58,
-      tokens: 96824.4,
-      reference: "recorded Tier-1 3 KB documents / second",
-      caption: "Recorded 7 December 2026 · Tier-1 structured detection, 3 KB per document, four concurrent requests · 302.58 documents/s. Full mixed-tier processing of 3 KB documents was 10.38 documents/s. These are workload-specific results, not a universal A4-page speed."
-    },
-    mixed: {
-      docs: 10.38,
-      tokens: 3943.3,
-      reference: "recorded mixed-tier 3 KB documents / second",
-      caption: "Recorded 7 December 2026 · mixed Tier-1 + Tier-2 detection, 3 KB per document, four concurrent requests · 10.38 documents/s. Full-text neural processing is not equivalent to structured-only detection."
-    },
-    t1: {
-      docs: 2251.467,
-      tokens: null,
-      reference: "recorded short Tier-1 texts / second",
-      caption: "Recorded 7 December 2026 · short Tier-1 inputs · 16 documents per gateway request · 2,251.467 documents/s. Gateway fan-out is not native FPGA batch inference. Document sizes and workloads matter."
-    },
-    t2: {
-      docs: 333.457,
-      tokens: 3334.57,
-      reference: "recorded 10-token Tier-2 texts / second",
-      caption: "Recorded 7 December 2026 · 10-token Tier-2 inputs · 16 documents per gateway request · 333.457 documents/s and 3,334.57 tokens/s. Gateway fan-out is not native FPGA batch inference."
-    }
-  };
+  const recordedReference = { docs: 302.58 };
 
   let replayTimer = null;
   let replayElapsed = 0;
   let replayLastTick = 0;
   let pagePosition = 0;
-  let pageRate = 302.58;
+  let pageRate = recordedReference.docs;
   let replayCount = 0;
   let sampledCount = 0;
   let sampleElapsed = 0;
@@ -234,17 +209,20 @@
         : "Inspection view · read both pages. Increase the rate and play to see the document flow.";
   }
 
-  function selectComponent(name) {
+  document.addEventListener("board-component", event => selectComponent(event.detail, false));
+
+  function selectComponent(name, notifyViewer = true) {
     const component = components[name];
     if (!component) return;
     document.querySelectorAll("[data-component]").forEach(item => {
       const active = item.dataset.component === name;
       item.classList.toggle("active", active);
-      if (item.classList.contains("layer")) item.setAttribute("aria-pressed", String(active));
+      if (item.classList.contains("layer") || item.classList.contains("board-marker")) item.setAttribute("aria-pressed", String(active));
     });
     document.querySelector(".detail-kicker").textContent = component.kicker;
     $("layer-title").textContent = component.title;
     $("layer-copy").textContent = component.copy;
+    if (notifyViewer) document.dispatchEvent(new CustomEvent("board-select", { detail: name }));
   }
 
   function formatNumber(value, digits) {
@@ -260,7 +238,7 @@
     if (!force && index === renderedPage) return;
     renderedPage = index;
     const doc = pageDocuments[index];
-    const spans = engine.resolveOverlaps(doc.spans.filter(span => $("page-ner").checked || span.tier === 1));
+    const spans = engine.resolveOverlaps(doc.spans);
     let input = "";
     let output = "";
     let cursor = 0;
@@ -295,9 +273,9 @@
     $("page-speed-value").textContent = rate === 0 ? "Paused" : `${display} documents / second`;
     $("page-speed").setAttribute("aria-valuetext", rate === 0 ? "Paused" : `${display} documents per second`);
     $("speed-selected").textContent = display;
-    const reference = speedProfiles[$("speed-profile").value].docs;
+    const reference = recordedReference.docs;
     $("page-sampling").textContent = rate > reference
-      ? "Above this workload’s recorded result · illustrative simulation, not demonstrated capacity."
+      ? "Above the recorded reference · illustrative simulation, not demonstrated capacity."
       : "The stream is illustrative; all simulated documents count. Pause to inspect.";
     updateDocumentVisual();
   }
@@ -309,20 +287,16 @@
     sampleElapsed = 0;
     pagePosition = 0;
     stopReplay();
-    const profile = speedProfiles[$("speed-profile").value];
-    const isPageSized = ["pages", "mixed"].includes($("speed-profile").value);
-    $("speed-docs").textContent = formatNumber(profile.docs, isPageSized ? 2 : 3);
-    $("speed-reference-label").textContent = profile.reference;
-    $("speed-rate-label").textContent = isPageSized ? "simulated page-sized documents / second" : "simulated short texts / second · not A4 pages";
-    $("speed-count-label").textContent = isPageSized ? "simulated documents · accumulated during playback" : "simulated short texts · not A4 pages";
-    $("speed-tokens").textContent = profile.tokens ? formatNumber(profile.tokens, 2) : "—";
+    $("speed-docs").textContent = formatNumber(recordedReference.docs, 2);
+    $("speed-reference-label").textContent = "recorded reference · documents / second";
+    $("speed-rate-label").textContent = "simulated documents / second";
+    $("speed-count-label").textContent = "simulated documents · accumulated during playback";
     $("speed-processed").textContent = "0";
     $("speed-progress").value = 0;
     $("speed-elapsed").textContent = "0.0 / 5.0 s";
-    $("speed-caption").textContent = profile.caption + " Example page redactions are curated. The selected rate drives this simulation only; the recorded reference stays fixed. Not a live benchmark.";
-    $("speed-test").textContent = "Play recorded replay ▶";
-    $("speed-status").textContent = "Ready · playback starts at the selected workload’s recorded rate. Slow down to inspect, or increase the simulation rate.";
-    setPageRate(profile.docs);
+    $("speed-test").textContent = "Play demo ▶";
+    $("speed-status").textContent = "Ready · play the demo, or slow it down to inspect a page.";
+    setPageRate(recordedReference.docs);
     renderDocument(true);
   }
 
@@ -404,15 +378,13 @@
     $("page-recorded-rate").addEventListener("click", () => {
       if (replayTimer !== null) updateReplay();
       if (replayElapsed >= replayDuration) resetReplay();
-      setPageRate(speedProfiles[$("speed-profile").value].docs);
+      setPageRate(recordedReference.docs);
     });
     $("page-next").addEventListener("click", () => {
       pauseReplay("Inspection paused · original and redacted sample shown. Resume to return to the selected speed.");
       pagePosition = Math.floor(pagePosition) + 1;
       renderDocument();
     });
-    $("page-ner").addEventListener("change", () => renderDocument(true));
-    $("speed-profile").addEventListener("change", resetReplay);
     document.addEventListener("visibilitychange", () => { if (!document.hidden && replayTimer !== null) updateReplay(); });
     window.addEventListener("pagehide", () => pauseReplay());
     resetReplay();

@@ -21,7 +21,7 @@ const server = http.createServer((request, response) => {
 (async () => {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const url = `http://127.0.0.1:${server.address().port}/`;
-  const options = { headless: true };
+  const options = { headless: true, args: ['--enable-unsafe-swiftshader'] };
   if (process.env.BROWSER_EXECUTABLE) options.executablePath = process.env.BROWSER_EXECUTABLE;
   else options.channel = 'chrome';
   const browser = await chromium.launch(options);
@@ -34,6 +34,7 @@ const server = http.createServer((request, response) => {
     page.on('request', request => { if (new URL(request.url()).hostname !== '127.0.0.1') external.push(request.url()); });
     await page.goto(url, { waitUntil: 'networkidle' });
     await page.locator('#output mark').first().waitFor();
+    await page.locator('.hardware-canvas.is-3d canvas').waitFor();
 
     const font = await page.locator('body').evaluate(element => getComputedStyle(element).fontFamily);
     assert.ok(!/^Times/.test(font), `Body font reset to ${font}`);
@@ -66,10 +67,12 @@ const server = http.createServer((request, response) => {
     for (const sensitive of ['Anna Weber', 'anna.weber@example.com', '4111 1111 1111 1111']) {
       assert.ok(!maskedPage.includes(sensitive), `Curated page leaked ${sensitive}`);
     }
-    await page.locator('#page-ner').uncheck();
-    assert.ok((await page.locator('#page-output').innerText()).includes('Anna Weber'));
-    assert.ok((await page.locator('#page-output').innerText()).includes('[IBAN]'));
-    await page.locator('#page-ner').check();
+    assert.equal(await page.locator('#speed-profile').count(), 0, 'Technical workload menu remains');
+    assert.equal(await page.locator('#speed-panel select').count(), 0);
+    assert.equal(await page.locator('.benchmark-details').getAttribute('open'), null);
+    await page.locator('.benchmark-details summary').click();
+    assert.ok((await page.locator('.benchmark-details').innerText()).includes('structured-identifier detection'));
+    await page.locator('.benchmark-details summary').click();
     await page.locator('#page-next').click();
     assert.ok((await page.locator('#page-reference').innerText()).includes('Care summary'));
     assert.equal(await page.locator('#speed-processed').innerText(), '0');
@@ -119,7 +122,7 @@ const server = http.createServer((request, response) => {
     await page.keyboard.press('End');
     assert.equal(await page.locator('#page-speed').inputValue(), '1000');
     assert.equal(await page.locator('#speed-selected').innerText(), '3,000');
-    assert.ok((await page.locator('#page-sampling').innerText()).includes('Above this workload'));
+    assert.ok((await page.locator('#page-sampling').innerText()).includes('Above the recorded reference'));
     assert.equal(await page.locator('#document-pages').isVisible(), false);
     assert.equal(await page.locator('#stream-rate').innerText(), '3,000');
     const fastFlowDuration = await page.locator('.stream-lane i').first().evaluate(element => parseFloat(getComputedStyle(element).animationDuration));
@@ -132,58 +135,69 @@ const server = http.createServer((request, response) => {
     await page.locator('#page-recorded-rate').click();
     assert.equal(await page.locator('#speed-selected').innerText(), '302.58');
     assert.equal(await page.locator('#speed-docs').innerText(), '302.58');
-    await page.selectOption('#speed-profile', 'mixed');
-    assert.equal(await page.locator('#speed-selected').innerText(), '10.38');
+    await page.locator('#page-speed').fill('294');
+    const mediumRate = Number((await page.locator('#speed-selected').innerText()).replaceAll(',', ''));
+    const mediumStart = await countValue();
     await page.locator('#speed-test').click();
     assert.equal(await page.locator('#document-visual').getAttribute('data-speed-mode'), 'rushing');
     const rushFilter = await page.locator('.a4-paper').first().evaluate(element => getComputedStyle(element).filter);
     assert.ok(rushFilter.includes('blur(') && rushFilter !== 'blur(0px)', 'Medium speed did not blur rushing pages');
+    await page.clock.runFor(1000);
+    await page.locator('#speed-stop').click();
+    assert.ok(Math.abs((await countValue()) - mediumStart - mediumRate) < 2);
+    assert.equal(await page.locator('#speed-docs').innerText(), '302.58');
+    await page.locator('#page-recorded-rate').click();
+    await page.locator('#speed-test').click();
     await page.clock.runFor(5100);
-    assert.equal(await countValue(), 51);
-    assert.equal(await page.locator('#speed-docs').innerText(), '10.38');
+    assert.equal(await page.locator('#speed-test').getAttribute('data-running'), 'false');
+    assert.ok((await page.locator('#speed-status').innerText()).includes('Replay complete'));
     await page.locator('#page-speed').fill('1');
     assert.equal(await countValue(), 0, 'Completed-run count survived a new speed setting');
     await page.locator('#speed-test').click();
     await page.clock.runFor(5100);
     assert.equal(await countValue(), 5, 'One document/s did not produce five documents over five seconds');
-    await page.selectOption('#speed-profile', 't1');
-    await page.locator('#speed-test').click();
-    await page.clock.runFor(1200);
-    assert.equal(await page.locator('#speed-docs').innerText(), '2,251.467');
-    assert.ok((await page.locator('#speed-count-label').innerText()).includes('not A4'));
     if (screenshotDir) {
       fs.mkdirSync(screenshotDir, { recursive: true });
-      await page.locator('#speed-panel').screenshot({ path: path.join(screenshotDir, 'demo-running.png') });
+      await page.locator('.speed-controls').screenshot({ path: path.join(screenshotDir, 'simplified-demo-controls.png') });
     }
-    await page.selectOption('#speed-profile', 't2');
-    assert.equal(await page.locator('#speed-test').getAttribute('data-running'), 'false');
-    assert.equal(await page.locator('#speed-processed').innerText(), '0');
-    await page.clock.runFor(1500);
-    assert.equal(await page.locator('#speed-processed').innerText(), '0', 'Old run overwrote the new workload');
-    assert.equal(await page.locator('#speed-docs').innerText(), '333.457');
-    await page.locator('#speed-test').click();
-    await page.clock.runFor(1000);
-    await page.locator('#speed-stop').click();
-    const stopped = await page.locator('#speed-processed').innerText();
-    await page.clock.runFor(2000);
-    assert.equal(await page.locator('#speed-processed').innerText(), stopped);
-    await page.locator('#speed-test').click();
-    await page.clock.runFor(5100);
-    assert.equal(await page.locator('#speed-tokens').innerText(), '3,334.57');
-    assert.equal(await page.locator('#speed-test').getAttribute('data-running'), 'false');
-    assert.ok((await page.locator('#speed-status').innerText()).includes('Replay complete'));
 
-    await page.locator('.hotspot[data-component="ddr4"]').hover();
+    await page.locator('.layer[data-component="ddr4"]').click();
     assert.ok((await page.locator('#layer-title').innerText()).includes('External memory'));
+    assert.equal(await page.locator('.board-marker[data-component="ddr4"]').getAttribute('aria-pressed'), 'true');
+    await page.locator('[data-board-view="top"]').click();
+    await page.clock.runFor(100);
+    assert.equal(await page.locator('[data-board-view="top"]').getAttribute('aria-pressed'), 'true');
+    if (screenshotDir) await page.locator('.board-stage').screenshot({ path: path.join(screenshotDir, 'board-top.png') });
+    const topMarker = await page.locator('.board-marker[data-component="ddr4"]').evaluate(element => ({ left: element.style.left, top: element.style.top }));
+    await page.locator('[data-board-view="perspective"]').click();
+    await page.clock.runFor(100);
+    const assembledMarker = await page.locator('.board-marker[data-component="ddr4"]').evaluate(element => ({ left: element.style.left, top: element.style.top }));
+    assert.notDeepEqual(assembledMarker, topMarker, '3D/top controls did not change projection');
+    await page.locator('#board-explode').fill('100');
+    await page.clock.runFor(1200);
+    assert.equal(await page.locator('#board-explode-value').innerText(), '100% separated');
+    const explodedMarker = await page.locator('.board-marker[data-component="ddr4"]').evaluate(element => ({ left: element.style.left, top: element.style.top }));
+    assert.notDeepEqual(explodedMarker, assembledMarker, 'Explode control did not move components');
+    if (screenshotDir) await page.locator('.board-stage').screenshot({ path: path.join(screenshotDir, 'board-exploded.png') });
+    await page.locator('#board-explode').fill('0');
+    await page.clock.runFor(1200);
+    const keyboardMarker = await page.locator('.board-marker[data-component="ddr4"]').evaluate(element => ({ left: element.style.left, top: element.style.top }));
+    await page.locator('#board-viewer canvas').focus();
+    await page.keyboard.press('ArrowRight');
+    await page.clock.runFor(100);
+    assert.notDeepEqual(await page.locator('.board-marker[data-component="ddr4"]').evaluate(element => ({ left: element.style.left, top: element.style.top })), keyboardMarker, 'Keyboard rotation did not update projection');
+    await page.locator('[data-board-view="perspective"]').click();
+    await page.clock.runFor(100);
     await page.locator('.layer[data-component="power"]').focus();
     assert.ok((await page.locator('#layer-title').innerText()).includes('Development power'));
     assert.equal(await page.locator('.power-truth').count(), 0);
 
     for (const width of [1440, 1024, 768, 390, 320]) {
       await page.setViewportSize({ width, height: 1000 });
+      await page.clock.runFor(200);
       const measurements = await page.evaluate(() => {
         const canvas = document.querySelector('.hardware-canvas').getBoundingClientRect();
-        const hot = document.querySelector('.hotspot[data-component="ddr4"]').getBoundingClientRect();
+        const viewer = document.querySelector('#board-viewer').getBoundingClientRect();
         const cards = [...document.querySelectorAll('.deploy-card')].map(e => e.getBoundingClientRect().toJSON());
         const papers = [...document.querySelectorAll('.a4-paper')].map(e => {
           const box = e.getBoundingClientRect();
@@ -192,8 +206,8 @@ const server = http.createServer((request, response) => {
         return {
           papers,
           overflow: document.documentElement.scrollWidth > innerWidth + 1,
-          hotspotX: (hot.x + hot.width / 2 - canvas.x) / canvas.width,
-          hotspotY: (hot.y + hot.height / 2 - canvas.y) / canvas.height,
+          viewerWidth: viewer.width,
+          canvasWidth: canvas.width,
           cards
         };
       });
@@ -203,8 +217,7 @@ const server = http.createServer((request, response) => {
       assert.ok(Math.abs(original.height - redacted.height) < 1, `Unequal pages at ${width}px`);
       assert.ok(measurements.papers.every(p => p.scrollWidth <= p.clientWidth + 1), `Paper horizontal overflow at ${width}px`);
       if (width > 720) assert.ok(Math.abs(original.width / original.height - 210 / 297) < .005, `A4 aspect ratio lost at ${width}px`);
-      assert.ok(Math.abs(measurements.hotspotX - .777) < .005, `Hotspot X drift at ${width}px`);
-      assert.ok(Math.abs(measurements.hotspotY - .41) < .005, `Hotspot Y drift at ${width}px`);
+      assert.ok(Math.abs(measurements.viewerWidth - measurements.canvasWidth) < 1, `3D viewer drift at ${width}px`);
       if (width > 960) {
         assert.ok(Math.max(...measurements.cards.map(c => c.height)) - Math.min(...measurements.cards.map(c => c.height)) < 1);
         assert.ok(Math.max(...measurements.cards.map(c => c.y)) - Math.min(...measurements.cards.map(c => c.y)) < 1);
@@ -224,6 +237,7 @@ const server = http.createServer((request, response) => {
             document.documentElement.style.scrollBehavior = 'auto';
             window.scrollTo(0, Math.max(0, window.scrollY + element.getBoundingClientRect().top - 95));
           });
+          await page.clock.runFor(200);
           await page.locator(selector).screenshot({ path: path.join(screenshotDir, `${name}-${width}.png`) });
         }
       }
@@ -233,16 +247,36 @@ const server = http.createServer((request, response) => {
     assert.equal(await page.locator('#throughput-stream').isVisible(), true);
     assert.equal(await page.locator('.stream-lane i').first().evaluate(element => getComputedStyle(element).animationName), 'none');
     await page.locator('#speed-stop').click();
-    await page.selectOption('#speed-profile', 'mixed');
+    await page.locator('#page-speed').fill('294');
     await page.locator('#speed-test').click();
     const reducedPage = await page.locator('.a4-paper').first().evaluate(element => ({ filter: getComputedStyle(element).filter, animation: getComputedStyle(element).animationName }));
     assert.deepEqual(reducedPage, { filter: 'none', animation: 'none' });
+    await page.locator('#board-explode').fill('100');
+    await page.clock.runFor(100);
+    assert.equal(await page.locator('#board-explode-value').innerText(), '100% separated');
+    await page.locator('#board-explode').fill('0');
     await page.clock.runFor(5100);
     assert.equal(await page.locator('#speed-test').getAttribute('data-running'), 'false');
+    await page.locator('#board-viewer canvas').evaluate(canvas => canvas.dispatchEvent(new Event('webglcontextlost', { cancelable: true })));
+    assert.equal(await page.locator('.hardware-canvas > img').isVisible(), true);
+    assert.equal(await page.locator('#board-3d-controls').isVisible(), false);
+    const fallback = await browser.newPage();
+    await fallback.addInitScript(() => {
+      const original = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function(type, ...args) {
+        return type.startsWith('webgl') ? null : original.call(this, type, ...args);
+      };
+    });
+    await fallback.goto(url, { waitUntil: 'networkidle' });
+    assert.equal(await fallback.locator('#board-3d-controls').isVisible(), false);
+    assert.equal(await fallback.locator('.hardware-canvas > img').isVisible(), true);
+    await fallback.locator('.hotspot[data-component="ddr4"]').click();
+    assert.ok((await fallback.locator('#layer-title').innerText()).includes('External memory'));
+    await fallback.close();
     for (const legal of ['imprint.html', 'privacy.html']) await page.goto(url + legal, { waitUntil: 'networkidle' });
     assert.deepEqual(errors, [], 'Browser errors');
     assert.deepEqual(external, [], 'Third-party requests');
-    console.log('PASS browser: local editing/filters, all curated A4 pages redacted, logarithmic rate/count integration/pause/resume/reference, workload switching, hover/focus, five viewport sizes, aligned pages/hotspots/cards, reduced motion, zero external requests/errors');
+    console.log('PASS browser: local editing/redaction, single-reference log replay, A4/stream speed modes, real 3D top/rotation/explode/selection, responsive geometry, WebGL unavailable/context-loss fallbacks, reduced motion, zero external requests/errors');
   } finally {
     await browser.close();
   }
