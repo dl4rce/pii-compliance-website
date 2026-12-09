@@ -1,0 +1,215 @@
+[
+  {
+    "id": "invoice",
+    "title": "Payment operations",
+    "reference": "Invoice / DEMO-1042",
+    "text": "INVOICE / DEMO-1042\nProfessional services \u00b7 December 2026\n\nBILL TO\nAnna Weber\nNorthstar Example Ltd\nBerlin, Germany\nContact: anna.weber@example.com\nTelephone: +44 7700 900123\n\nSERVICE SUMMARY\nInfrastructure review                   EUR 1,250.00\nSupport retainer                         EUR   480.00\nDocumentation handover                   EUR   210.00\nTOTAL DUE                                EUR 1,940.00\n\nPAYMENT INSTRUCTIONS\nAccount holder: Anna Weber\nIBAN: DE89 3704 0044 0532 0130 00\nCard on file: 4111 1111 1111 1111\nPayment questions: billing@example.com\n\nWORK COMPLETED\nThe team reviewed the reporting workflow, documented the agreed changes and prepared a handover package for the customer. All deliverables were accepted during the scheduled review.\n\nNEXT STEPS\nPlease quote the invoice reference when arranging payment. The project coordinator will confirm receipt and share the next maintenance window through the approved customer channel.\n\nINTERNAL NOTE\nApproved by John Smith. Keep customer identifiers inside the authorised environment; share only the redacted summary with external services.\n\nThis is fictional demonstration data, not a real invoice. The amounts and identifiers are examples. No payment should be made.",
+    "spans": [
+      {
+        "label": "PER",
+        "tier": 2,
+        "start": 67,
+        "end": 77,
+        "text": "Anna Weber"
+      },
+      {
+        "label": "ORG",
+        "tier": 2,
+        "start": 78,
+        "end": 99,
+        "text": "Northstar Example Ltd"
+      },
+      {
+        "label": "LOC",
+        "tier": 2,
+        "start": 100,
+        "end": 106,
+        "text": "Berlin"
+      },
+      {
+        "label": "EMAIL",
+        "tier": 1,
+        "start": 125,
+        "end": 147,
+        "text": "anna.weber@example.com"
+      },
+      {
+        "label": "PHONE",
+        "tier": 1,
+        "start": 159,
+        "end": 174,
+        "text": "+44 7700 900123"
+      },
+      {
+        "label": "PER",
+        "tier": 2,
+        "start": 445,
+        "end": 455,
+        "text": "Anna Weber"
+      },
+      {
+        "label": "IBAN",
+        "tier": 1,
+        "start": 462,
+        "end": 489,
+        "text": "DE89 3704 0044 0532 0130 00"
+      },
+      {
+        "label": "CREDIT_CARD",
+        "tier": 1,
+        "start": 504,
+        "end": 523,
+        "text": "4111 1111 1111 1111"
+      },
+      {
+        "label": "EMAIL",
+        "tier": 1,
+        "start": 543,
+        "end": 562,
+        "text": "billing@example.com"
+      },
+      {
+        "label": "PER",
+        "tier": 2,
+        "start": 981,
+        "end": 991,
+        "text": "John Smith"
+      }
+    ]
+  },
+  {
+    "id": "clinical",
+    "title": "Clinical handoff",
+    "reference": "Care summary / DEMO-2086",
+    "text": "CLINICAL HANDOFF / DEMO-2086\nSynthetic care coordination example\n\nPATIENT DETAILS\nName: Maria Garcia\nRecord reference: MRN-482910\nSocial security number: 123-45-6789\nEmail: maria.garcia@example.org\nContact: +44 7700 900456\n\nHANDOFF SUMMARY\nThe care team has completed the scheduled review. Follow-up arrangements and the agreed support plan are recorded in the local patient system. The receiving team should confirm that the handoff has been acknowledged.\n\nRESPONSIBLE CONTACT\nCoordinator: Alex Morgan\nLocation: London\nMailbox: care-team@example.org\n\nFOLLOW-UP PLAN\n1. Confirm the appointment through the approved channel.\n2. Review the existing notes within the authorised system.\n3. Share only the minimum information required for the task.\n4. Keep identifiable source records inside the organisation.\n\nINFORMATION BOUNDARY\nAn external assistant may help format the operational summary. It does not need the patient name, record reference or contact details. The redacted version preserves useful instructions without carrying these direct identifiers into an external prompt.\n\nREVIEW NOTE\nThe coordinator will record completion after the next team check-in. Any changes to the plan should be communicated through the established internal process.\n\nFictional document for visual demonstration only. This is not medical advice, a clinical record or a claim of regulatory certification.",
+    "spans": [
+      {
+        "label": "PER",
+        "tier": 2,
+        "start": 88,
+        "end": 100,
+        "text": "Maria Garcia"
+      },
+      {
+        "label": "MRN",
+        "tier": 1,
+        "start": 119,
+        "end": 129,
+        "text": "MRN-482910"
+      },
+      {
+        "label": "SSN",
+        "tier": 1,
+        "start": 154,
+        "end": 165,
+        "text": "123-45-6789"
+      },
+      {
+        "label": "EMAIL",
+        "tier": 1,
+        "start": 173,
+        "end": 197,
+        "text": "maria.garcia@example.org"
+      },
+      {
+        "label": "PHONE",
+        "tier": 1,
+        "start": 207,
+        "end": 222,
+        "text": "+44 7700 900456"
+      },
+      {
+        "label": "PER",
+        "tier": 2,
+        "start": 491,
+        "end": 502,
+        "text": "Alex Morgan"
+      },
+      {
+        "label": "LOC",
+        "tier": 2,
+        "start": 513,
+        "end": 519,
+        "text": "London"
+      },
+      {
+        "label": "EMAIL",
+        "tier": 1,
+        "start": 529,
+        "end": 550,
+        "text": "care-team@example.org"
+      }
+    ]
+  },
+  {
+    "id": "support",
+    "title": "Customer support",
+    "reference": "Support case / DEMO-3091",
+    "text": "CUSTOMER SUPPORT / DEMO-3091\nDuplicate payment review\n\nCUSTOMER\nJohn Smith\nExample Works\nLocation: Berlin\nReply to: john.smith@example.net\nCallback: +44 7700 900789\n\nREQUEST\nPlease review a duplicate charge associated with the customer's subscription. The customer would like a written confirmation once the billing team has checked the transaction.\n\nACCOUNT CONTEXT\nCard used: 4111 1111 1111 1111\nRefund account: GB82 WEST 1234 5698 7654 32\nAssigned agent: Anna Weber\nInternal mailbox: support@example.net\n\nAPPROVED ACTIONS\nThe billing team will compare the transaction references in the local account system. If a duplicate is confirmed, the team will follow the established refund process and notify the customer through the approved channel.\n\nEXTERNAL SUMMARY\nAn assistant can help draft a clear response without receiving the original customer identifiers. Keep the issue, timeline and next steps; remove names, account details and direct contact information before the text leaves the site.\n\nHANDOVER\nA second agent may continue this case after the shift change. The full account details remain available only in the authorised support system, not in the external drafting request.\n\nAll names and transaction details on this page are synthetic. This document does not describe a real customer or payment.",
+    "spans": [
+      {
+        "label": "PER",
+        "tier": 2,
+        "start": 64,
+        "end": 74,
+        "text": "John Smith"
+      },
+      {
+        "label": "ORG",
+        "tier": 2,
+        "start": 75,
+        "end": 88,
+        "text": "Example Works"
+      },
+      {
+        "label": "LOC",
+        "tier": 2,
+        "start": 99,
+        "end": 105,
+        "text": "Berlin"
+      },
+      {
+        "label": "EMAIL",
+        "tier": 1,
+        "start": 116,
+        "end": 138,
+        "text": "john.smith@example.net"
+      },
+      {
+        "label": "PHONE",
+        "tier": 1,
+        "start": 149,
+        "end": 164,
+        "text": "+44 7700 900789"
+      },
+      {
+        "label": "CREDIT_CARD",
+        "tier": 1,
+        "start": 378,
+        "end": 397,
+        "text": "4111 1111 1111 1111"
+      },
+      {
+        "label": "IBAN",
+        "tier": 1,
+        "start": 414,
+        "end": 441,
+        "text": "GB82 WEST 1234 5698 7654 32"
+      },
+      {
+        "label": "PER",
+        "tier": 2,
+        "start": 458,
+        "end": 468,
+        "text": "Anna Weber"
+      },
+      {
+        "label": "EMAIL",
+        "tier": 1,
+        "start": 487,
+        "end": 506,
+        "text": "support@example.net"
+      }
+    ]
+  }
+]

@@ -57,12 +57,80 @@ const server = http.createServer((request, response) => {
     await page.locator('#reset').click();
     assert.ok((await page.locator('#output').innerText()).includes('[PER]'));
 
+    await page.locator('#page-output mark').first().waitFor();
+    const sourcePage = await page.locator('#page-input').innerText();
+    const maskedPage = await page.locator('#page-output').innerText();
+    assert.ok(sourcePage.includes('Anna Weber'));
+    assert.ok(maskedPage.includes('[PER]') && maskedPage.includes('[IBAN]'));
+    for (const sensitive of ['Anna Weber', 'anna.weber@example.com', '4111 1111 1111 1111']) {
+      assert.ok(!maskedPage.includes(sensitive), `Curated page leaked ${sensitive}`);
+    }
+    await page.locator('#page-ner').uncheck();
+    assert.ok((await page.locator('#page-output').innerText()).includes('Anna Weber'));
+    assert.ok((await page.locator('#page-output').innerText()).includes('[IBAN]'));
+    await page.locator('#page-ner').check();
+    await page.locator('#page-next').click();
+    assert.ok((await page.locator('#page-reference').innerText()).includes('Care summary'));
+    assert.equal(await page.locator('#speed-processed').innerText(), '0');
+    const documentExamples = JSON.parse(fs.readFileSync(path.join(root, 'assets/document-examples.json'), 'utf8'));
+    for (let i = 0; i < documentExamples.length; i++) {
+      const reference = await page.locator('#page-reference').innerText();
+      const current = documentExamples.find(doc => doc.reference === reference);
+      const output = await page.locator('#page-output').innerText();
+      for (const span of current.spans) assert.ok(!output.includes(span.text), `Page ${current.id} leaked a curated span`);
+      await page.locator('#page-next').click();
+    }
+
     // The test freezes clock progression, not the application implementation.
-    await page.clock.install();
+    await page.clock.install({ time: new Date('2026-12-09T00:00:00Z') });
+    await page.clock.pauseAt(new Date('2026-12-09T00:00:01Z'));
     await page.locator('#speed-test').click();
     await page.clock.runFor(1200);
-    assert.ok(Number((await page.locator('#speed-processed').innerText()).replaceAll(',', '')) > 0);
+    const countValue = async () => Number((await page.locator('#speed-processed').innerText()).replaceAll(',', ''));
+    assert.equal(await page.locator('#speed-docs').innerText(), '302.58');
+    assert.equal(await countValue(), Math.floor(302.58 * 1.2));
+    await page.locator('#page-speed').fill('0');
+    assert.equal(await page.locator('#speed-test').getAttribute('data-running'), 'false');
+    assert.equal(await page.locator('#page-speed-value').innerText(), 'Paused');
+    const beforePause = await page.locator('#page-reference').innerText();
+    const pausedCount = await countValue();
+    await page.clock.runFor(1800);
+    assert.equal(await page.locator('#page-reference').innerText(), beforePause);
+    assert.equal(await countValue(), pausedCount);
+    await page.locator('#page-speed').fill('1');
+    assert.equal(await page.locator('#speed-selected').innerText(), '1');
+    await page.locator('#speed-test').click();
+    await page.clock.runFor(1100);
+    assert.equal(await countValue(), pausedCount + 1);
+    assert.equal(await page.locator('#speed-docs').innerText(), '302.58', 'Slider altered recorded reference');
+    await page.locator('#page-speed').focus();
+    await page.keyboard.press('End');
+    assert.equal(await page.locator('#page-speed').inputValue(), '1000');
+    assert.equal(await page.locator('#speed-selected').innerText(), '3,000');
+    assert.ok((await page.locator('#page-sampling').innerText()).includes('Above this workload'));
+    const highStart = await countValue();
+    await page.clock.runFor(1000);
+    await page.locator('#speed-stop').click();
+    assert.ok(Math.abs((await countValue()) - highStart - 3000) <= 1, `High-speed count mismatch: start ${highStart}, end ${await countValue()}`);
+    await page.locator('#page-recorded-rate').click();
+    assert.equal(await page.locator('#speed-selected').innerText(), '302.58');
+    assert.equal(await page.locator('#speed-docs').innerText(), '302.58');
+    await page.selectOption('#speed-profile', 'mixed');
+    assert.equal(await page.locator('#speed-selected').innerText(), '10.38');
+    await page.locator('#speed-test').click();
+    await page.clock.runFor(5100);
+    assert.equal(await countValue(), 51);
+    assert.equal(await page.locator('#speed-docs').innerText(), '10.38');
+    await page.locator('#page-speed').fill('1');
+    assert.equal(await countValue(), 0, 'Completed-run count survived a new speed setting');
+    await page.locator('#speed-test').click();
+    await page.clock.runFor(5100);
+    assert.equal(await countValue(), 5, 'One document/s did not produce five documents over five seconds');
+    await page.selectOption('#speed-profile', 't1');
+    await page.locator('#speed-test').click();
+    await page.clock.runFor(1200);
     assert.equal(await page.locator('#speed-docs').innerText(), '2,251.467');
+    assert.ok((await page.locator('#speed-count-label').innerText()).includes('not A4'));
     if (screenshotDir) {
       fs.mkdirSync(screenshotDir, { recursive: true });
       await page.locator('#speed-panel').screenshot({ path: path.join(screenshotDir, 'demo-running.png') });
@@ -97,7 +165,12 @@ const server = http.createServer((request, response) => {
         const canvas = document.querySelector('.hardware-canvas').getBoundingClientRect();
         const hot = document.querySelector('.hotspot[data-component="ddr4"]').getBoundingClientRect();
         const cards = [...document.querySelectorAll('.deploy-card')].map(e => e.getBoundingClientRect().toJSON());
+        const papers = [...document.querySelectorAll('.a4-paper')].map(e => {
+          const box = e.getBoundingClientRect();
+          return { x: box.x, y: box.y, width: box.width, height: box.height, scrollWidth: e.scrollWidth, clientWidth: e.clientWidth };
+        });
         return {
+          papers,
           overflow: document.documentElement.scrollWidth > innerWidth + 1,
           hotspotX: (hot.x + hot.width / 2 - canvas.x) / canvas.width,
           hotspotY: (hot.y + hot.height / 2 - canvas.y) / canvas.height,
@@ -105,6 +178,11 @@ const server = http.createServer((request, response) => {
         };
       });
       assert.equal(measurements.overflow, false, `Overflow at ${width}px`);
+      const [original, redacted] = measurements.papers;
+      assert.ok(original.x < redacted.x && Math.abs(original.y - redacted.y) < 1, `Pages not side by side at ${width}px`);
+      assert.ok(Math.abs(original.height - redacted.height) < 1, `Unequal pages at ${width}px`);
+      assert.ok(measurements.papers.every(p => p.scrollWidth <= p.clientWidth + 1), `Paper horizontal overflow at ${width}px`);
+      if (width > 720) assert.ok(Math.abs(original.width / original.height - 210 / 297) < .005, `A4 aspect ratio lost at ${width}px`);
       assert.ok(Math.abs(measurements.hotspotX - .777) < .005, `Hotspot X drift at ${width}px`);
       assert.ok(Math.abs(measurements.hotspotY - .41) < .005, `Hotspot Y drift at ${width}px`);
       if (width > 960) {
@@ -112,7 +190,7 @@ const server = http.createServer((request, response) => {
         assert.ok(Math.max(...measurements.cards.map(c => c.y)) - Math.min(...measurements.cards.map(c => c.y)) < 1);
       }
       if (screenshotDir && [1440, 390].includes(width)) {
-        for (const [selector, name] of [['.board-layout', 'hardware'], ['.deploy-grid', 'deployments']]) {
+        for (const [selector, name] of [['.document-stage', 'document-pages'], ['.board-layout', 'hardware'], ['.deploy-grid', 'deployments']]) {
           await page.locator(selector).evaluate(element => {
             document.documentElement.style.scrollBehavior = 'auto';
             window.scrollTo(0, Math.max(0, window.scrollY + element.getBoundingClientRect().top - 95));
@@ -128,7 +206,7 @@ const server = http.createServer((request, response) => {
     for (const legal of ['imprint.html', 'privacy.html']) await page.goto(url + legal, { waitUntil: 'networkidle' });
     assert.deepEqual(errors, [], 'Browser errors');
     assert.deepEqual(external, [], 'Third-party requests');
-    console.log('PASS browser: fresh editing, label filters, safe output, replay start/stop/switch/repeat, hover/focus, 5 viewport sizes, aligned hotspots/cards, reduced motion, zero external requests/errors');
+    console.log('PASS browser: local editing/filters, all curated A4 pages redacted, logarithmic rate/count integration/pause/resume/reference, workload switching, hover/focus, five viewport sizes, aligned pages/hotspots/cards, reduced motion, zero external requests/errors');
   } finally {
     await browser.close();
   }

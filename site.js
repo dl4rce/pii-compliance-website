@@ -174,22 +174,42 @@
   };
 
   const speedProfiles = {
+    pages: {
+      docs: 302.58,
+      tokens: 96824.4,
+      reference: "recorded Tier-1 3 KB documents / second",
+      caption: "Recorded 7 December 2026 · Tier-1 structured detection, 3 KB per document, four concurrent requests · 302.58 documents/s. Full mixed-tier processing of 3 KB documents was 10.38 documents/s. These are workload-specific results, not a universal A4-page speed."
+    },
+    mixed: {
+      docs: 10.38,
+      tokens: 3943.3,
+      reference: "recorded mixed-tier 3 KB documents / second",
+      caption: "Recorded 7 December 2026 · mixed Tier-1 + Tier-2 detection, 3 KB per document, four concurrent requests · 10.38 documents/s. Full-text neural processing is not equivalent to structured-only detection."
+    },
     t1: {
       docs: 2251.467,
       tokens: null,
-      samples: [["Reference: 123-45-6789", "Reference: [SSN]"], ["Email: alex@example.com", "Email: [EMAIL]"], ["Call: +49 170 1234567", "Call: [PHONE]"]],
+      reference: "recorded short Tier-1 texts / second",
       caption: "Recorded 7 December 2026 · short Tier-1 inputs · 16 documents per gateway request · 2,251.467 documents/s. Gateway fan-out is not native FPGA batch inference. Document sizes and workloads matter."
     },
     t2: {
       docs: 333.457,
       tokens: 3334.57,
-      samples: [["Maria Garcia visited Berlin.", "[PER] visited [LOC]."], ["John Smith joined Acme.", "[PER] joined [ORG]."]],
+      reference: "recorded 10-token Tier-2 texts / second",
       caption: "Recorded 7 December 2026 · 10-token Tier-2 inputs · 16 documents per gateway request · 333.457 documents/s and 3,334.57 tokens/s. Gateway fan-out is not native FPGA batch inference."
     }
   };
 
   let replayTimer = null;
-  let replayStart = 0;
+  let replayElapsed = 0;
+  let replayLastTick = 0;
+  let pagePosition = 0;
+  let pageRate = 302.58;
+  let replayCount = 0;
+  let sampledCount = 0;
+  let sampleElapsed = 0;
+  let pageDocuments = [];
+  let renderedPage = -1;
   const replayDuration = 5000;
 
   function selectComponent(name) {
@@ -212,55 +232,129 @@
     });
   }
 
+  function renderDocument(force = false) {
+    if (!pageDocuments.length) return;
+    const index = Math.floor(pagePosition) % pageDocuments.length;
+    if (!force && index === renderedPage) return;
+    renderedPage = index;
+    const doc = pageDocuments[index];
+    const spans = engine.resolveOverlaps(doc.spans.filter(span => $("page-ner").checked || span.tier === 1));
+    let input = "";
+    let output = "";
+    let cursor = 0;
+    for (const span of spans) {
+      const before = escapeHtml(doc.text.slice(cursor, span.start));
+      input += before + `<mark data-tier="${span.tier}" title="${escapeHtml(span.label)}">${escapeHtml(doc.text.slice(span.start, span.end))}</mark>`;
+      output += before + `<mark data-tier="${span.tier}" title="${escapeHtml(span.label)}">[${escapeHtml(span.label)}]</mark>`;
+      cursor = span.end;
+    }
+    $("page-input").innerHTML = input + escapeHtml(doc.text.slice(cursor));
+    $("page-output").innerHTML = output + escapeHtml(doc.text.slice(cursor));
+    $("page-reference").textContent = doc.reference;
+    $("page-entities").textContent = `${spans.length} entities masked · sample ${index + 1} / ${pageDocuments.length}`;
+  }
+
   function stopReplay(message) {
     if (replayTimer !== null) clearInterval(replayTimer);
     replayTimer = null;
     $("speed-test").dataset.running = "false";
     $("speed-test").disabled = false;
-    $("speed-test").textContent = "Run DEMO again ▶";
+    $("speed-test").textContent = replayElapsed > 0 && replayElapsed < replayDuration ? "Resume replay ▶" : "Replay again ▶";
     $("speed-stop").disabled = true;
     $("speed-panel").classList.remove("is-running");
     if (message) $("speed-status").textContent = message;
   }
 
+  function setPageRate(rate) {
+    pageRate = rate;
+    $("page-speed").value = rate === 0 ? 0 : 1 + Math.log(rate) / Math.log(3000) * 999;
+    const display = formatNumber(rate, rate % 1 ? (rate >= 1000 ? 3 : 2) : 0);
+    $("page-speed-value").textContent = rate === 0 ? "Paused" : `${display} documents / second`;
+    $("page-speed").setAttribute("aria-valuetext", rate === 0 ? "Paused" : `${display} documents per second`);
+    $("speed-selected").textContent = display;
+    const reference = speedProfiles[$("speed-profile").value].docs;
+    $("page-sampling").textContent = rate > reference
+      ? "Above this workload’s recorded result · illustrative simulation, not demonstrated capacity."
+      : "Page pairs sampled at up to 10/s · all simulated documents count.";
+  }
+
   function resetReplay() {
+    replayElapsed = 0;
+    replayCount = 0;
+    sampledCount = 0;
+    sampleElapsed = 0;
+    pagePosition = 0;
     stopReplay();
     const profile = speedProfiles[$("speed-profile").value];
-    $("speed-docs").textContent = formatNumber(profile.docs, 3);
+    const isPageSized = ["pages", "mixed"].includes($("speed-profile").value);
+    $("speed-docs").textContent = formatNumber(profile.docs, isPageSized ? 2 : 3);
+    $("speed-reference-label").textContent = profile.reference;
+    $("speed-rate-label").textContent = isPageSized ? "simulated page-sized documents / second" : "simulated short texts / second · not A4 pages";
+    $("speed-count-label").textContent = isPageSized ? "simulated documents · accumulated during playback" : "simulated short texts · not A4 pages";
     $("speed-tokens").textContent = profile.tokens ? formatNumber(profile.tokens, 2) : "—";
     $("speed-processed").textContent = "0";
     $("speed-progress").value = 0;
     $("speed-elapsed").textContent = "0.0 / 5.0 s";
-    $("stream-input").textContent = profile.samples[0][0];
-    $("stream-output").textContent = profile.samples[0][1];
-    $("speed-caption").textContent = profile.caption + " This is a visual replay, not a live benchmark.";
-    $("speed-test").textContent = "Run DEMO test ▶";
-    $("speed-status").textContent = "Ready · select a workload, then run the DEMO test.";
+    $("speed-caption").textContent = profile.caption + " Example page redactions are curated. The selected rate drives this simulation only; the recorded reference stays fixed. Not a live benchmark.";
+    $("speed-test").textContent = "Play recorded replay ▶";
+    $("speed-status").textContent = "Ready · playback starts at the selected workload’s recorded rate. Slow down to inspect, or increase the simulation rate.";
+    setPageRate(profile.docs);
+    renderDocument(true);
   }
 
   function updateReplay() {
-    const profile = speedProfiles[$("speed-profile").value];
-    const elapsed = Math.min(replayDuration, performance.now() - replayStart);
-    const sample = profile.samples[Math.floor(elapsed / 600) % profile.samples.length];
-    $("speed-processed").textContent = formatNumber(Math.floor(profile.docs * elapsed / 1000), 0);
-    $("speed-progress").value = elapsed / replayDuration * 100;
-    $("speed-elapsed").textContent = `${(elapsed / 1000).toFixed(1)} / 5.0 s`;
-    $("stream-input").textContent = sample[0];
-    $("stream-output").textContent = sample[1];
-    if (elapsed === replayDuration) stopReplay("Replay complete · the rates above are recorded results, not a live benchmark.");
+    const now = performance.now();
+    const delta = Math.min(Math.max(0, now - replayLastTick), replayDuration - replayElapsed);
+    replayLastTick = now;
+    replayElapsed += delta;
+    replayCount += delta / 1000 * pageRate;
+    sampleElapsed += delta;
+    const count = Math.floor(replayCount + 1e-8);
+    const minSampleInterval = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 500 : 100;
+    if (count > sampledCount && sampleElapsed >= minSampleInterval) {
+      sampledCount = count;
+      sampleElapsed = 0;
+      pagePosition += 1;
+      renderDocument();
+    }
+    $("speed-processed").textContent = formatNumber(count, 0);
+    $("speed-progress").value = replayElapsed / replayDuration * 100;
+    $("speed-elapsed").textContent = `${(replayElapsed / 1000).toFixed(1)} / 5.0 s`;
+    if (replayElapsed === replayDuration) stopReplay("Replay complete · count follows the selected simulation rate. The reference result above remains recorded, not live.");
+  }
+
+  function pauseReplay(message) {
+    if (replayTimer !== null) updateReplay();
+    stopReplay(message);
+  }
+
+  function changePageRate() {
+    if (replayTimer !== null) updateReplay();
+    const position = Number($("page-speed").value);
+    if (replayElapsed >= replayDuration) resetReplay();
+    setPageRate(position === 0 ? 0 : Number(Math.pow(3000, (position - 1) / 999).toPrecision(3)));
+    if (pageRate === 0) pauseReplay("Paused at 0 · choose a rate, then resume. Next page lets you inspect another sample without adding to the count.");
+    else if (replayTimer === null) $("speed-status").textContent = "Simulation rate set · play or resume. The recorded reference remains unchanged.";
   }
 
   function runSpeedTest() {
-    resetReplay();
-    replayStart = performance.now();
+    if (pageRate === 0) {
+      $("speed-status").textContent = "Choose a visual playback speed above 0 to play. Next page works while paused.";
+      return;
+    }
+    if (replayElapsed >= replayDuration) {
+      const selectedRate = pageRate;
+      resetReplay();
+      setPageRate(selectedRate);
+    }
+    replayLastTick = performance.now();
     $("speed-test").dataset.running = "true";
     $("speed-test").disabled = true;
-    $("speed-test").textContent = "Running DEMO…";
+    $("speed-test").textContent = "Playing…";
     $("speed-stop").disabled = false;
     $("speed-panel").classList.add("is-running");
-    $("speed-status").textContent = "Running · showing a recorded rate over five simulated seconds.";
+    $("speed-status").textContent = "Playing · simulated count follows the selected rate; the browser samples page pairs at high throughput.";
     replayTimer = setInterval(updateReplay, 60);
-    updateReplay();
   }
 
   async function init() {
@@ -276,10 +370,21 @@
       element.addEventListener("focus", activate);
     });
     $("speed-test").addEventListener("click", runSpeedTest);
-    $("speed-stop").addEventListener("click", () => stopReplay("Replay stopped · run again or choose another workload."));
+    $("speed-stop").addEventListener("click", () => pauseReplay("Paused · read both pages, step forward, or resume the replay."));
+    $("page-speed").addEventListener("input", changePageRate);
+    $("page-recorded-rate").addEventListener("click", () => {
+      if (replayTimer !== null) updateReplay();
+      if (replayElapsed >= replayDuration) resetReplay();
+      setPageRate(speedProfiles[$("speed-profile").value].docs);
+    });
+    $("page-next").addEventListener("click", () => {
+      pagePosition = Math.floor(pagePosition) + 1;
+      renderDocument();
+    });
+    $("page-ner").addEventListener("change", () => renderDocument(true));
     $("speed-profile").addEventListener("change", resetReplay);
     document.addEventListener("visibilitychange", () => { if (!document.hidden && replayTimer !== null) updateReplay(); });
-    window.addEventListener("pagehide", () => stopReplay());
+    window.addEventListener("pagehide", () => pauseReplay());
     resetReplay();
 
     try {
@@ -292,6 +397,17 @@
       $("input").value = "Contact maria@example.com or call +49 170 1234567.";
       state.custom = true;
       redactLocally();
+    }
+    try {
+      const response = await fetch("assets/document-examples.json");
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      pageDocuments = await response.json();
+      renderDocument(true);
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) $("speed-status").textContent += " Reduced motion: pages change without animation.";
+    } catch (_) {
+      $("page-input").textContent = "Document examples could not load. The local text preview above remains available.";
+      $("page-output").textContent = "Reload to retry the page demonstration.";
+      $("page-entities").textContent = "Page examples unavailable";
     }
   }
 

@@ -65,6 +65,22 @@ def test_demo_spans_are_exact():
             assert span["start"] >= 0 and span["end"] > span["start"]
 
 
+def test_document_page_spans_and_pairs():
+    examples = json.loads((ROOT / "assets/document-examples.json").read_text())
+    assert len(examples) >= 3
+    for example in examples:
+        previous_end = 0
+        assert len(example["text"]) > 1000
+        for span in example["spans"]:
+            assert example["text"][span["start"]:span["end"]] == span["text"]
+            assert span["start"] >= previous_end
+            previous_end = span["end"]
+    index = (ROOT / "index.html").read_text()
+    assert 'id="page-speed" type="range"' in index
+    assert 'id="page-input"' in index and 'id="page-output"' in index
+    assert "not the recorded benchmark inputs" in index
+
+
 def test_required_claim_and_privacy_language():
     index = (ROOT / "index.html").read_text()
     assert 'class="power-truth"' not in index
