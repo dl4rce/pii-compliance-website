@@ -13,7 +13,7 @@
   <link rel="alternate" hreflang="en" href="index.html">
   <title>PII·FILTER — Lokaler Datenschutz für KI</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="site.css?v=20261215-1">
+  <link rel="stylesheet" href="site.css?v=20261215-2">
 </head>
 <body>
   <a class="skip-link" href="#main">Zum Inhalt</a>
@@ -69,7 +69,7 @@
           <div class="filter-core">
             <div class="filter-orbit" aria-hidden="true"></div>
             <img src="assets/favicon.svg" alt="" width="76" height="76">
-            <span>LOKALER<br>DATENFILTER</span>
+            <span>IHR LOKALER<br>DATENSCHUTZFILTER</span>
           </div>
           <div class="signal signal-out"><span>BEREINIGT</span><i></i></div>
           <p class="visual-caption">THE SILICON <strong>IS</strong> THE FILTER</p>
@@ -128,8 +128,7 @@
         </div>
         <section class="speed-panel" id="speed-panel" aria-labelledby="speed-title">
           <div class="speed-heading">
-            <div><p class="eyebrow">DEMO / MESSWERT</p><h3 id="speed-title">Gleicher Inhalt.<br>Weniger persönliche Angaben.</h3><p>Links das Original, rechts die bereinigte Fassung. Reduzieren Sie das Tempo, um die Seiten zu vergleichen.</p></div>
-            <span class="demo-badge">Keine Live-Messung</span>
+            <div><p class="eyebrow">DEMO / DOKUMENTENFLUSS</p><h3 id="speed-title">Gleicher Inhalt.<br>Weniger persönliche Angaben.</h3><p>Links das Original, rechts die bereinigte Fassung. Reduzieren Sie das Tempo, um die Seiten zu vergleichen.</p></div>
           </div>
           <div class="speed-controls">
             <p class="speed-invitation">Tempo erhöhen.<br>Zum Lesen pausieren.</p>
@@ -140,17 +139,22 @@
             </div>
           </div>
           <div class="page-playback">
-            <label for="page-speed">Simuliertes Tempo <output id="page-speed-value" for="page-speed">302,58 Dokumente / Sekunde</output></label>
-            <input id="page-speed" type="range" min="0" max="1000" step="1" value="713" aria-valuetext="302,58 Dokumente pro Sekunde" aria-describedby="page-speed-note">
+            <label for="page-speed">Abspieltempo <output id="page-speed-value" for="page-speed">300 Dokumente / Sekunde</output></label>
+            <input id="page-speed" type="range" min="0" max="1000" step="1" value="713" aria-valuetext="300 Dokumente pro Sekunde" aria-describedby="page-speed-note speed-scope">
             <div class="page-speed-scale" aria-hidden="true"><span>1</span><span>10</span><span>100</span><span>1.000</span><span>3.000</span></div>
             <p id="page-speed-note">1–3.000 Dokumente pro Sekunde. Bei hohem Tempo wird aus einzelnen Seiten ein Datenstrom. Zum Lesen pausieren.</p>
-            <div class="page-rate-actions"><button class="copy-button" id="page-recorded-rate" type="button">Messwert übernehmen</button><span id="page-sampling">Symbolische Darstellung aller simulierten Dokumente.</span></div>
+            <div class="page-rate-actions"><button class="copy-button" id="page-recorded-rate" type="button">Board-Tempo wählen</button><span id="page-sampling" hidden></span></div>
           </div>
           <div class="speed-metrics">
-            <div><strong id="speed-selected">302,58</strong><span id="speed-rate-label">simulierte Dokumente / Sekunde</span></div>
-            <div><strong id="speed-processed">0</strong><span id="speed-count-label">Simulierte Dokumente insgesamt</span></div>
-            <div class="recorded-metric"><strong id="speed-docs">302,58</strong><span id="speed-reference-label">Messwert · Dokumente / Sekunde</span></div>
+            <div><strong id="speed-selected">300</strong><span id="speed-rate-label">Demo-Dokumente / Sekunde</span></div>
+            <div><strong id="speed-processed">0</strong><span id="speed-count-label">Dokumente in diesem Lauf</span></div>
+            <div class="recorded-metric"><strong id="speed-docs">≈300</strong><span id="speed-reference-label">auf der Platine gemessen · Dokumente/s mit strukturierten Angaben</span></div>
           </div>
+          <p class="speed-caption" id="speed-scope">Die Simulation zeigt fiktive Seiten. Der tatsächliche Durchsatz hängt von Textlänge und Erkennungsaufgabe ab.</p>
+          <details class="benchmark-details">
+            <summary>So haben wir gemessen</summary>
+            <p>Am 7. Dezember 2026 verarbeitete das PolarFire SoC Discovery Kit 302,58 Dokumente/s bei der Erkennung strukturierter Angaben: 3 KB pro Dokument, vier parallele Anfragen. Die Messung erfasst weder die Erkennung von Namen noch die Bereinigung der hier gezeigten Beispiele.</p>
+          </details>
           <div class="document-visual" id="document-visual" data-speed-mode="readable">
           <div class="document-stage" id="document-pages" aria-label="Vergleich von Original und bereinigter A4-Seite">
             <article class="document-column">
@@ -170,19 +174,14 @@
               <div class="stream-filter"><span>PII</span><strong>FILTER</strong></div>
               <div class="stream-lane stream-lane-out"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
             </div>
-            <div class="stream-caption"><span class="eyebrow">SCHNELLER ALS DAS AUGE</span><strong id="stream-rate">302,58</strong><span>simulierte Dokumente / Sekunde</span><p>Zum Vergleichen von Original und bereinigter Fassung die Demo pausieren.</p></div>
-            <p class="stream-disclaimer">Symbolische Darstellung · keine Live-Messung</p>
+            <div class="stream-caption"><span class="eyebrow">SCHNELLER ALS DAS AUGE</span><strong id="stream-rate">300</strong><span>Demo-Dokumente / Sekunde</span><p>Zum Vergleichen von Original und bereinigter Fassung die Demo pausieren.</p></div>
           </div>
           </div>
           <p class="document-visual-note" id="document-visual-note">Tempo erhöhen, um den Datenstrom zu sehen.</p>
           <div class="page-summary"><span id="page-reference">Invoice / DEMO-1001</span><span id="page-entities">100 Beispiele werden geladen …</span></div>
-          <p class="page-legend"><span>Kontakt- und Kontodaten</span><span>Namen und Orte</span> 100 fiktive Dokumente auf Deutsch und Englisch · lokal im Browser.</p>
+          <p class="page-legend"><span>Kontakt- und Kontodaten</span><span>Namen und Orte</span> 100 Beispiele · Deutsch und Englisch</p>
           <div class="replay-progress"><progress id="speed-progress" max="100" value="0" aria-label="Fortschritt der Demo"></progress><span id="speed-elapsed">0.0 / 5.0 s</span></div>
           <p class="speed-status" id="speed-status" role="status">Bereit · Demo starten oder zum Lesen das Tempo reduzieren.</p>
-          <details class="benchmark-details">
-            <summary>Zum Messwert</summary>
-            <p class="speed-caption">Messung vom 7. Dezember 2026: 302,58 Dokumente/s bei der Erkennung strukturierter Angaben (Stufe 1, 3 KB pro Dokument, vier parallele Anfragen). Das ist kein Messwert für Namen im Volltext oder beliebige A4-Seiten. Die fiktiven Beispiele sind vorbereitet. Der Regler verändert nur die Simulation.</p>
-          </details>
         </section>
       </div>
     </section>
@@ -193,6 +192,12 @@
           <div><p class="eyebrow">02 / ENTWICKLUNGSPLATINE</p><h2 id="inside-title">Ein Blick<br>auf die Platine.</h2></div>
           <p>Drehen Sie das PolarFire SoC Discovery Kit in 3D. Ziehen Sie die Bauteile auseinander und wählen Sie ein Bauteil aus, um seine Aufgabe zu verstehen.</p>
         </div>
+        <dl class="board-facts">
+          <div><dt>Entwicklungsplatine, gerundet</dt><dd>105 × 84 mm</dd></div>
+          <div><dt>Gemessen · nur strukturierte Angaben, je 3 KB</dt><dd>≈300 Dok./s</dd></div>
+          <div><dt>Ethernet-Schnittstelle</dt><dd>1 Gbit/s</dd></div>
+          <div><dt>Erkennung ohne Cloud-API</dt><dd>Auf der Platine</dd></div>
+        </dl>
         <div class="board-layout">
           <figure class="board-stage">
             <div class="board-stage-heading"><span>MPFS-DISCO-KIT</span><span>Drehen · auswählen · trennen</span></div>
@@ -208,7 +213,7 @@
             </div>
             <div class="hardware-canvas">
               <div id="board-viewer" class="board-viewer"></div>
-              <img src="assets/hardware-exploded.svg?v=20261215-1" alt="Explosionsansicht des PolarFire SoC Discovery Kit">
+              <img src="assets/hardware-exploded.svg?v=20261215-2" alt="Explosionsansicht des PolarFire SoC Discovery Kit">
               <button class="hotspot" style="left:50%;top:42%" data-component="soc" type="button" aria-label="1: PolarFire SoC FPGA">1</button>
               <button class="hotspot" style="left:77.7%;top:41%" data-component="ddr4" type="button" aria-label="2: DDR4-Speicher">2</button>
               <button class="hotspot" style="left:22.3%;top:41%" data-component="ethernet" type="button" aria-label="3: Gigabit Ethernet PHY">3</button>
@@ -333,8 +338,8 @@
     </div>
     <div class="container footer-bottom"><span>© 2026 4rce.com Digital Technologies GmbH</span><span>Prototyp · Technische Angaben können sich ändern</span></div>
   </footer>
-  <script src="demo-engine.js?v=20261215-1"></script>
-  <script src="site.js?v=20261215-1"></script>
-  <script src="assets/board-viewer.js?v=20261215-1" defer></script>
+  <script src="demo-engine.js?v=20261215-2"></script>
+  <script src="site.js?v=20261215-2"></script>
+  <script src="assets/board-viewer.js?v=20261215-2" defer></script>
 </body>
 </html>

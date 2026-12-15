@@ -48,7 +48,13 @@ const server = http.createServer((request, response) => {
       await page.locator('#output mark').first().waitFor();
       await page.locator('.hardware-canvas.is-3d canvas').waitFor();
       assert.equal(await page.locator('html').getAttribute('lang'), lang);
-      assert.equal(await page.locator('#speed-docs').innerText(), lang === 'de' ? '302,58' : '302.58');
+      assert.equal(await page.locator('#speed-docs').innerText(), '≈300');
+      assert.equal(await page.locator('#page-sampling').isVisible(), false);
+      assert.equal(await page.locator('#speed-scope').isVisible(), true);
+      assert.doesNotMatch(await page.locator('#speed-panel').innerText(), /302[.,]58/);
+      await page.locator('.benchmark-details summary').click();
+      assert.match(await page.locator('.benchmark-details').innerText(), /302[.,]58/);
+      await page.locator('.benchmark-details summary').click();
       for (const scenario of ['support', 'healthcare', 'legal']) {
         const id = scenario + (lang === 'de' ? '-de' : '');
         await page.locator(`[data-example="${id}"]`).click();
@@ -151,8 +157,8 @@ const server = http.createServer((request, response) => {
     const initialFlowDuration = await page.locator('.stream-lane i').first().evaluate(element => parseFloat(getComputedStyle(element).animationDuration));
     await page.clock.runFor(1200);
     const countValue = async () => Number((await page.locator('#speed-processed').innerText()).replaceAll(',', ''));
-    assert.equal(await page.locator('#speed-docs').innerText(), '302.58');
-    assert.equal(await countValue(), Math.floor(302.58 * 1.2));
+    assert.equal(await page.locator('#speed-docs').innerText(), '≈300');
+    assert.equal(await countValue(), 360);
     await page.locator('#page-speed').fill('0');
     assert.equal(await page.locator('#speed-test').getAttribute('data-running'), 'false');
     assert.equal(await page.locator('#page-speed-value').innerText(), 'Paused');
@@ -170,12 +176,12 @@ const server = http.createServer((request, response) => {
     assert.equal(await page.locator('.a4-paper').first().evaluate(element => getComputedStyle(element).filter), 'none');
     await page.clock.runFor(1100);
     assert.equal(await countValue(), pausedCount + 1);
-    assert.equal(await page.locator('#speed-docs').innerText(), '302.58', 'Slider altered recorded reference');
+    assert.equal(await page.locator('#speed-docs').innerText(), '≈300', 'Slider altered recorded reference');
     await page.locator('#page-speed').focus();
     await page.keyboard.press('End');
     assert.equal(await page.locator('#page-speed').inputValue(), '1000');
     assert.equal(await page.locator('#speed-selected').innerText(), '3,000');
-    assert.ok((await page.locator('#page-sampling').innerText()).includes('Above the recorded reference'));
+    assert.ok((await page.locator('#page-sampling').innerText()).includes('Above the board reference'));
     assert.equal(await page.locator('#document-pages').isVisible(), false);
     assert.equal(await page.locator('#stream-rate').innerText(), '3,000');
     const fastFlowDuration = await page.locator('.stream-lane i').first().evaluate(element => parseFloat(getComputedStyle(element).animationDuration));
@@ -186,8 +192,8 @@ const server = http.createServer((request, response) => {
     assert.ok(Math.abs((await countValue()) - highStart - 3000) <= 1, `High-speed count mismatch: start ${highStart}, end ${await countValue()}`);
     assert.equal(await page.locator('#document-pages').isVisible(), true, 'Pause did not restore inspection pages');
     await page.locator('#page-recorded-rate').click();
-    assert.equal(await page.locator('#speed-selected').innerText(), '302.58');
-    assert.equal(await page.locator('#speed-docs').innerText(), '302.58');
+    assert.equal(await page.locator('#speed-selected').innerText(), '300');
+    assert.equal(await page.locator('#speed-docs').innerText(), '≈300');
     await page.locator('#page-speed').fill('294');
     const mediumRate = Number((await page.locator('#speed-selected').innerText()).replaceAll(',', ''));
     const mediumStart = await countValue();
@@ -198,7 +204,7 @@ const server = http.createServer((request, response) => {
     await page.clock.runFor(1000);
     await page.locator('#speed-stop').click();
     assert.ok(Math.abs((await countValue()) - mediumStart - mediumRate) < 2);
-    assert.equal(await page.locator('#speed-docs').innerText(), '302.58');
+    assert.equal(await page.locator('#speed-docs').innerText(), '≈300');
     await page.locator('#page-recorded-rate').click();
     await page.locator('#speed-test').click();
     await page.clock.runFor(5100);

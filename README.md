@@ -46,7 +46,9 @@ or power. The contact links contain only a blank enquiry template.
   Regenerate with `npm run generate:documents`. Curated redactions illustrate the
   experience; they are not live neural inference or an accuracy benchmark.
 - The logarithmic speed control drives a simulated count and visual flow.
-  Recorded throughput is separate, workload-specific and explained in the page.
+  Playback starts at 300 documents/s to match the rounded board reference.
+  The expandable method note retains the measured 302.58 documents/s for structured
+  identifiers only (3 KB, four concurrent requests, 7 December 2026).
 - The board is an original procedural reconstruction, not a scan or exact CAD
   assembly. It uses self-hosted Three.js with an accessible SVG fallback.
   Third-party licensing is in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

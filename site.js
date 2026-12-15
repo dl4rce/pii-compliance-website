@@ -184,13 +184,13 @@
     }
   };
 
-  const recordedReference = { docs: 302.58 };
+  const boardDemoRate = 300;
 
   let replayTimer = null;
   let replayElapsed = 0;
   let replayLastTick = 0;
   let pagePosition = 0;
-  let pageRate = recordedReference.docs;
+  let pageRate = boardDemoRate;
   let replayCount = 0;
   let sampledCount = 0;
   let sampleElapsed = 0;
@@ -214,7 +214,7 @@
     visual.style.setProperty("--page-blur", `${Math.min(5, Math.max(0, Math.log2(Math.max(1, pageRate) / 3) * 1.4)).toFixed(1)}px`);
     $("stream-rate").textContent = $("speed-selected").textContent;
     $("document-visual-note").textContent = mode === "stream"
-      ? german ? "Zum Lesen pausieren oder die nächste Seite aufrufen. Die Animation zeigt den Datenfluss symbolisch." : `${running ? "High-speed flow" : "High-speed preview · press Play"}: individual pages are no longer readable. Pause or use Next page to inspect. Motion is illustrative, not one sheet per document.`
+      ? german ? "Zum Lesen pausieren oder die nächste Seite aufrufen." : `${running ? "High-speed flow" : "High-speed preview · press Play"}: individual pages are no longer readable. Pause or use Next page to inspect.`
       : mode === "rushing"
         ? t("Pages are rushing past · reduce the rate or pause to read.", "Zum Lesen Tempo reduzieren oder pausieren.")
         : t("Inspection view · read both pages. Increase the rate and play to see the document flow.", "Vergleichen Sie beide Seiten. Erhöhen Sie das Tempo und starten Sie die Demo.");
@@ -285,10 +285,8 @@
     $("page-speed-value").textContent = rate === 0 ? t("Paused", "Pausiert") : `${display} ${t("documents / second", "Dokumente / Sekunde")}`;
     $("page-speed").setAttribute("aria-valuetext", rate === 0 ? t("Paused", "Pausiert") : `${display} ${t("documents per second", "Dokumente pro Sekunde")}`);
     $("speed-selected").textContent = display;
-    const reference = recordedReference.docs;
-    $("page-sampling").textContent = rate > reference
-      ? t("Above the recorded reference · illustrative simulation, not demonstrated capacity.", "Über dem Messwert · Simulation, keine nachgewiesene Leistung.")
-      : t("The stream is illustrative; all simulated documents count. Pause to inspect.", "Die Animation ist symbolisch. Der Zähler erfasst alle simulierten Dokumente.");
+    $("page-sampling").hidden = rate <= boardDemoRate;
+    $("page-sampling").textContent = t("Above the board reference · demo only", "Über dem Board-Richtwert · nur zur Veranschaulichung");
     updateDocumentVisual();
   }
 
@@ -298,16 +296,12 @@
     sampledCount = 0;
     sampleElapsed = 0;
     stopReplay();
-    $("speed-docs").textContent = formatNumber(recordedReference.docs, 2);
-    $("speed-reference-label").textContent = t("recorded reference · documents / second", "Messwert · Dokumente / Sekunde");
-    $("speed-rate-label").textContent = t("simulated documents / second", "Simulation · Dokumente / Sekunde");
-    $("speed-count-label").textContent = t("simulated documents · accumulated during playback", "Simulierte Dokumente insgesamt");
     $("speed-processed").textContent = "0";
     $("speed-progress").value = 0;
     $("speed-elapsed").textContent = t("0.0 / 5.0 s", "0,0 / 5,0 s");
     $("speed-test").textContent = t("Play demo ▶", "Demo starten ▶");
     $("speed-status").textContent = t("Ready · play the demo, or slow it down to inspect a page.", "Bereit · Demo starten oder zum Lesen das Tempo reduzieren.");
-    setPageRate(recordedReference.docs);
+    setPageRate(boardDemoRate);
     renderDocument(true);
   }
 
@@ -330,7 +324,7 @@
     $("speed-progress").value = replayElapsed / replayDuration * 100;
     $("speed-elapsed").textContent = `${formatNumber(replayElapsed / 1000, 1)} / ${formatNumber(5, 1)} s`;
     if (replayElapsed === replayDuration) {
-      stopReplay(t("Replay complete · count follows the selected simulation rate. The reference result above remains recorded, not live.", "Demo beendet · der Messwert bleibt unverändert."));
+      stopReplay(t("Replay complete · inspect the pages or play again.", "Demo beendet · Seiten ansehen oder erneut starten."));
       renderDocument();
     }
   }
@@ -347,7 +341,7 @@
     if (replayElapsed >= replayDuration) resetReplay();
     setPageRate(position === 0 ? 0 : Number(Math.pow(3000, (position - 1) / 999).toPrecision(3)));
     if (pageRate === 0) pauseReplay(t("Paused at 0 · choose a rate, then resume. Next page lets you inspect another sample without adding to the count.", "Pausiert · Tempo wählen und fortsetzen oder die nächste Seite ansehen."));
-    else if (replayTimer === null) $("speed-status").textContent = t("Simulation rate set · play or resume. The recorded reference remains unchanged.", "Tempo eingestellt. Der Messwert bleibt unverändert.");
+    else if (replayTimer === null) $("speed-status").textContent = t("Speed set · play or resume.", "Tempo eingestellt · starten oder fortsetzen.");
   }
 
   function runSpeedTest() {
@@ -366,7 +360,7 @@
     $("speed-test").textContent = t("Playing…", "Läuft …");
     $("speed-stop").disabled = false;
     $("speed-panel").classList.add("is-running");
-    $("speed-status").textContent = t("Playing · turn up the rate to turn readable pages into a rushing document stream. Counts follow the selected rate.", "Die Simulation läuft. Erhöhen Sie das Tempo, um den Datenstrom zu sehen.");
+    $("speed-status").textContent = t("Playing · turn up the rate to turn readable pages into a rushing document stream. Counts follow the selected rate.", "Die Demo läuft. Erhöhen Sie das Tempo, um den Datenstrom zu sehen.");
     replayTimer = setInterval(updateReplay, 60);
     updateDocumentVisual();
   }
@@ -398,7 +392,7 @@
     $("page-recorded-rate").addEventListener("click", () => {
       if (replayTimer !== null) updateReplay();
       if (replayElapsed >= replayDuration) resetReplay();
-      setPageRate(recordedReference.docs);
+      setPageRate(boardDemoRate);
     });
     $("page-next").addEventListener("click", () => {
       pauseReplay(t("Inspection paused · original and redacted sample shown. Resume to return to the selected speed.", "Pausiert · Original und bereinigte Fassung im Vergleich."));

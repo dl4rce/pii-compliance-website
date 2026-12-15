@@ -78,7 +78,7 @@ def test_document_page_spans_and_pairs():
     index = (ROOT / "index.html").read_text()
     assert 'id="page-speed" type="range"' in index
     assert 'id="page-input"' in index and 'id="page-output"' in index
-    assert "not benchmark inputs" in index
+    assert "did not measure name detection or the redaction of the examples" in index
 
 
 def test_required_claim_and_privacy_language():
@@ -122,10 +122,10 @@ def test_no_external_subresource_urls():
 def test_v11_hardware_and_speed_interactions():
     index = (ROOT / "index.html").read_text()
     js = (ROOT / "site.js").read_text()
-    assert "speed-test" in index and "Not a live benchmark" in index
+    assert "speed-test" in index and "This simulation uses fictional pages" in index
     assert 'id="speed-profile"' not in index
     assert 'class="benchmark-details"' in index
-    assert "not a universal page speed" in index
+    assert "did not measure name detection" in index
     for component in ("soc", "ddr4", "ethernet", "clocks", "power", "storage", "expansion"):
         assert f'data-component="{component}"' in index
     assert "assets/hardware-exploded.svg" in index
