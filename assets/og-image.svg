@@ -9,9 +9,9 @@
   <path d="M865 300h-260M1195 300h-105" stroke="#77f2ae" stroke-width="3"/>
   <circle cx="665" cy="300" r="7" fill="#77f2ae"/>
   <circle cx="1090" cy="300" r="7" fill="#77f2ae"/>
-  <text x="80" y="150" fill="#77f2ae" font-family="monospace" font-size="20" letter-spacing="5">PII COMPLIANCE APPLIANCE</text>
-  <text x="80" y="275" fill="#edf7f1" font-family="Arial, sans-serif" font-size="82" font-weight="600">Sensitive data</text>
-  <text x="80" y="365" fill="#77f2ae" font-family="Arial, sans-serif" font-size="82" font-weight="600">stops here.</text>
-  <text x="83" y="455" fill="#9aafa4" font-family="Arial, sans-serif" font-size="26">Fixed-function edge detection and redaction.</text>
+  <text x="80" y="150" fill="#77f2ae" font-family="monospace" font-size="20" letter-spacing="5">PII·FILTER</text>
+  <text x="80" y="275" fill="#edf7f1" font-family="Arial, sans-serif" font-size="65" font-weight="600">Use AI.</text>
+  <text x="80" y="365" fill="#77f2ae" font-family="Arial, sans-serif" font-size="65" font-weight="600">Keep data local.</text>
+  <text x="83" y="455" fill="#9aafa4" font-family="Arial, sans-serif" font-size="26">Hardware privacy gateway for AI.</text>
   <text x="80" y="565" fill="#9aafa4" font-family="monospace" font-size="18">THE SILICON IS THE FILTER · 4RCE.COM</text>
 </svg>

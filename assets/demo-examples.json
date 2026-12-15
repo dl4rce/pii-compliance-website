@@ -117,5 +117,117 @@
         "text": "anna.weber@example.com"
       }
     ]
+  },
+  {
+    "id": "legal",
+    "title": "Legal case note",
+    "text": "Client Clara Martin of Example Works requested a contract summary. The renewal notice is due on 31 March. Send the draft to clara@example.org for review.",
+    "spans": [
+      {
+        "label": "PER",
+        "tier": 2,
+        "start": 7,
+        "end": 19,
+        "text": "Clara Martin"
+      },
+      {
+        "label": "ORG",
+        "tier": 2,
+        "start": 23,
+        "end": 36,
+        "text": "Example Works"
+      },
+      {
+        "label": "EMAIL",
+        "tier": 1,
+        "start": 124,
+        "end": 141,
+        "text": "clara@example.org"
+      }
+    ]
+  },
+  {
+    "id": "support-de",
+    "title": "Kundenservice",
+    "text": "Anna Weber meldet eine doppelte Abbuchung auf der Karte 4111 1111 1111 1111. Bitte die Buchung prüfen und an anna@example.org antworten.",
+    "spans": [
+      {
+        "label": "PER",
+        "tier": 2,
+        "start": 0,
+        "end": 10,
+        "text": "Anna Weber"
+      },
+      {
+        "label": "CREDIT_CARD",
+        "tier": 1,
+        "start": 56,
+        "end": 75,
+        "text": "4111 1111 1111 1111"
+      },
+      {
+        "label": "EMAIL",
+        "tier": 1,
+        "start": 109,
+        "end": 125,
+        "text": "anna@example.org"
+      }
+    ]
+  },
+  {
+    "id": "healthcare-de",
+    "title": "Terminübergabe",
+    "text": "Für Felix Braun, Akte MRN-DEMO-6789, ist ein Folgetermin am Montag vorgesehen. Bitte die Bestätigung an felix@example.org senden.",
+    "spans": [
+      {
+        "label": "PER",
+        "tier": 2,
+        "start": 4,
+        "end": 15,
+        "text": "Felix Braun"
+      },
+      {
+        "label": "MRN",
+        "tier": 1,
+        "start": 22,
+        "end": 35,
+        "text": "MRN-DEMO-6789"
+      },
+      {
+        "label": "EMAIL",
+        "tier": 1,
+        "start": 104,
+        "end": 121,
+        "text": "felix@example.org"
+      }
+    ]
+  },
+  {
+    "id": "legal-de",
+    "title": "Aktennotiz",
+    "text": "Sofia Müller von Beispielwerk GmbH bittet um eine Vertragsübersicht. Die Frist endet am 31. März. Rückmeldung an sofia@example.org.",
+    "spans": [
+      {
+        "label": "PER",
+        "tier": 2,
+        "start": 0,
+        "end": 12,
+        "text": "Sofia Müller"
+      },
+      {
+        "label": "ORG",
+        "tier": 2,
+        "start": 17,
+        "end": 34,
+        "text": "Beispielwerk GmbH"
+      },
+      {
+        "label": "EMAIL",
+        "tier": 1,
+        "start": 113,
+        "end": 130,
+        "text": "sofia@example.org"
+      }
+    ]
   }
 ]

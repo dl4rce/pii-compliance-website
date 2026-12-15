@@ -8,7 +8,7 @@ const root = path.resolve(__dirname, '..');
 const siteRoot = process.env.SITE_ROOT ? path.resolve(process.env.SITE_ROOT) : root;
 const basePath = '/pii-compliance-website/';
 const screenshotDir = process.env.SCREENSHOT_DIR;
-const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.ico': 'image/x-icon' };
+const mime = { '.pdf': 'application/pdf', '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.ico': 'image/x-icon' };
 const server = http.createServer((request, response) => {
   const url = new URL(request.url, 'http://localhost');
   if (!url.pathname.startsWith(basePath)) {
@@ -43,6 +43,40 @@ const server = http.createServer((request, response) => {
     await page.locator('#output mark').first().waitFor();
     await page.locator('.hardware-canvas.is-3d canvas').waitFor();
 
+    for (const lang of ['en', 'de']) {
+      if (lang === 'de') await page.locator('.language').click();
+      await page.locator('#output mark').first().waitFor();
+      await page.locator('.hardware-canvas.is-3d canvas').waitFor();
+      assert.equal(await page.locator('html').getAttribute('lang'), lang);
+      assert.equal(await page.locator('#speed-docs').innerText(), lang === 'de' ? '302,58' : '302.58');
+      for (const scenario of ['support', 'healthcare', 'legal']) {
+        const id = scenario + (lang === 'de' ? '-de' : '');
+        await page.locator(`[data-example="${id}"]`).click();
+        assert.equal(await page.locator('#example').inputValue(), id);
+        const text = await page.locator('#output').innerText();
+        assert.ok(text.includes('[PER]') && text.includes('[EMAIL]') && !text.includes('@'));
+        if (scenario === 'legal') assert.ok(text.includes('[ORG]') && text.includes('31'));
+      }
+      const contact = await page.locator('#pilot a[href^="mailto:"]').getAttribute('href');
+      assert.ok(contact.startsWith('mailto:info@4rce.com?') && !contact.includes('example.org'));
+      const [download] = await Promise.all([page.waitForEvent('download'), page.locator('.brief-link').click()]);
+      assert.equal(download.suggestedFilename(), `pii-filter-${lang}.pdf`);
+      assert.equal(await download.failure(), null);
+      if (lang === 'de') {
+        await page.locator('.layer[data-component="ddr4"]').click();
+        assert.match(await page.locator('#layer-title').innerText(), /Speicher/);
+        await page.locator('#speed-test').click();
+        await page.locator('#speed-stop').click();
+        assert.match(await page.locator('#speed-status').innerText(), /Pausiert/);
+        for (const width of [320, 390, 768, 1024, 1440]) {
+          await page.setViewportSize({ width, height: 1000 });
+          assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false, `German overflow at ${width}`);
+        }
+      }
+    }
+    await page.locator('.language').click();
+    await page.locator('#output mark').first().waitFor();
+    await page.locator('.hardware-canvas.is-3d canvas').waitFor();
     const font = await page.locator('body').evaluate(element => getComputedStyle(element).fontFamily);
     assert.ok(!/^Times/.test(font), `Body font reset to ${font}`);
     assert.ok((await page.locator('#output').innerText()).includes('[PER]'));

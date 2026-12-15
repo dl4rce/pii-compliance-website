@@ -2,6 +2,8 @@
   "use strict";
 
   const engine = window.PIIDemo;
+  const german = document.documentElement.lang === "de";
+  const t = (en, de) => german ? de : en;
 
   const state = {
     examples: [],
@@ -69,7 +71,7 @@
     const text = $("input").value;
     const spans = filteredSpans();
     $("output").innerHTML = spans.length ? redactedHighlight(text) : escapeHtml(text);
-    $("stats").textContent = `${spans.length} ${spans.length === 1 ? "entity" : "entities"} shown · ${selectedLabels().length} labels enabled`;
+    $("stats").textContent = german ? `${spans.length} Treffer · ${selectedLabels().length} aktive Kategorien` : `${spans.length} ${spans.length === 1 ? "entity" : "entities"} shown · ${selectedLabels().length} labels enabled`;
     const list = $("spans");
     list.replaceChildren(...spans.map(span => {
       const pill = document.createElement("span");
@@ -81,7 +83,7 @@
     if (!spans.length) {
       const empty = document.createElement("span");
       empty.className = "span-pill";
-      empty.textContent = "No enabled entities";
+      empty.textContent = t("No enabled entities", "Keine aktiven Treffer");
       list.append(empty);
     }
   }
@@ -95,8 +97,9 @@
     state.spans = example.spans.map(span => ({ ...span }));
     state.enabled = new Set(state.spans.map(span => span.label));
     $("input").value = example.text;
-    $("mode-label").textContent = "Curated replay";
-    $("input-hint").textContent = "Curated example · includes names and structured identifiers.";
+    $("input").lang = $("output").lang = example.id.endsWith("-de") ? "de" : "en";
+    $("mode-label").textContent = t("Curated replay", "Vorbereitetes Beispiel");
+    $("input-hint").textContent = t("Curated example · includes names and structured identifiers.", "Vorbereitetes Beispiel mit Namen und strukturierten Angaben.");
     renderFilters();
     render();
   }
@@ -111,31 +114,39 @@
     state.custom = !state.current || text !== state.current.text;
     state.spans = state.custom ? engine.detect(text) : state.current.spans.map(span => ({ ...span }));
     state.enabled = new Set(state.spans.map(span => span.label));
-    $("mode-label").textContent = state.custom ? "Local pattern preview" : "Curated replay";
+    $("mode-label").textContent = state.custom ? t("Local pattern preview", "Lokale Mustersuche") : t("Curated replay", "Vorbereitetes Beispiel");
     $("input-hint").textContent = state.custom
-      ? "Limited local preview: email, phone, SSN, valid card / IBAN and IPv4. Names are not inferred."
-      : "Curated example · includes names and structured identifiers.";
+      ? t("Limited local preview: email, phone, SSN, valid card / IBAN and IPv4. Names are not inferred.", "Lokale Vorschau für E-Mail, Telefon, US-Sozialversicherungsnummer, Karte, IBAN und IPv4. Namen werden nicht erkannt.")
+      : t("Curated example · includes names and structured identifiers.", "Vorbereitetes Beispiel mit Namen und strukturierten Angaben.");
     renderFilters();
     render();
   }
 
   function redactLocally() {
     syncInput();
-    $("stats").textContent += " · refreshed locally";
+    $("stats").textContent += t(" · refreshed locally", " · lokal aktualisiert");
   }
 
   async function copyOutput() {
     const output = applyMask($("input").value);
     try {
       await navigator.clipboard.writeText(output);
-      $("copy").textContent = "Copied ✓";
-      setTimeout(() => { $("copy").textContent = "Copy"; }, 1400);
+      $("copy").textContent = t("Copied ✓", "Kopiert ✓");
+      setTimeout(() => { $("copy").textContent = t("Copy", "Kopieren"); }, 1400);
     } catch (_) {
-      $("copy").textContent = "Select output manually";
+      $("copy").textContent = t("Select output manually", "Ausgabe manuell auswählen");
     }
   }
 
-  const components = {
+  const components = german ? {
+    soc: { kicker: "01 · POLARFIRE SoC", title: "Das FPGA ist der Filter.", copy: "Der MPFS095T vereint FPGA-Logik, SRAM und RISC-V-Kerne. Die Erkennung erfolgt im FPGA. Der SRAM ist im Chip integriert." },
+    ddr4: { kicker: "02 · ARBEITSSPEICHER", title: "Speicher für die Anwendung.", copy: "Die Platine enthält 1 GB DDR4 für Anwendungen und Steuerung. Die Erkennungslogik nutzt den Speicher im FPGA." },
+    ethernet: { kicker: "03 · GIGABIT ETHERNET", title: "Hier kommt der Text an.", copy: "Der VSC8221 verbindet den RJ45-Anschluss mit dem Prozessorsystem. Die Daten werden auf dem Gerät geprüft, nicht über eine externe API." },
+    clocks: { kicker: "04 · TAKTGEBER", title: "Zwei Referenztakte.", copy: "Das FPGA erhält 50 MHz, das Prozessorsystem 125 MHz als Referenz. Daraus allein lässt sich der Durchsatz nicht ableiten." },
+    power: { kicker: "05 · STROM UND DEBUGGING", title: "Versorgung der Platine.", copy: "USB-C oder ein 5-V-Netzteil versorgen das Kit. Die Anschlusswerte sind keine Messung des tatsächlichen Verbrauchs." },
+    storage: { kicker: "06 · MICROSD", title: "Wechselspeicher für die Entwicklung.", copy: "Auf der microSD-Karte können Software und Startdaten liegen. Sie ist vom Speicher der Erkennungslogik getrennt." },
+    expansion: { kicker: "07 · ERWEITERUNG", title: "Entwicklungsplattform statt Seriengerät.", copy: "Das Kit bietet unter anderem einen Raspberry-Pi-Anschluss, mikroBUS, MIPI RX, Displayanschluss, LEDs und Taster." }
+  } : {
     soc: {
       kicker: "01 · POLARFIRE SoC",
       title: "The FPGA is the filter.",
@@ -203,10 +214,10 @@
     visual.style.setProperty("--page-blur", `${Math.min(5, Math.max(0, Math.log2(Math.max(1, pageRate) / 3) * 1.4)).toFixed(1)}px`);
     $("stream-rate").textContent = $("speed-selected").textContent;
     $("document-visual-note").textContent = mode === "stream"
-      ? `${running ? "High-speed flow" : "High-speed preview · press Play"}: individual pages are no longer readable. Pause or use Next page to inspect. Motion is illustrative, not one sheet per document.`
+      ? german ? "Zum Lesen pausieren oder die nächste Seite aufrufen. Die Animation zeigt den Datenfluss symbolisch." : `${running ? "High-speed flow" : "High-speed preview · press Play"}: individual pages are no longer readable. Pause or use Next page to inspect. Motion is illustrative, not one sheet per document.`
       : mode === "rushing"
-        ? "Pages are rushing past · reduce the rate or pause to read."
-        : "Inspection view · read both pages. Increase the rate and play to see the document flow.";
+        ? t("Pages are rushing past · reduce the rate or pause to read.", "Zum Lesen Tempo reduzieren oder pausieren.")
+        : t("Inspection view · read both pages. Increase the rate and play to see the document flow.", "Vergleichen Sie beide Seiten. Erhöhen Sie das Tempo und starten Sie die Demo.");
   }
 
   document.addEventListener("board-component", event => selectComponent(event.detail, false));
@@ -226,7 +237,7 @@
   }
 
   function formatNumber(value, digits) {
-    return value.toLocaleString("en-US", {
+    return value.toLocaleString(t("en-US", "de-DE"), {
       minimumFractionDigits: digits,
       maximumFractionDigits: digits
     });
@@ -250,8 +261,9 @@
     }
     $("page-input").innerHTML = input + escapeHtml(doc.text.slice(cursor));
     $("page-output").innerHTML = output + escapeHtml(doc.text.slice(cursor));
+    for (const id of ["page-input", "page-output", "page-reference"]) $(id).lang = doc.language;
     $("page-reference").textContent = doc.reference;
-    $("page-entities").textContent = `${spans.length} entities masked · sample ${index + 1} / ${pageDocuments.length}`;
+    $("page-entities").textContent = german ? `${spans.length} Angaben ersetzt · Beispiel ${index + 1} / ${pageDocuments.length}` : `${spans.length} entities masked · sample ${index + 1} / ${pageDocuments.length}`;
   }
 
   function stopReplay(message) {
@@ -259,7 +271,7 @@
     replayTimer = null;
     $("speed-test").dataset.running = "false";
     $("speed-test").disabled = false;
-    $("speed-test").textContent = replayElapsed > 0 && replayElapsed < replayDuration ? "Resume replay ▶" : "Replay again ▶";
+    $("speed-test").textContent = replayElapsed > 0 && replayElapsed < replayDuration ? t("Resume replay ▶", "Fortsetzen ▶") : t("Replay again ▶", "Erneut starten ▶");
     $("speed-stop").disabled = true;
     $("speed-panel").classList.remove("is-running");
     updateDocumentVisual(true);
@@ -270,13 +282,13 @@
     pageRate = rate;
     $("page-speed").value = rate === 0 ? 0 : 1 + Math.log(rate) / Math.log(3000) * 999;
     const display = formatNumber(rate, rate % 1 ? (rate >= 1000 ? 3 : 2) : 0);
-    $("page-speed-value").textContent = rate === 0 ? "Paused" : `${display} documents / second`;
-    $("page-speed").setAttribute("aria-valuetext", rate === 0 ? "Paused" : `${display} documents per second`);
+    $("page-speed-value").textContent = rate === 0 ? t("Paused", "Pausiert") : `${display} ${t("documents / second", "Dokumente / Sekunde")}`;
+    $("page-speed").setAttribute("aria-valuetext", rate === 0 ? t("Paused", "Pausiert") : `${display} ${t("documents per second", "Dokumente pro Sekunde")}`);
     $("speed-selected").textContent = display;
     const reference = recordedReference.docs;
     $("page-sampling").textContent = rate > reference
-      ? "Above the recorded reference · illustrative simulation, not demonstrated capacity."
-      : "The stream is illustrative; all simulated documents count. Pause to inspect.";
+      ? t("Above the recorded reference · illustrative simulation, not demonstrated capacity.", "Über dem Messwert · Simulation, keine nachgewiesene Leistung.")
+      : t("The stream is illustrative; all simulated documents count. Pause to inspect.", "Die Animation ist symbolisch. Der Zähler erfasst alle simulierten Dokumente.");
     updateDocumentVisual();
   }
 
@@ -287,14 +299,14 @@
     sampleElapsed = 0;
     stopReplay();
     $("speed-docs").textContent = formatNumber(recordedReference.docs, 2);
-    $("speed-reference-label").textContent = "recorded reference · documents / second";
-    $("speed-rate-label").textContent = "simulated documents / second";
-    $("speed-count-label").textContent = "simulated documents · accumulated during playback";
+    $("speed-reference-label").textContent = t("recorded reference · documents / second", "Messwert · Dokumente / Sekunde");
+    $("speed-rate-label").textContent = t("simulated documents / second", "Simulation · Dokumente / Sekunde");
+    $("speed-count-label").textContent = t("simulated documents · accumulated during playback", "Simulierte Dokumente insgesamt");
     $("speed-processed").textContent = "0";
     $("speed-progress").value = 0;
-    $("speed-elapsed").textContent = "0.0 / 5.0 s";
-    $("speed-test").textContent = "Play demo ▶";
-    $("speed-status").textContent = "Ready · play the demo, or slow it down to inspect a page.";
+    $("speed-elapsed").textContent = t("0.0 / 5.0 s", "0,0 / 5,0 s");
+    $("speed-test").textContent = t("Play demo ▶", "Demo starten ▶");
+    $("speed-status").textContent = t("Ready · play the demo, or slow it down to inspect a page.", "Bereit · Demo starten oder zum Lesen das Tempo reduzieren.");
     setPageRate(recordedReference.docs);
     renderDocument(true);
   }
@@ -316,9 +328,9 @@
     }
     $("speed-processed").textContent = formatNumber(count, 0);
     $("speed-progress").value = replayElapsed / replayDuration * 100;
-    $("speed-elapsed").textContent = `${(replayElapsed / 1000).toFixed(1)} / 5.0 s`;
+    $("speed-elapsed").textContent = `${formatNumber(replayElapsed / 1000, 1)} / ${formatNumber(5, 1)} s`;
     if (replayElapsed === replayDuration) {
-      stopReplay("Replay complete · count follows the selected simulation rate. The reference result above remains recorded, not live.");
+      stopReplay(t("Replay complete · count follows the selected simulation rate. The reference result above remains recorded, not live.", "Demo beendet · der Messwert bleibt unverändert."));
       renderDocument();
     }
   }
@@ -334,13 +346,13 @@
     const position = Number($("page-speed").value);
     if (replayElapsed >= replayDuration) resetReplay();
     setPageRate(position === 0 ? 0 : Number(Math.pow(3000, (position - 1) / 999).toPrecision(3)));
-    if (pageRate === 0) pauseReplay("Paused at 0 · choose a rate, then resume. Next page lets you inspect another sample without adding to the count.");
-    else if (replayTimer === null) $("speed-status").textContent = "Simulation rate set · play or resume. The recorded reference remains unchanged.";
+    if (pageRate === 0) pauseReplay(t("Paused at 0 · choose a rate, then resume. Next page lets you inspect another sample without adding to the count.", "Pausiert · Tempo wählen und fortsetzen oder die nächste Seite ansehen."));
+    else if (replayTimer === null) $("speed-status").textContent = t("Simulation rate set · play or resume. The recorded reference remains unchanged.", "Tempo eingestellt. Der Messwert bleibt unverändert.");
   }
 
   function runSpeedTest() {
     if (pageRate === 0) {
-      $("speed-status").textContent = "Choose a visual playback speed above 0 to play. Next page works while paused.";
+      $("speed-status").textContent = t("Choose a visual playback speed above 0 to play. Next page works while paused.", "Zum Starten ein Tempo über 0 wählen.");
       return;
     }
     if (replayElapsed >= replayDuration) {
@@ -351,10 +363,10 @@
     replayLastTick = performance.now();
     $("speed-test").dataset.running = "true";
     $("speed-test").disabled = true;
-    $("speed-test").textContent = "Playing…";
+    $("speed-test").textContent = t("Playing…", "Läuft …");
     $("speed-stop").disabled = false;
     $("speed-panel").classList.add("is-running");
-    $("speed-status").textContent = "Playing · turn up the rate to turn readable pages into a rushing document stream. Counts follow the selected rate.";
+    $("speed-status").textContent = t("Playing · turn up the rate to turn readable pages into a rushing document stream. Counts follow the selected rate.", "Die Simulation läuft. Erhöhen Sie das Tempo, um den Datenstrom zu sehen.");
     replayTimer = setInterval(updateReplay, 60);
     updateDocumentVisual();
   }
@@ -365,6 +377,15 @@
     $("reset").addEventListener("click", () => loadExample($("example").value));
     $("example").addEventListener("change", event => loadExample(event.target.value));
     $("input").addEventListener("input", syncInput);
+    document.querySelectorAll("[data-example]").forEach(link => {
+      link.addEventListener("click", () => {
+        $("example").value = link.dataset.example;
+        loadExample(link.dataset.example);
+      });
+    });
+    document.querySelectorAll(".mobile-nav a").forEach(link => {
+      link.addEventListener("click", () => { link.closest("details").open = false; });
+    });
     document.querySelectorAll("[data-component]").forEach(element => {
       const activate = () => selectComponent(element.dataset.component);
       element.addEventListener("click", activate);
@@ -372,7 +393,7 @@
       element.addEventListener("focus", activate);
     });
     $("speed-test").addEventListener("click", runSpeedTest);
-    $("speed-stop").addEventListener("click", () => pauseReplay("Paused · read both pages, step forward, or resume the replay."));
+    $("speed-stop").addEventListener("click", () => pauseReplay(t("Paused · read both pages, step forward, or resume the replay.", "Pausiert · Seiten vergleichen, weiterblättern oder fortsetzen.")));
     $("page-speed").addEventListener("input", changePageRate);
     $("page-recorded-rate").addEventListener("click", () => {
       if (replayTimer !== null) updateReplay();
@@ -380,7 +401,7 @@
       setPageRate(recordedReference.docs);
     });
     $("page-next").addEventListener("click", () => {
-      pauseReplay("Inspection paused · original and redacted sample shown. Resume to return to the selected speed.");
+      pauseReplay(t("Inspection paused · original and redacted sample shown. Resume to return to the selected speed.", "Pausiert · Original und bereinigte Fassung im Vergleich."));
       pagePosition = Math.floor(pagePosition) + 1;
       renderDocument();
     });
@@ -389,12 +410,12 @@
     resetReplay();
 
     try {
-      const response = await fetch("assets/demo-examples.json");
+      const response = await fetch("assets/demo-examples.json?v=20261215-1");
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       state.examples = await response.json();
-      loadExample(state.examples[0]?.id);
+      loadExample($("example").value);
     } catch (_) {
-      $("mode-label").textContent = "Local structured preview";
+      $("mode-label").textContent = t("Local structured preview", "Lokale Mustersuche");
       $("input").value = "Contact maria@example.com or call +49 170 1234567.";
       state.custom = true;
       redactLocally();
@@ -403,12 +424,13 @@
       const response = await fetch("assets/document-examples.json?v=20261209-5");
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       pageDocuments = await response.json();
+      if (german) pageDocuments.sort((a, b) => a.language.localeCompare(b.language));
       renderDocument(true);
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) $("speed-status").textContent += " Reduced motion: pages change without animation.";
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) $("speed-status").textContent += t(" Reduced motion: pages change without animation.", " Reduzierte Bewegung: Seitenwechsel ohne Animation.");
     } catch (_) {
-      $("page-input").textContent = "Document examples could not load. The local text preview above remains available.";
-      $("page-output").textContent = "Reload to retry the page demonstration.";
-      $("page-entities").textContent = "Page examples unavailable";
+      $("page-input").textContent = t("Document examples could not load. The local text preview above remains available.", "Beispiele nicht verfügbar. Die lokale Vorschau bleibt nutzbar.");
+      $("page-output").textContent = t("Reload to retry the page demonstration.", "Zum erneuten Versuch bitte neu laden.");
+      $("page-entities").textContent = t("Page examples unavailable", "Beispiele nicht verfügbar");
     }
   }
 

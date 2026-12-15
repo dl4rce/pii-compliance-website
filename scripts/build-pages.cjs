@@ -2,7 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const files = [
-  '.nojekyll', 'index.html', 'imprint.html', 'privacy.html',
+  '.nojekyll', 'index.html', 'de.html', 'assets/pii-filter-en.pdf', 'assets/pii-filter-de.pdf', 'imprint.html', 'privacy.html',
   'site.css', 'site.js', 'demo-engine.js', 'favicon.ico', 'THIRD_PARTY_NOTICES.md',
   'assets/favicon.svg', 'assets/og-image.svg', 'assets/hardware-exploded.svg',
   'assets/deployment-edge.svg', 'assets/deployment-loopback.svg', 'assets/deployment-isolated.svg',

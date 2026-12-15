@@ -36,7 +36,7 @@ def parse(name):
 
 
 def test_local_assets_exist():
-    for page in ("index.html", "imprint.html", "privacy.html"):
+    for page in ("index.html", "de.html", "imprint.html", "privacy.html"):
         parser = parse(page)
         for ref in parser.refs:
             parsed = urlparse(ref)
@@ -47,7 +47,7 @@ def test_local_assets_exist():
 
 
 def test_no_external_assets():
-    for page in ("index.html", "imprint.html", "privacy.html"):
+    for page in ("index.html", "de.html", "imprint.html", "privacy.html"):
         assert not parse(page).external, f"{page}: external asset reference"
         text = (ROOT / page).read_text()
         assert "@import" not in text

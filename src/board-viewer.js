@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
+const t = (en, de) => document.documentElement.lang === 'de' ? de : en;
 const host = document.getElementById('board-viewer');
 const stage = document.querySelector('.hardware-canvas');
 const status = document.getElementById('board-view-status');
@@ -9,7 +10,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 async function init() {
   const probe = document.createElement('canvas');
   if (!probe.getContext('webgl2')) {
-    status.textContent = '3D is unavailable here. The static component illustration and buttons remain available.';
+    status.textContent = t('3D is unavailable here. The static component illustration and buttons remain available.', '3D ist nicht verfügbar. Die Abbildung und die Bauteilliste bleiben nutzbar.');
     return;
   }
   const response = await fetch('assets/board-layout.json');
@@ -25,7 +26,7 @@ async function init() {
   renderer.setSize(600, 450, false);
   renderer.domElement.tabIndex = 0;
   renderer.domElement.setAttribute('role', 'img');
-  renderer.domElement.setAttribute('aria-label', 'Interactive 3D PolarFire board. Drag to rotate; use view buttons and component list for keyboard control.');
+  renderer.domElement.setAttribute('aria-label', t('Interactive 3D PolarFire board. Drag to rotate; use view buttons and component list for keyboard control.', 'Interaktive PolarFire-Platine. Durch Ziehen oder mit den Pfeiltasten drehen.'));
   host.append(renderer.domElement);
 
   const controls = new OrbitControls(camera, renderer.domElement);
@@ -354,13 +355,13 @@ async function init() {
     camera.updateProjectionMatrix();
     controls.update();
     document.querySelectorAll('[data-board-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.boardView === name)));
-    status.textContent = name === 'top' ? 'Top view · component positions follow the reference board.' : '3D view · drag to rotate, or select a component.';
+    status.textContent = name === 'top' ? t('Top view · component positions follow the reference board.', 'Draufsicht · Positionen nach Platinendesign.') : t('3D view · drag to rotate, or select a component.', '3D-Ansicht · zum Drehen ziehen oder Bauteil auswählen.');
     requestRender();
   }
   document.querySelectorAll('[data-board-view]').forEach(button => button.addEventListener('click', () => view(button.dataset.boardView)));
   document.getElementById('board-explode').addEventListener('input', event => {
     desiredExplosion = Number(event.target.value) / 100;
-    document.getElementById('board-explode-value').textContent = desiredExplosion === 0 ? 'Assembled' : `${Math.round(desiredExplosion * 100)}% separated`;
+    document.getElementById('board-explode-value').textContent = desiredExplosion === 0 ? t('Assembled', 'Montiert') : `${Math.round(desiredExplosion * 100)}% ${t('separated', 'getrennt')}`;
     requestRender();
   });
   document.getElementById('board-zoom-in').addEventListener('click', () => {
@@ -400,7 +401,7 @@ async function init() {
     visible = false;
     stage.classList.remove('is-3d');
     document.getElementById('board-3d-controls').hidden = true;
-    status.textContent = '3D paused by the browser. The static component illustration is available.';
+    status.textContent = t('3D paused by the browser. The static component illustration is available.', '3D pausiert. Die Abbildung bleibt verfügbar.');
   });
   stage.classList.add('is-3d');
   document.getElementById('board-3d-controls').hidden = false;
@@ -410,5 +411,5 @@ async function init() {
 }
 
 init().catch(() => {
-  status.textContent = '3D could not load. The static component illustration and buttons remain available.';
+  status.textContent = t('3D could not load. The static component illustration and buttons remain available.', '3D konnte nicht geladen werden. Die Abbildung und Bauteilliste bleiben nutzbar.');
 });

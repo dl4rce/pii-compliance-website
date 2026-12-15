@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081310">
+  <meta name="description" content="PII·FILTER erkennt personenbezogene Daten lokal, bevor Ihre Anwendung Text an KI-Dienste sendet. Für Support, Gesundheitswesen und Kanzleien.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PII·FILTER — Lokaler Datenschutz für KI">
+  <meta property="og:description" content="Sensible Angaben vor der Weitergabe an KI-Dienste lokal erkennen und ersetzen.">
+  <meta property="og:image" content="assets/og-image.svg">
+  <link rel="alternate" hreflang="en" href="index.html">
+  <title>PII·FILTER — Lokaler Datenschutz für KI</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css?v=20261215-1">
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="PII·FILTER Startseite">
+        <img src="assets/favicon.svg" alt="" width="32" height="32">
+        <span>PII<span class="brand-dot">·</span>FILTER</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Hauptnavigation">
+        <a href="#demo">Demo</a>
+        <a href="#inside">Hardware</a>
+        <a href="#deploy">Einsatz</a>
+        <a href="#energy">Energie</a>
+        <a href="#trust">Datenschutz</a>
+      </nav>
+      <a class="language" lang="en" hreflang="en" href="index.html">English</a>
+      <a class="header-cta" href="#pilot">Pilot anfragen <span aria-hidden="true">↗</span></a>
+      <details class="mobile-nav">
+        <summary aria-label="Navigation öffnen"><span></span><span></span></summary>
+        <nav aria-label="Mobile Navigation">
+          <a href="#demo">Demo</a>
+          <a href="#inside">Hardware</a>
+          <a href="#deploy">Einsatz</a>
+          <a href="#energy">Energie</a>
+          <a href="#trust">Datenschutz</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span> HARDWARE FÜR LOKALEN DATENSCHUTZ · PROTOTYP</p>
+          <h1 id="hero-title">KI nutzen.<br>Private Daten<br><em>lokal halten.</em></h1>
+          <p class="hero-description">Die KI soll eine Antwort entwerfen. Dafür braucht sie keine Kartennummer. PII·FILTER ersetzt erkannte Angaben im eigenen Netz. Ihre Anwendung entscheidet, was weitergeht.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#demo">Demo ansehen <span aria-hidden="true">↓</span></a>
+            <a class="button button-secondary" href="#pilot">Pilot anfragen</a>
+          </div>
+          <a class="brief-link" href="assets/pii-filter-de.pdf" download>Produktinfo herunterladen · PDF, 2 Seiten ↓</a>
+          <ul class="hero-proof" aria-label="Produkteigenschaften">
+            <li><strong>Vor Ort</strong><span>Hardware-Prüfung</span></li>
+            <li><strong>Edge</strong><span>oder Loopback</span></li>
+            <li><strong>Lokal</strong><span>ohne Cloud-API</span></li>
+          </ul>
+        </div>
+        <div class="hero-visual" aria-label="Die Hardware ersetzt erkannte Angaben im Eingabetext.">
+          <div class="signal signal-in"><span>TEXT</span><i></i></div>
+          <div class="filter-core">
+            <div class="filter-orbit" aria-hidden="true"></div>
+            <img src="assets/favicon.svg" alt="" width="76" height="76">
+            <span>LOKALER<br>DATENFILTER</span>
+          </div>
+          <div class="signal signal-out"><span>BEREINIGT</span><i></i></div>
+          <p class="visual-caption">THE SILICON <strong>IS</strong> THE FILTER</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section demo-section" id="demo" aria-labelledby="demo-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">01 / INTERAKTIVE DEMO</p>
+          <h2 id="demo-title">Was muss die KI<br>wirklich wissen?</h2>
+          <p>Wählen Sie ein Beispiel. Die vorbereiteten Ergebnisse zeigen, was nach dem Ersetzen erhalten bleibt. Die Demo ist nicht mit dem Gerät verbunden. Bitte nur fiktive Texte eingeben.</p>
+        </div>
+        <div class="use-cases" aria-label="Anwendungsfall auswählen">
+          <a href="#editor" data-example="support-de"><strong>Kundenservice</strong><span>Eine doppelte Abbuchung klären. Der Sachverhalt bleibt erhalten, Kartennummer und E-Mail-Adresse werden ersetzt.</span><b>Ticket ansehen →</b></a>
+          <a href="#editor" data-example="healthcare-de"><strong>Gesundheitswesen</strong><span>Einen Folgetermin vorbereiten, ohne den Namen oder die Aktennummer an einen KI-Dienst zu übermitteln.</span><b>Übergabe ansehen →</b></a>
+          <a href="#editor" data-example="legal-de"><strong>Kanzlei</strong><span>Eine Vertragsfrist zusammenfassen. Die Frist bleibt sichtbar, der Name der Mandantin und ihre Kontaktdaten nicht.</span><b>Aktennotiz ansehen →</b></a>
+        </div>
+        <div class="demo-shell" id="editor">
+          <div class="demo-toolbar">
+            <div class="demo-status"><span class="status-dot"></span> DEMO IM BROWSER</div>
+            <label for="example">Beispiel
+              <select id="example">
+                <option value="healthcare">Übergabe · EN</option>
+                <option value="support">Kundenservice · EN</option>
+                <option value="legal">Aktennotiz · EN</option>
+                <option value="support-de" selected>Kundenservice · DE</option>
+                <option value="healthcare-de">Terminübergabe · DE</option>
+                <option value="legal-de">Aktennotiz · DE</option>
+                <option value="finance">Zahlungsverkehr · EN</option>
+              </select>
+            </label>
+          </div>
+          <div class="demo-grid">
+            <div class="demo-pane">
+              <div class="pane-heading"><h3><span class="pane-index">A</span> Eingabetext</h3><span id="mode-label" class="mode-label">Vorbereitetes Beispiel</span></div>
+              <textarea id="input" rows="11" aria-label="Eingabetext" spellcheck="false"></textarea>
+              <div class="demo-actions">
+                <button class="button button-primary" id="redact" type="button">Lokal ersetzen <span aria-hidden="true">→</span></button>
+                <button class="button button-ghost" id="reset" type="button">Zurücksetzen</button>
+              </div>
+              <p class="input-hint" id="input-hint">Vorbereitetes Beispiel mit Namen und strukturierten Angaben.</p>
+              <div class="filters" id="filters" aria-label="Datenkategorien"></div>
+            </div>
+            <div class="demo-pane output-pane">
+              <div class="pane-heading"><h3><span class="pane-index pane-index-safe">B</span> Bereinigter Text</h3><button id="copy" class="copy-button" type="button">Kopieren</button></div>
+              <div class="output" id="output" aria-live="polite"></div>
+              <div class="demo-meta" id="stats" aria-live="polite"></div>
+              <div class="span-list" id="spans"></div>
+            </div>
+          </div>
+          <div class="demo-note">
+            <strong>Lokal im Browser.</strong> Ihr Text bleibt in diesem Browser. Bei eigenen Eingaben erkennt die Vorschau nur bestimmte Muster. Sie bildet nicht die gesamte Hardware ab.
+          </div>
+        </div>
+        <section class="speed-panel" id="speed-panel" aria-labelledby="speed-title">
+          <div class="speed-heading">
+            <div><p class="eyebrow">DEMO / MESSWERT</p><h3 id="speed-title">Gleicher Inhalt.<br>Weniger persönliche Angaben.</h3><p>Links das Original, rechts die bereinigte Fassung. Reduzieren Sie das Tempo, um die Seiten zu vergleichen.</p></div>
+            <span class="demo-badge">Keine Live-Messung</span>
+          </div>
+          <div class="speed-controls">
+            <p class="speed-invitation">Tempo erhöhen.<br>Zum Lesen pausieren.</p>
+            <div class="speed-buttons">
+              <button class="button button-primary" id="speed-test" type="button">Demo starten <span aria-hidden="true">▶</span></button>
+              <button class="button button-ghost" id="speed-stop" type="button" disabled>Pause</button>
+              <button class="button button-ghost" id="page-next" type="button">Nächste Seite →</button>
+            </div>
+          </div>
+          <div class="page-playback">
+            <label for="page-speed">Simuliertes Tempo <output id="page-speed-value" for="page-speed">302,58 Dokumente / Sekunde</output></label>
+            <input id="page-speed" type="range" min="0" max="1000" step="1" value="713" aria-valuetext="302,58 Dokumente pro Sekunde" aria-describedby="page-speed-note">
+            <div class="page-speed-scale" aria-hidden="true"><span>1</span><span>10</span><span>100</span><span>1.000</span><span>3.000</span></div>
+            <p id="page-speed-note">1–3.000 Dokumente pro Sekunde. Bei hohem Tempo wird aus einzelnen Seiten ein Datenstrom. Zum Lesen pausieren.</p>
+            <div class="page-rate-actions"><button class="copy-button" id="page-recorded-rate" type="button">Messwert übernehmen</button><span id="page-sampling">Symbolische Darstellung aller simulierten Dokumente.</span></div>
+          </div>
+          <div class="speed-metrics">
+            <div><strong id="speed-selected">302,58</strong><span id="speed-rate-label">simulierte Dokumente / Sekunde</span></div>
+            <div><strong id="speed-processed">0</strong><span id="speed-count-label">Simulierte Dokumente insgesamt</span></div>
+            <div class="recorded-metric"><strong id="speed-docs">302,58</strong><span id="speed-reference-label">Messwert · Dokumente / Sekunde</span></div>
+          </div>
+          <div class="document-visual" id="document-visual" data-speed-mode="readable">
+          <div class="document-stage" id="document-pages" aria-label="Vergleich von Original und bereinigter A4-Seite">
+            <article class="document-column">
+              <div class="document-label"><h4><span class="pane-index">A</span> Original</h4><span>EINGABE</span></div>
+              <div class="paper-frame"><div class="a4-paper" tabindex="0" aria-label="Originalseite"><header class="paper-masthead"><strong>PII·FILTER / DEMO</strong><span>BEISPIEL</span></header><div class="paper-body" id="page-input"></div><footer class="paper-footer"><span>Fiktive Daten · lokal</span><span>01 / 01</span></footer></div></div>
+            </article>
+            <div class="document-transfer" aria-hidden="true"><span>→</span><small>FILTER</small></div>
+            <article class="document-column">
+              <div class="document-label"><h4><span class="pane-index pane-index-safe">B</span> Bereinigte Fassung</h4><span>AUSGABE</span></div>
+              <div class="paper-frame"><div class="a4-paper paper-safe" tabindex="0" aria-label="Bereinigte Seite"><header class="paper-masthead"><strong>PII·FILTER / DEMO</strong><span>BEREINIGT</span></header><div class="paper-body" id="page-output"></div><footer class="paper-footer"><span>Vorbereitetes Beispiel</span><span>01 / 01</span></footer></div></div>
+            </article>
+          </div>
+          <div class="throughput-stream" id="throughput-stream" hidden aria-label="Darstellung des Datenstroms">
+            <div class="stream-labels"><span>ORIGINALE</span><span>BEREINIGTE TEXTE</span></div>
+            <div class="stream-scene" aria-hidden="true">
+              <div class="stream-lane stream-lane-in"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="stream-filter"><span>PII</span><strong>FILTER</strong></div>
+              <div class="stream-lane stream-lane-out"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="stream-caption"><span class="eyebrow">SCHNELLER ALS DAS AUGE</span><strong id="stream-rate">302,58</strong><span>simulierte Dokumente / Sekunde</span><p>Zum Vergleichen von Original und bereinigter Fassung die Demo pausieren.</p></div>
+            <p class="stream-disclaimer">Symbolische Darstellung · keine Live-Messung</p>
+          </div>
+          </div>
+          <p class="document-visual-note" id="document-visual-note">Tempo erhöhen, um den Datenstrom zu sehen.</p>
+          <div class="page-summary"><span id="page-reference">Invoice / DEMO-1001</span><span id="page-entities">100 Beispiele werden geladen …</span></div>
+          <p class="page-legend"><span>Kontakt- und Kontodaten</span><span>Namen und Orte</span> 100 fiktive Dokumente auf Deutsch und Englisch · lokal im Browser.</p>
+          <div class="replay-progress"><progress id="speed-progress" max="100" value="0" aria-label="Fortschritt der Demo"></progress><span id="speed-elapsed">0.0 / 5.0 s</span></div>
+          <p class="speed-status" id="speed-status" role="status">Bereit · Demo starten oder zum Lesen das Tempo reduzieren.</p>
+          <details class="benchmark-details">
+            <summary>Zum Messwert</summary>
+            <p class="speed-caption">Messung vom 7. Dezember 2026: 302,58 Dokumente/s bei der Erkennung strukturierter Angaben (Stufe 1, 3 KB pro Dokument, vier parallele Anfragen). Das ist kein Messwert für Namen im Volltext oder beliebige A4-Seiten. Die fiktiven Beispiele sind vorbereitet. Der Regler verändert nur die Simulation.</p>
+          </details>
+        </section>
+      </div>
+    </section>
+
+    <section class="section inside-section" id="inside" aria-labelledby="inside-title">
+      <div class="container">
+        <div class="section-heading split-heading">
+          <div><p class="eyebrow">02 / ENTWICKLUNGSPLATINE</p><h2 id="inside-title">Ein Blick<br>auf die Platine.</h2></div>
+          <p>Drehen Sie das PolarFire SoC Discovery Kit in 3D. Ziehen Sie die Bauteile auseinander und wählen Sie ein Bauteil aus, um seine Aufgabe zu verstehen.</p>
+        </div>
+        <div class="board-layout">
+          <figure class="board-stage">
+            <div class="board-stage-heading"><span>MPFS-DISCO-KIT</span><span>Drehen · auswählen · trennen</span></div>
+            <div class="board-3d-controls" id="board-3d-controls" hidden>
+              <div class="board-view-buttons" role="group" aria-label="Platinenansicht">
+                <button type="button" data-board-view="perspective" aria-pressed="true">3D-Ansicht</button>
+                <button type="button" data-board-view="top" aria-pressed="false">Draufsicht</button>
+                <button type="button" id="board-zoom-in" aria-label="Vergrößern">+</button>
+                <button type="button" id="board-zoom-out" aria-label="Verkleinern">−</button>
+              </div>
+              <label for="board-explode">Bauteile trennen <output id="board-explode-value" for="board-explode">Montiert</output></label>
+              <input id="board-explode" type="range" min="0" max="100" value="0">
+            </div>
+            <div class="hardware-canvas">
+              <div id="board-viewer" class="board-viewer"></div>
+              <img src="assets/hardware-exploded.svg?v=20261215-1" alt="Explosionsansicht des PolarFire SoC Discovery Kit">
+              <button class="hotspot" style="left:50%;top:42%" data-component="soc" type="button" aria-label="1: PolarFire SoC FPGA">1</button>
+              <button class="hotspot" style="left:77.7%;top:41%" data-component="ddr4" type="button" aria-label="2: DDR4-Speicher">2</button>
+              <button class="hotspot" style="left:22.3%;top:41%" data-component="ethernet" type="button" aria-label="3: Gigabit Ethernet PHY">3</button>
+              <button class="hotspot" style="left:28.3%;top:19%" data-component="clocks" type="button" aria-label="4: Taktgeber">4</button>
+              <button class="hotspot" style="left:71.7%;top:19%" data-component="power" type="button" aria-label="5: Strom und Debugging">5</button>
+              <button class="hotspot" style="left:27.2%;top:70%" data-component="storage" type="button" aria-label="6: microSD-Speicher">6</button>
+              <button class="hotspot" style="left:73.9%;top:70%" data-component="expansion" type="button" aria-label="7: Erweiterungsanschlüsse">7</button>
+            </div>
+            <p class="board-view-status" id="board-view-status" role="status">3D-Ansicht wird geladen …</p>
+            <figcaption class="board-caption">Umriss und Positionen stammen aus dem Platinendesign. Formen und Höhen sind vereinfacht. SRAM liegt <strong>im SoC</strong>, der externe Speicher ist DDR4.</figcaption>
+          </figure>
+          <div class="hardware-controls">
+            <div class="layer-list" role="group" aria-label="Bauteile">
+              <button class="layer active" type="button" data-component="soc" aria-pressed="true">
+                <span class="layer-number">01</span><span><strong>PolarFire SoC FPGA</strong><small>MPFS095T · RISC-V control + Hardware-Erkennung.</small></span><span class="layer-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="layer" type="button" data-component="ddr4" aria-pressed="false">
+                <span class="layer-number">02</span><span><strong>DDR4 · 1 GB</strong><small>Micron MT40A512M16TB · Arbeitsspeicher.</small></span><span class="layer-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="layer" type="button" data-component="ethernet" aria-pressed="false">
+                <span class="layer-number">03</span><span><strong>Gigabit Ethernet</strong><small>VSC8221 PHY + RJ45 magnetics.</small></span><span class="layer-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="layer" type="button" data-component="clocks" aria-pressed="false">
+                <span class="layer-number">04</span><span><strong>Taktgeber</strong><small>50 MHz für FPGA, 125 MHz für MSS.</small></span><span class="layer-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="layer" type="button" data-component="power" aria-pressed="false">
+                <span class="layer-number">05</span><span><strong>Strom und Debugging</strong><small>USB-C 5 V/3 A, Regler und FlashPro5.</small></span><span class="layer-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="layer" type="button" data-component="storage" aria-pressed="false">
+                <span class="layer-number">06</span><span><strong>microSD-Speicher</strong><small>Wechselspeicher für die Entwicklung.</small></span><span class="layer-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="layer" type="button" data-component="expansion" aria-pressed="false">
+                <span class="layer-number">07</span><span><strong>Erweiterung</strong><small>Anschlüsse für Raspberry Pi, mikroBUS und Display.</small></span><span class="layer-arrow" aria-hidden="true">↗</span>
+              </button>
+            </div>
+            <div class="layer-detail" id="layer-detail" aria-live="polite">
+              <p class="detail-kicker">01 · POLARFIRE SoC</p>
+              <h3 id="layer-title">Das FPGA ist der Filter.</h3>
+              <p id="layer-copy">Der MPFS095T verbindet FPGA-Logik, integrierten SRAM und RISC-V-Kerne. Die Erkennung erfolgt direkt im Chip.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section deploy-section" id="deploy" aria-labelledby="deploy-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">03 / EINSATZ</p>
+          <h2 id="deploy-title">Ihr Netz.<br>Ihre Entscheidung.</h2>
+          <p>Orange zeigt den Originaltext, Grün die bereinigte oder freigegebene Fassung. Die lokale Erkennung benötigt keine Cloud-API.</p>
+        </div>
+        <div class="flow-legend"><span><i class="legend-raw"></i> Originaltext im eigenen Netz</span><span><i class="legend-safe"></i> Bereinigter oder freigegebener Text</span></div>
+        <div class="deploy-grid">
+          <article class="deploy-card">
+            <span class="deploy-number">A / AM NETZWERKÜBERGANG</span>
+            <h3>Am Gateway</h3>
+            <p>Prüfen Sie Texte am eigenen Gateway und leiten Sie nur die freigegebene Fassung an externe Dienste weiter.</p>
+            <img class="deployment-diagram" src="assets/deployment-edge.svg" alt="Die Anwendung sendet Klartext an den Filter. Nur die freigegebene Fassung geht nach außen.">
+            <p class="deploy-footnote">Nur dort prüfen, wo Klartext rechtmäßig vorliegt.</p>
+          </article>
+          <article class="deploy-card">
+            <span class="deploy-number">B / AM SERVER</span>
+            <h3>Server loopback</h3>
+            <p>Ihre Anwendung sendet Text an das lokale Gerät und erhält die bereinigte Fassung zurück. Der Server steuert die Weitergabe.</p>
+            <img class="deployment-diagram" src="assets/deployment-loopback.svg" alt="Der Server erhält die bereinigte Fassung vom Gerät und steuert die Weitergabe.">
+            <p class="deploy-footnote">Lokale Anfrage und Antwort, keine transparente Netzwerkbrücke.</p>
+          </article>
+          <article class="deploy-card">
+            <span class="deploy-number">C / IM EIGENEN NETZ</span>
+            <h3>Isolierter Betrieb</h3>
+            <p>Prüfung und Zielsystem bleiben im eigenen Netz. Für die Erkennung ist keine externe Schnittstelle nötig.</p>
+            <img class="deployment-diagram" src="assets/deployment-isolated.svg" alt="Quelle, Filter und Ziel bleiben im lokalen Netz.">
+            <p class="deploy-footnote">Die Integration muss Transport und Verhalten bei Fehlern absichern.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section energy-section" id="energy" aria-labelledby="energy-title">
+      <div class="container">
+        <div class="section-heading split-heading"><div><p class="eyebrow">04 / ENERGIE</p><h2 id="energy-title">Was braucht<br>der Betrieb?</h2></div><p>Der Strombedarf des Prototyps an der Steckdose ist noch nicht gemessen. Die bisherigen Werte erlauben keinen direkten Effizienzvergleich.</p></div>
+        <div class="energy-grid">
+          <div class="energy-table-wrap"><table><thead><tr><th>System</th><th>Leistung</th><th>Basis</th></tr></thead><tbody>
+            <tr><td>Presidio · CPU <small>5.022 Token/s</small></td><td>69,6 W</td><td>Telemetrie</td></tr>
+            <tr><td>Presidio · GPU <small>3.784 Token/s</small></td><td>88,9 W</td><td>Telemetrie</td></tr>
+            <tr class="target-row"><td>PII-Gerät</td><td>≈2,5 W</td><td>Schätzung</td></tr>
+          </tbody></table><p class="method-note">Die Presidio-Werte vom Juni 2026 stammen aus der Systemtelemetrie. Messverfahren und Arbeitslast unterscheiden sich vom Modell für das Gerät.</p></div>
+          <div class="solar-card"><p class="eyebrow">MODELLRECHNUNG · KEINE PRODUKTZUSAGE</p><div class="solar-number">≈400 <span>mW</span></div><h3>Mittlerer Ertrag eines 2-W-Solarmoduls</h3><div class="solar-equation"><span>2 W</span><i>×</i><span>20 %</span><i>=</i><strong>400 mW</strong></div><p>Bei 5 % aktiver Rechenzeit setzt das Modell im Mittel 170–220 mW an. Der Ertrag entspräche dem <strong>1,82–2,35-Fachen</strong> des Bedarfs vor Verlusten.</p><p class="solar-foot">Für den Solarbetrieb müssen Verbrauch, Speicher, Umwandlungsverluste und Standortbedingungen noch geprüft werden.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="section trust-section" id="trust" aria-labelledby="trust-title">
+      <div class="container">
+        <div class="section-heading split-heading"><div><p class="eyebrow">05 / DATENSCHUTZ</p><h2 id="trust-title">Was kann der Filter übersehen?</h2></div><p>PII·FILTER kann Datenschutzmaßnahmen unterstützen. Das Gerät allein garantiert keine Einhaltung der DSGVO oder von HIPAA.</p></div>
+        <div class="trust-grid">
+          <article><span>01</span><h3>Lokal verarbeiten</h3><p>Die Hardware prüft Texte im eigenen Netz. Für die Erkennung ist kein externer Dienst nötig.</p></article>
+          <article><span>02</span><h3>Ergebnis prüfen</h3><p>Namen können unerkannt bleiben. Auch der Kontext kann Personen identifizieren. Das Ersetzen von Daten allein ist keine Anonymisierung.</p></article>
+          <article><span>03</span><h3>Bei Fehlern stoppen</h3><p>Konfigurieren Sie Ihre Anwendung so, dass sie bei Zeitüberschreitungen, Fehlern oder unvollständigen Ergebnissen nichts weiterleitet. Niemals das Original als Ersatz senden.</p></article>
+          <article><span>04</span><h3>Qualität messen</h3><p>Prüfen Sie übersehene Angaben und Fehlalarme je Sprache und Datenart. Die Demo misst keine Erkennungsqualität.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="cta-section" id="pilot" aria-labelledby="cta-title">
+      <div class="container cta-inner">
+        <p class="eyebrow">PILOTPARTNER GESUCHT · PROTOTYP</p>
+        <h2 id="cta-title">Ein Pilot für<br>Ihren Alltag.</h2>
+        <p>Wählen Sie einen Ablauf, etwa Antworten auf Supportanfragen. Gemeinsam legen wir fest, welche Angaben zu ersetzen sind, testen fiktive Fälle in Ihrem Netz und werten übersehene Daten, Fehlalarme und Antwortzeiten aus.</p>
+        <div class="pilot-actions">
+          <a class="button button-primary" href="mailto:info@4rce.com?subject=PII%20FILTER%20Pilotanfrage&amp;body=Anwendungsfall%3A%20%0ASprachen%3A%20%0ADokumente%20pro%20Tag%3A%20%0AUmgebung%3A%20">Pilot anfragen ↗</a>
+          <a class="button button-secondary" href="assets/pii-filter-de.pdf" download>Produktinfo · PDF ↓</a>
+        </div>
+        <p class="pilot-note">Nennen Sie uns Ihren Anwendungsfall, die Sprachen und das ungefähre Volumen. Bitte keine Kundendaten senden. Bei OEM-Anfragen interessiert uns Ihre Plattform.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div><a class="brand" href="#top"><img src="assets/favicon.svg" alt="" width="30" height="30"><span>PII<span class="brand-dot">·</span>FILTER</span></a><p>The silicon is the filter.<br>Ein Projekt von 4rce.com Digital Technologies GmbH.</p></div>
+      <nav aria-label="Fußzeile"><a href="#demo">Demo</a><a href="#inside">Architektur</a><a href="#energy">Energie</a><a href="imprint.html">Impressum (EN)</a><a href="privacy.html">Datenschutz (EN)</a></nav>
+    </div>
+    <div class="container footer-bottom"><span>© 2026 4rce.com Digital Technologies GmbH</span><span>Prototyp · Technische Angaben können sich ändern</span></div>
+  </footer>
+  <script src="demo-engine.js?v=20261215-1"></script>
+  <script src="site.js?v=20261215-1"></script>
+  <script src="assets/board-viewer.js?v=20261215-1" defer></script>
+</body>
+</html>

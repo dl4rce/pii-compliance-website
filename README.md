@@ -3,7 +3,7 @@
 Static marketing website for the PII/PHI appliance project of
 4rce.com Digital Technologies GmbH.
 
-**Website:** https://dl4rce.github.io/pii-compliance-website/
+**Website:** https://pii.4rce.com/ · [Deutsch](https://pii.4rce.com/de.html)
 
 ## Repository scope
 
@@ -28,6 +28,16 @@ The static site works without Node after building. `dist/` contains only the
 explicit runtime allowlist from `scripts/build-pages.cjs`, not repository metadata,
 source, tests or documentation.
 
+## Product pages and pilot brief
+
+Maintain matching sections and navigation in `index.html` and `de.html`. Both use
+one editor, replay and board renderer. The original English and German A4 samples
+remain in their source language. Legal pages are linked in English.
+Run `npm run build:briefs` with Chrome or `BROWSER_EXECUTABLE` after changing the
+use cases or the pilot plan. Check both two-page A4 PDFs and commit them with the
+source. The pilot checklist describes future measurements, not achieved accuracy
+or power. The contact links contain only a blank enquiry template.
+
 ## Demo and 3D viewer
 
 - Text processing stays in the browser; no appliance/API calls, cookies,
@@ -46,8 +56,7 @@ source, tests or documentation.
 
 `.github/workflows/pages.yml` builds, tests and publishes the allowlisted site via
 GitHub Actions. The deployment uses the repository's `github-pages` environment.
-Only pushes to `main` or explicit workflow dispatches deploy. No custom domain is
-configured. Search indexing remains disabled (`noindex,nofollow`) for this preview;
+Only pushes to `main` or explicit workflow dispatches deploy. The custom domain is `pii.4rce.com`. Search indexing remains disabled (`noindex,nofollow`) for this preview;
 that is not access control—the website and this repository are public.
 
 Site content © 4rce.com Digital Technologies GmbH. Public availability does not
